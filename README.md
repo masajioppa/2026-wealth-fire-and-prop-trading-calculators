@@ -14,7 +14,7 @@
 > Use code **WEALTH25** for 25% off.
 
 Try the free interactive version in your browser first — no signup, no download:
-**[⚡ Free Lite Sandbox — Wealth & Risk Mini Calculator](https://gumroad.com/)** *(live demo link to be added once published)*
+**[⚡ Free Lite Sandbox — Wealth & Risk Mini Calculator](https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/)**
 
 ---
 

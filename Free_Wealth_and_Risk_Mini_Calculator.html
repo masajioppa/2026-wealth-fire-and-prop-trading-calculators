@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Wealth &amp; Risk Mini Calculator — Store #2 Lite Sandbox</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { background:#0F172A; }
+  .sticky-banner { position:sticky; z-index:50; }
+  .tab-btn.active { background:#F59E0B; color:#0F172A; }
+  .bar { transition: width .5s ease; }
+  input[type=number], select { color:#0F172A; }
+</style>
+</head>
+<body class="text-white font-sans min-h-screen">
+
+<!-- STICKY TOP BANNER -->
+<div class="sticky-banner top-0 bg-[#F59E0B] text-[#0F172A] text-center text-sm sm:text-base font-bold px-4 py-3 shadow-lg">
+  ⚡ You are using the Free Lite Sandbox. Unlock the Full Offline Pro Apps, Trade Journal &amp; 100+ Scripts →
+  <a href="https://masfaz.gumroad.com/" target="_blank" rel="noopener" class="underline font-extrabold">Get Full Access on Gumroad</a>
+</div>
+
+<main class="max-w-3xl mx-auto px-4 pt-8 pb-32">
+  <header class="text-center mb-8">
+    <p class="text-[#F59E0B] font-bold tracking-widest text-xs sm:text-sm">GUMROAD STORE #2 · FREE LITE SANDBOX · 2026 EDITION</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Free Wealth &amp; Risk<br>Mini Calculator</h1>
+    <p class="text-slate-300 mt-3">Try two real tools from the full Pro suite — right here in your browser. No signup, no download, nothing leaves your device.</p>
+  </header>
+
+  <!-- TABS -->
+  <div class="flex gap-2 mb-6">
+    <button id="tabBtn1" onclick="showTab(1)" class="tab-btn active flex-1 py-3 px-2 rounded-xl font-bold text-sm sm:text-base bg-emerald-800">💰 Salary Raise &amp; Wealth</button>
+    <button id="tabBtn2" onclick="showTab(2)" class="tab-btn flex-1 py-3 px-2 rounded-xl font-bold text-sm sm:text-base bg-emerald-800">📉 Prop-Firm Risk &amp; Size</button>
+  </div>
+
+  <!-- ============ TAB 1 ============ -->
+  <section id="tab1" class="bg-white text-slate-900 rounded-2xl p-5 sm:p-7 shadow-2xl">
+    <h2 class="text-xl font-extrabold text-[#064E3B]">5-Second Salary Raise &amp; Compound Wealth Calculator</h2>
+    <p class="text-sm text-slate-500 mt-1">A raise is not just extra pay — invested, it compounds into real wealth. See exactly how much yours is worth.</p>
+
+    <div class="grid sm:grid-cols-2 gap-4 mt-5">
+      <label class="block"><span class="text-sm font-bold">Current annual salary ($)</span>
+        <input id="salary" type="number" value="85000" min="0" step="1000" oninput="calcRaise()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+      <label class="block"><span class="text-sm font-bold">Raise amount ($ / year)</span>
+        <input id="raiseAmt" type="number" value="10000" min="0" step="500" oninput="raiseAmtChanged()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+      <label class="block"><span class="text-sm font-bold">Raise (%)</span>
+        <input id="raisePct" type="number" value="11.76" min="0" step="0.1" oninput="raisePctChanged()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+      <label class="block"><span class="text-sm font-bold">Years to project</span>
+        <input id="years1" type="number" value="10" min="1" max="40" step="1" oninput="calcRaise()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+      <label class="block"><span class="text-sm font-bold">Annual return (%)</span>
+        <input id="ret1" type="number" value="7" min="0" max="20" step="0.5" oninput="calcRaise()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+      <label class="block"><span class="text-sm font-bold">Monthly investment of the raise ($)</span>
+        <input id="monthlyInv" type="number" value="833" min="0" step="10" oninput="calcRaise()" class="w-full mt-1 border rounded-lg px-3 py-2">
+        <span class="text-xs text-slate-400">Defaults to raise ÷ 12. Edit it if you invest more or less.</span></label>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-3 mt-6">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-emerald-700">EXTRA LIFETIME EARNINGS</p>
+        <p id="extraEarnings" class="text-2xl font-extrabold text-[#064E3B] mt-1">$0</p>
+        <p class="text-xs text-slate-500">raise × years, before investing</p>
+      </div>
+      <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-amber-700">FUTURE VALUE IF INVESTED</p>
+        <p id="fvRaise" class="text-2xl font-extrabold text-amber-600 mt-1">$0</p>
+        <p class="text-xs text-slate-500">monthly investing, compounded</p>
+      </div>
+      <div class="bg-[#0F172A] rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-[#F59E0B]">TOTAL WEALTH IMPACT</p>
+        <p id="totalWealth" class="text-2xl font-extrabold text-white mt-1">$0</p>
+        <p class="text-xs text-slate-400">base earnings + invested raise</p>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <p class="text-sm font-bold mb-2">Total earnings over <span id="yearsLabel">10</span> years</p>
+      <div class="space-y-3 text-sm">
+        <div><div class="flex justify-between"><span>Without the raise</span><b id="barNoRaiseVal">$0</b></div>
+          <div class="h-5 bg-slate-200 rounded"><div id="barNoRaise" class="bar h-5 bg-slate-400 rounded" style="width:50%"></div></div></div>
+        <div><div class="flex justify-between"><span>With the raise, invested</span><b id="barRaiseVal">$0</b></div>
+          <div class="h-5 bg-slate-200 rounded"><div id="barRaise" class="bar h-5 bg-[#F59E0B] rounded" style="width:60%"></div></div></div>
+      </div>
+      <p id="raiseInsight" class="text-sm text-slate-600 mt-4 bg-slate-50 border rounded-lg p-3"></p>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2 ============ -->
+  <section id="tab2" class="bg-white text-slate-900 rounded-2xl p-5 sm:p-7 shadow-2xl hidden">
+    <h2 class="text-xl font-extrabold text-[#064E3B]">Prop-Firm Position Size &amp; Max Drawdown Calculator</h2>
+    <p class="text-sm text-slate-500 mt-1">Size every trade from risk first — the way funded traders do. Pick an instrument, set your stop, and see your exact lot size and how many losses your daily limit allows.</p>
+
+    <div class="grid sm:grid-cols-2 gap-4 mt-5">
+      <label class="block"><span class="text-sm font-bold">Account size ($)</span>
+        <input id="acct" type="number" value="100000" min="0" step="1000" oninput="calcRisk()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+      <label class="block"><span class="text-sm font-bold">Risk per trade (%)</span>
+        <input id="riskPct" type="number" value="1" min="0.1" max="5" step="0.1" oninput="calcRisk()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+      <label class="block"><span class="text-sm font-bold">Instrument</span>
+        <select id="instrument" onchange="calcRisk()" class="w-full mt-1 border rounded-lg px-3 py-2">
+          <option value="EURUSD">EURUSD (Forex)</option>
+          <option value="GBPUSD">GBPUSD (Forex)</option>
+          <option value="USDJPY">USDJPY (Forex)</option>
+          <option value="XAUUSD">XAUUSD (Gold)</option>
+          <option value="BTCUSD">BTCUSD (Crypto)</option>
+        </select></label>
+      <label class="block"><span class="text-sm font-bold">Max daily drawdown (%)</span>
+        <input id="ddPct" type="number" value="5" min="1" max="10" step="0.5" oninput="calcRisk()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+      <label class="block"><span class="text-sm font-bold">Entry price</span>
+        <input id="entry" type="number" value="1.0850" step="0.0001" oninput="calcRisk()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+      <label class="block"><span class="text-sm font-bold">Stop-loss price</span>
+        <input id="stop" type="number" value="1.0800" step="0.0001" oninput="calcRisk()" class="w-full mt-1 border rounded-lg px-3 py-2"></label>
+    </div>
+    <p id="specLine" class="text-xs text-slate-500 mt-3"></p>
+
+    <div class="grid sm:grid-cols-3 gap-3 mt-5">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-emerald-700">RISK PER TRADE</p>
+        <p id="riskUsd" class="text-2xl font-extrabold text-[#064E3B] mt-1">$0</p>
+        <p id="stopDist" class="text-xs text-slate-500">stop distance: —</p>
+      </div>
+      <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-amber-700">POSITION SIZE</p>
+        <p id="lotSize" class="text-2xl font-extrabold text-amber-600 mt-1">0 lots</p>
+        <p id="notional" class="text-xs text-slate-500">notional: —</p>
+      </div>
+      <div class="bg-[#0F172A] rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-[#F59E0B]">DAILY DRAWDOWN BUDGET</p>
+        <p id="ddBudget" class="text-2xl font-extrabold text-white mt-1">$0</p>
+        <p id="lossesLeft" class="text-xs text-slate-300">— losing trades until limit</p>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <p class="text-sm font-bold mb-2">Daily drawdown usage if you lose N trades in a row</p>
+      <div id="streakTable" class="text-sm"></div>
+      <p id="riskInsight" class="text-sm text-slate-600 mt-4 bg-slate-50 border rounded-lg p-3"></p>
+    </div>
+  </section>
+
+  <section class="mt-8 bg-[#064E3B] rounded-2xl p-6 text-center">
+    <h3 class="text-xl font-extrabold">This is the Lite version.</h3>
+    <p class="text-emerald-100 text-sm mt-2">The full Pro suite adds the complete FIRE simulator, debt snowball vs. avalanche visualizer, cashflow gauge, net-worth snapshot, the full trader edge journal with CSV export, and 100+ local-business scripts.</p>
+    <a href="https://masfaz.gumroad.com/" target="_blank" rel="noopener" class="inline-block mt-4 bg-[#F59E0B] text-[#0F172A] font-extrabold px-6 py-3 rounded-xl">Get Full Access on Gumroad →</a>
+  </section>
+  <p class="text-center text-xs text-slate-500 mt-6">Educational tool only — not financial advice. Calculations run locally in your browser; no data is sent anywhere.</p>
+</main>
+
+<!-- STICKY BOTTOM BANNER -->
+<div class="sticky-banner bottom-0 bg-[#064E3B] border-t-2 border-[#F59E0B] text-white text-center text-sm sm:text-base font-bold px-4 py-3 shadow-lg">
+  ⚡ You are using the Free Lite Sandbox. Unlock the Full Offline Pro Apps, Trade Journal &amp; 100+ Scripts →
+  <a href="https://masfaz.gumroad.com/" target="_blank" rel="noopener" class="underline text-[#F59E0B] font-extrabold">Get Full Access on Gumroad</a>
+</div>
+
+<script>
+function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function num(id){ const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+
+function showTab(n){
+  document.getElementById('tab1').classList.toggle('hidden', n!==1);
+  document.getElementById('tab2').classList.toggle('hidden', n!==2);
+  document.getElementById('tabBtn1').classList.toggle('active', n===1);
+  document.getElementById('tabBtn2').classList.toggle('active', n===2);
+  if(n===1) calcRaise(); else calcRisk();
+}
+
+function raiseAmtChanged(){
+  const sal = num('salary'), amt = num('raiseAmt');
+  if(sal>0) document.getElementById('raisePct').value = (amt/sal*100).toFixed(2);
+  document.getElementById('monthlyInv').value = Math.round(amt/12);
+  calcRaise();
+}
+function raisePctChanged(){
+  const sal = num('salary'), pct = num('raisePct');
+  const amt = sal*pct/100;
+  document.getElementById('raiseAmt').value = Math.round(amt);
+  document.getElementById('monthlyInv').value = Math.round(amt/12);
+  calcRaise();
+}
+
+// FV of monthly contributions: PMT * (((1+r)^n - 1) / r), r = annual/12, n = years*12
+function futureValueMonthly(pmt, annualRate, years){
+  const r = annualRate/100/12, n = years*12;
+  if(r===0) return pmt*n;
+  return pmt * ((Math.pow(1+r, n)-1)/r);
+}
+
+function calcRaise(){
+  const sal = num('salary'), amt = num('raiseAmt'), yrs = num('years1')||1;
+  const ret = num('ret1'), pmt = num('monthlyInv');
+  const extra = amt * yrs;
+  const fv = futureValueMonthly(pmt, ret, yrs);
+  const growth = fv - pmt*yrs*12;
+  const baseTotal = sal * yrs;
+  const withTotal = baseTotal + fv;
+  document.getElementById('extraEarnings').textContent = fmt(extra);
+  document.getElementById('fvRaise').textContent = fmt(fv);
+  document.getElementById('totalWealth').textContent = fmt(withTotal);
+  document.getElementById('yearsLabel').textContent = yrs;
+  document.getElementById('barNoRaiseVal').textContent = fmt(baseTotal);
+  document.getElementById('barRaiseVal').textContent = fmt(withTotal);
+  const max = Math.max(baseTotal, withTotal, 1);
+  document.getElementById('barNoRaise').style.width = (baseTotal/max*100).toFixed(1)+'%';
+  document.getElementById('barRaise').style.width = (withTotal/max*100).toFixed(1)+'%';
+  document.getElementById('raiseInsight').textContent =
+    'Investing just ' + fmt(pmt) + '/month of your raise at ' + ret + '% for ' + yrs + ' years turns ' +
+    fmt(pmt*yrs*12) + ' of contributions into ' + fmt(fv) + ' — that is ' + fmt(growth) +
+    ' of pure compound growth, on top of your salary. The full FIRE Simulator in the Pro suite projects this to your exact retirement date, with inflation and your FIRE number.';
+}
+
+// Instrument specs: pip size, pip value per standard lot (USD), contract size
+const SPECS = {
+  EURUSD: { pip: 0.0001, pipValue: 10,    contract: 100000, label: '1 pip = 0.0001 · $10 per pip per lot' },
+  GBPUSD: { pip: 0.0001, pipValue: 10,    contract: 100000, label: '1 pip = 0.0001 · $10 per pip per lot' },
+  USDJPY: { pip: 0.01,   pipValue: null, contract: 100000, label: '1 pip = 0.01 · pip value = $1,000 ÷ price per lot' },
+  XAUUSD: { pip: 0.01,   pipValue: 1,    contract: 100,    label: '$1 move = $100 per lot (100 oz)' },
+  BTCUSD: { pip: 1,      pipValue: 1,    contract: 1,      label: '$1 move = $1 per lot (1 BTC)' }
+};
+
+function calcRisk(){
+  const acct = num('acct'), riskPct = num('riskPct'), ddPct = num('ddPct');
+  const entry = num('entry'), stop = num('stop');
+  const inst = document.getElementById('instrument').value;
+  const spec = SPECS[inst];
+  const riskUsd = acct * riskPct/100;
+  const dist = Math.abs(entry - stop);
+  let lots = 0, pipValue = spec.pipValue, pips = 0, unit = 'lots';
+  if(inst === 'USDJPY'){
+    pipValue = entry>0 ? 1000/entry : 0; // (0.01 / price) * 100,000
+    pips = dist / spec.pip;
+    lots = (pips>0 && pipValue>0) ? riskUsd/(pips*pipValue) : 0;
+  } else if(inst === 'XAUUSD'){
+    lots = dist>0 ? riskUsd/(dist*100) : 0; // $100 per $1 move per lot
+  } else if(inst === 'BTCUSD'){
+    lots = dist>0 ? riskUsd/dist : 0; // 1 lot = 1 BTC, $1 per $1 move
+    unit = 'BTC';
+  } else {
+    pips = dist / spec.pip;
+    lots = (pips>0) ? riskUsd/(pips*spec.pipValue) : 0;
+  }
+  const ddBudget = acct * ddPct/100;
+  const lossesUntilLimit = riskUsd>0 ? Math.floor(ddBudget/riskUsd) : 0;
+  document.getElementById('specLine').textContent = inst + ': ' + spec.label + '. Stop distance: ' + dist.toFixed(inst==='USDJPY'?2:4) + ' price units' + (pips? ' (' + pips.toFixed(1) + ' pips)' : '');
+  document.getElementById('riskUsd').textContent = fmt(riskUsd);
+  document.getElementById('stopDist').textContent = 'stop distance: ' + (pips? pips.toFixed(1)+' pips' : dist.toFixed(2)+' pts');
+  document.getElementById('lotSize').textContent = lots.toFixed(2) + ' ' + unit;
+  const notional = lots * spec.contract * (inst==='XAUUSD'||inst==='BTCUSD' ? entry : 1);
+  document.getElementById('notional').textContent = 'notional: ' + (inst==='EURUSD'||inst==='GBPUSD'||inst==='USDJPY' ? fmt(lots*spec.contract) : fmt(notional));
+  document.getElementById('ddBudget').textContent = fmt(ddBudget);
+  document.getElementById('lossesLeft').textContent = lossesUntilLimit + ' losing trades until daily limit (' + ddPct + '%)';
+  let rows = '<table class="w-full border text-left"><tr class="bg-slate-100"><th class="p-2">Consecutive losses</th><th class="p-2">Loss</th><th class="p-2">% of daily budget</th><th class="p-2">Status</th></tr>';
+  for(let i=1;i<=Math.min(8, Math.max(lossesUntilLimit+2, 3));i++){
+    const loss = i*riskUsd, pctUsed = ddBudget>0 ? loss/ddBudget*100 : 0;
+    const status = loss>ddBudget ? '⛔ LIMIT BREACHED' : (pctUsed>=80 ? '⚠️ Near limit' : '✅ OK');
+    rows += '<tr class="border-t"><td class="p-2">'+i+'</td><td class="p-2">'+fmt(loss)+'</td><td class="p-2">'+pctUsed.toFixed(0)+'%</td><td class="p-2">'+status+'</td></tr>';
+  }
+  rows += '</table>';
+  document.getElementById('streakTable').innerHTML = rows;
+  document.getElementById('riskInsight').textContent =
+    'Risking ' + riskPct + '% (' + fmt(riskUsd) + ') per trade on a ' + fmt(acct) + ' account, you can survive ' +
+    lossesUntilLimit + ' straight losses before hitting your ' + ddPct + '% daily drawdown limit. The full Trader Risk & Edge app adds the expectancy matrix, a localStorage trade journal with CSV export, and guardrails for indices and crypto too.';
+}
+
+calcRaise();
+calcRisk();
+</script>
+</body>
+</html>

@@ -1,1 +1,0 @@
-# 2026-wealth-fire-and-prop-trading-calculators

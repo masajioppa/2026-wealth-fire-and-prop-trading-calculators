@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coast FIRE Calculator Age 35 — Can You Stop Contributing?</title>
+<meta name="description" content="Free Coast FIRE calculator for age 35. Enter your current age, coast age, portfolio, expected return and FIRE number, and see your projected portfolio at coast age and the gap to your FIRE number.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Coast FIRE Calculator (Age 35)",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free Coast FIRE calculator for age 35. Projects a portfolio to a coast age at an expected return and compares it with a FIRE number, showing the gap to Coast FIRE.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Projected portfolio at coast age, years of growth, gap to FIRE number, Coast FIRE reached or not"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Coast FIRE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Coast FIRE means your invested portfolio is large enough to grow to your FIRE number by your coast age with no new contributions, given an assumed return. You still need income to live on until then."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the projected portfolio calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your current portfolio is compounded at your expected return for the years between your current age and your coast age. For example, $100,000 at 7% for 25 years grows to about $543,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the projected portfolio is below my FIRE number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The gap is the shortfall. You can close it by adding contributions, choosing a later coast age, or aiming for a lower FIRE number — or a combination of the three."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the expected return guaranteed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The return you enter is only a planning assumption. Real returns vary year to year and can be negative, so treat the result as an estimate, not a promise."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Coast FIRE Calculator (Age 35)</h1>
+  <p>See whether your portfolio can grow to your FIRE number on its own, with no new contributions.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> At age 35, a $100,000 portfolio growing at 7% a year reaches about $543,000 by age 60 with no contributions. That is below a $1,000,000 FIRE number, leaving a gap near $457,000. Raise contributions, returns, or your coast age to close it. Check your plan before relying on these estimates.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Current age
+    <small>Years old today.</small>
+    <input id="age" type="number" inputmode="decimal" step="any" value="35" required>
+  </label>
+  <label>Coast age
+    <small>The age you want the portfolio to reach your FIRE number.</small>
+    <input id="coastAge" type="number" inputmode="decimal" step="any" value="60" required>
+  </label>
+  <label>Current portfolio (USD)
+    <small>What you have invested today.</small>
+    <input id="portfolio" type="number" inputmode="decimal" step="any" value="100000" required>
+  </label>
+  <label>Expected return (% per year)
+    <small>A planning assumption you choose, not a guaranteed return.</small>
+    <input id="ret" type="number" inputmode="decimal" step="any" value="7" required>
+  </label>
+  <label>FIRE number (USD)
+    <small>The portfolio size you are aiming for.</small>
+    <input id="fire" type="number" inputmode="decimal" step="any" value="1000000" required>
+  </label>
+  <button type="submit">Calculate Coast FIRE</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Projected portfolio at coast age</dt><dd class="big" id="outProjected">—</dd>
+    <dt>Years of growth</dt><dd id="outYears">—</dd>
+    <dt>FIRE number</dt><dd id="outFire">—</dd>
+    <dt>Gap to FIRE number</dt><dd id="outGap">—</dd>
+    <dt>Coast FIRE reached?</dt><dd id="outReached">—</dd>
+  </dl>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">years = coast age − current age<br>
+projected portfolio = current portfolio × (1 + return)<sup>years</sup><br>
+gap USD = FIRE number − projected portfolio<br>
+Coast FIRE is reached when projected portfolio ≥ FIRE number</p>
+<p>The worked example on this page: $100,000 × 1.07<sup>25</sup> = about $542,743 by age 60. That is $457,257 short of a $1,000,000 FIRE number, so Coast FIRE is not reached on these numbers alone.</p>
+
+<section class="cta" aria-label="Related tool">
+  <p><strong>Go deeper:</strong> Run the full version offline: the S2_02 FIRE &amp; Debt-Freedom Simulator applies this math to your own numbers, no subscription.</p>
+  <p><a href="https://masfaz.gumroad.com/l/sfadcu">S2_02 FIRE &amp; Debt-Freedom Simulator — $34.99 on Gumroad</a></p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational planning math only, not financial advice. Returns are an assumption you enter, not a prediction — real investment returns vary and can be negative. Check your own plan before relying on these estimates.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function fmtPct(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) + '%';
+}
+
+function calculateCoastFire(age, coastAge, portfolio, retPct, fire) {
+  var inputs = [age, coastAge, portfolio, retPct, fire];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (age <= 0) return { error: 'Current age must be greater than zero.' };
+  if (coastAge <= age) return { error: 'Coast age must be later than your current age.' };
+  if (portfolio < 0) return { error: 'Current portfolio cannot be negative.' };
+  if (retPct <= -100) return { error: 'Expected return must be greater than -100%.' };
+  if (fire <= 0) return { error: 'FIRE number must be greater than zero.' };
+  var years = coastAge - age;
+  var projected = portfolio * Math.pow(1 + retPct / 100, years);
+  var gap = fire - projected;
+  if (!isFinite(projected)) {
+    return { error: 'Those inputs do not give a valid projection. Check the numbers and try again.' };
+  }
+  return { projected: projected, years: years, fire: fire, gap: gap, reached: projected >= fire };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateCoastFire(
+    parseFloat(document.getElementById('age').value),
+    parseFloat(document.getElementById('coastAge').value),
+    parseFloat(document.getElementById('portfolio').value),
+    parseFloat(document.getElementById('ret').value),
+    parseFloat(document.getElementById('fire').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outProjected').textContent = fmtUSD(out.projected);
+  document.getElementById('outYears').textContent = fmtNum(out.years, 0) + ' years';
+  document.getElementById('outFire').textContent = fmtUSD(out.fire);
+  document.getElementById('outGap').textContent = fmtUSD(Math.abs(out.gap)) + (out.gap > 0 ? ' short' : ' surplus');
+  document.getElementById('outReached').textContent = out.reached ? 'Yes — Coast FIRE reached' : 'No — not yet';
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

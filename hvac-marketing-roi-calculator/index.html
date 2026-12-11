@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HVAC Marketing ROI Calculator — Ad Spend, Leads &amp; Return</title>
+<meta name="description" content="Free HVAC marketing ROI calculator. Enter your monthly ad spend, leads per month, lead-to-client rate and average client value, and get cost per lead, new clients, revenue and ROI.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "HVAC Marketing ROI Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free HVAC marketing ROI calculator. Calculates cost per lead, new clients, revenue, ROI and break-even clients from monthly ad spend, leads, lead-to-client rate and average client value.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Cost per lead, new clients per month, revenue per month, marketing ROI, break-even clients"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is HVAC marketing ROI calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revenue is new clients multiplied by average client value, where new clients are leads multiplied by the lead-to-client rate. ROI is revenue minus ad spend, divided by ad spend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is cost per lead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monthly ad spend divided by leads per month. For example, $5,000 of spend for 100 leads is $50 per lead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many clients do I need to break even?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide monthly ad spend by average client value. At $5,000 of spend and $500 per client, break-even is 10 clients a month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why might my real ROI be different?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lead quality, close rates, seasonality and repeat business all change real results. This calculator only totals the planning numbers you enter."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>HVAC Marketing ROI Calculator</h1>
+  <p>Work out whether your HVAC marketing pays for itself — from spend and leads to revenue and ROI.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> An HVAC business spending $5,000 a month for 100 leads pays $50 per lead. At a 20% lead-to-client rate it gains 20 clients, worth $500 each, for $10,000 revenue and 100% ROI. Break-even is 10 clients. Use your own lead and close rates, since results vary by market and season.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Monthly ad spend (USD)
+    <small>What you spend on marketing each month.</small>
+    <input id="spend" type="number" inputmode="decimal" step="any" value="5000" required>
+  </label>
+  <label>Leads per month
+    <small>How many leads the marketing brings in each month.</small>
+    <input id="leads" type="number" inputmode="decimal" step="any" value="100" required>
+  </label>
+  <label>Lead-to-client rate (%)
+    <small>Percent of leads that become paying clients.</small>
+    <input id="conv" type="number" inputmode="decimal" step="any" value="20" required>
+  </label>
+  <label>Average client value (USD)
+    <small>Average revenue from one new client.</small>
+    <input id="value" type="number" inputmode="decimal" step="any" value="500" required>
+  </label>
+  <button type="submit">Calculate marketing ROI</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Cost per lead</dt><dd id="outCpl">—</dd>
+    <dt>New clients per month</dt><dd class="big" id="outClients">—</dd>
+    <dt>Revenue per month</dt><dd id="outRevenue">—</dd>
+    <dt>Marketing ROI</dt><dd class="big" id="outRoi">—</dd>
+    <dt>Break-even clients</dt><dd id="outBreakeven">—</dd>
+  </dl>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">cost per lead USD = monthly ad spend ÷ leads per month<br>
+new clients = leads × lead-to-client%<br>
+revenue USD = new clients × average client value<br>
+ROI % = (revenue − ad spend) ÷ ad spend × 100<br>
+break-even clients = ad spend ÷ average client value</p>
+<p>The worked example on this page: $5,000 ÷ 100 leads = $50 per lead; 100 × 20% = 20 new clients; 20 × $500 = $10,000 revenue; ($10,000 − $5,000) ÷ $5,000 = 100% ROI; break-even is $5,000 ÷ $500 = 10 clients.</p>
+
+<section class="cta" aria-label="Related tool">
+  <p><strong>Go deeper:</strong> Go deeper: the S2_06 Marketing Agency Vault includes ready-made ad scripts and proposals for this industry.</p>
+  <p><a href="https://masfaz.gumroad.com/l/usgjyt">S2_06 Local Business Marketing Agency Vault + MRR — $67 on Gumroad</a></p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational planning math only, not business or financial advice. Figures are planning estimates from the numbers you enter — real lead quality, close rates and client values vary by market and season.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function fmtPct(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) + '%';
+}
+
+function calculateHvacRoi(spend, leads, convPct, value) {
+  var inputs = [spend, leads, convPct, value];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (spend <= 0) return { error: 'Monthly ad spend must be greater than zero.' };
+  if (leads <= 0) return { error: 'Leads per month must be greater than zero.' };
+  if (convPct < 0 || convPct > 100) return { error: 'Lead-to-client rate must be between 0% and 100%.' };
+  if (value <= 0) return { error: 'Average client value must be greater than zero.' };
+  var cpl = spend / leads;
+  var clients = leads * (convPct / 100);
+  var revenue = clients * value;
+  var roi = ((revenue - spend) / spend) * 100;
+  var breakeven = spend / value;
+  if (!isFinite(cpl) || !isFinite(roi)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return { cpl: cpl, clients: clients, revenue: revenue, roi: roi, breakeven: breakeven };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateHvacRoi(
+    parseFloat(document.getElementById('spend').value),
+    parseFloat(document.getElementById('leads').value),
+    parseFloat(document.getElementById('conv').value),
+    parseFloat(document.getElementById('value').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outCpl').textContent = fmtUSD(out.cpl);
+  document.getElementById('outClients').textContent = fmtNum(out.clients, 1) + ' clients';
+  document.getElementById('outRevenue').textContent = fmtUSD(out.revenue);
+  document.getElementById('outRoi').textContent = fmtPct(out.roi, 1);
+  document.getElementById('outBreakeven').textContent = fmtNum(out.breakeven, 1) + ' clients';
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

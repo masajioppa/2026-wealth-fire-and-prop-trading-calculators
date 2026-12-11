@@ -26,12 +26,22 @@
   #results dt{color:#5a6b60}
   #results dd{margin:0;font-weight:700;text-align:right}
   #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
   .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
   .cta a{color:#ffd97a;font-weight:700}
   .cta p{margin:6px 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
   footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
   .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
-  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -48,7 +58,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Maximum allowed loss, trailing drawdown floor, remaining buffer in dollars, remaining buffer percent"
+      "featureList": "Maximum allowed loss, trailing drawdown floor, remaining buffer in dollars, remaining buffer percent, locked Pro drawdown numbers"
     },
     {
       "@type": "FAQPage",
@@ -58,7 +68,7 @@
           "name": "How is the trailing drawdown floor calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Multiply your highest balance reached by one minus the drawdown percent. With an $11,000 highest balance and 10% trailing drawdown, the floor is $11,000 × 0.90 = $9,900. If your balance touches the floor, the drawdown limit is breached."
+            "text": "Multiply your highest balance reached by one minus the drawdown percent. With an $11,000 highest balance and 10% trailing drawdown, the floor is $11,000 \u00d7 0.90 = $9,900. If your balance touches the floor, the drawdown limit is breached."
           }
         },
         {
@@ -66,15 +76,15 @@
           "name": "What is the remaining drawdown buffer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your current balance minus the floor. At a $10,200 current balance with a $9,900 floor, the buffer is $300 — that is 3% of a $10,000 account."
+            "text": "Your current balance minus the floor. At a $10,200 current balance with a $9,900 floor, the buffer is $300 \u2014 that is 3% of a $10,000 account."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the maximum allowed loss on a $10,000 FTMO account?",
+          "name": "What are the locked Pro numbers in my result?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Account size multiplied by the drawdown percent. $10,000 × 10% = $1,000 of total allowed loss from the highest balance."
+            "text": "They are extra drawdown numbers computed from your inputs: the buffer after one more 1% peak gain, the number of losing trades in a row before a breach at 1% risk per trade, and a safe daily loss limit set at half your buffer. They stay locked on this free page; the Pro tool shows them on every trade."
           }
         },
         {
@@ -82,7 +92,7 @@
           "name": "Does this calculator guarantee I pass an FTMO challenge?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. This calculator only does the drawdown math. Passing a challenge depends on your trading, and the rules vary by challenge type — always check the official FTMO rules for your account."
+            "text": "No. This calculator only does the drawdown math. Passing a challenge depends on your trading, and the rules vary by challenge type \u2014 always check the official FTMO rules for your account."
           }
         }
       ]
@@ -99,7 +109,7 @@
 </header>
 
 <section aria-label="Direct answer">
-  <p class="geo"><strong>Direct answer:</strong> A $10,000 account with 10% trailing drawdown allows $1,000 of maximum loss. If the highest balance reached is $11,000, the drawdown floor is $9,900. At a $10,200 current balance, the remaining buffer is $300, or 3% of the account. Track the floor after every trade, because it moves up with your highest balance.</p>
+  <p class="geo"><strong>Direct answer:</strong> A $10,000 account with 10% trailing drawdown allows $1,000 maximum loss. If the highest balance reached is $11,000, the drawdown floor is $9,900. At a $10,200 current balance, the remaining buffer is $300, or 3% of the account. Track the floor after every trade; it rises with your highest balance.</p>
 </section>
 
 <h2>Calculator</h2>
@@ -133,18 +143,48 @@
     <dt>Remaining buffer</dt><dd id="outBuffer">—</dd>
     <dt>Buffer percent of account</dt><dd id="outBufferPct">—</dd>
   </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Buffer after one more 1% peak gain</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Losing trades in a row before breach (1% risk each)</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Safe daily loss limit (half your buffer)</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every trade in the Pro tool below.</p>
+  </div>
 </section>
 
 <h2>How the math works</h2>
 <p class="formula">max allowed loss = account size × drawdown%<br>
 trailing drawdown floor = highest balance × (1 − drawdown%)<br>
 remaining buffer = current balance − trailing drawdown floor<br>
-buffer % = remaining buffer ÷ account size × 100</p>
+buffer % = remaining buffer ÷ account size × 100<br>
+buffer after 1% peak gain = current balance − (highest balance × 1.01 × (1 − trailing drawdown%))<br>
+trades before breach = buffer ÷ (account size × 1%), rounded down, never below zero<br>
+safe daily loss limit = remaining buffer ÷ 2</p>
 <p>The worked example on this page: $10,000 × 10% = $1,000 maximum loss; the floor is $11,000 × (1 − 10%) = $9,900; the buffer is $10,200 − $9,900 = $300, or 3% of the account. Note the floor is set by the highest balance reached, so the buffer is the current balance minus the floor — not the other way round.</p>
 
-<section class="cta" aria-label="Related tool">
-  <p><strong>Go deeper:</strong> the Prop-Firm Risk Calculator + Edge Journal runs this sizing and drawdown math on every trade.</p>
-  <p><a href="https://masfaz.gumroad.com/l/zfpch">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=ftmo-10k-trailing-drawdown-calculator&utm_medium=calculator&utm_campaign=micro260">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/zfpch?utm_source=ftmo-10k-trailing-drawdown-calculator&utm_medium=calculator&utm_campaign=micro260">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=ftmo-10k-trailing-drawdown-calculator&utm_medium=calculator&utm_campaign=micro260">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is the trailing drawdown floor calculated?</strong></p>
+  <p>A: Multiply your highest balance reached by one minus the drawdown percent. With an $11,000 highest balance and 10% trailing drawdown, the floor is $11,000 × 0.90 = $9,900. If your balance touches the floor, the drawdown limit is breached.</p>
+  <p><strong>Q: What is the remaining drawdown buffer?</strong></p>
+  <p>A: Your current balance minus the floor. At a $10,200 current balance with a $9,900 floor, the buffer is $300 — that is 3% of a $10,000 account.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra drawdown numbers computed from your inputs: the buffer after one more 1% peak gain, the number of losing trades in a row before a breach at 1% risk per trade, and a safe daily loss limit set at half your buffer. They stay locked on this free page; the Pro tool shows them on every trade.</p>
+  <p><strong>Q: Does this calculator guarantee I pass an FTMO challenge?</strong></p>
+  <p>A: No. This calculator only does the drawdown math. Passing a challenge depends on your trading, and the rules vary by challenge type — always check the official FTMO rules for your account.</p>
 </section>
 
 <footer>
@@ -179,7 +219,12 @@ function calculateFtmo10kTrailingDrawdown(accountSize, drawdownPct, highest, cur
   if (!isFinite(floor) || !isFinite(buffer)) {
     return { error: 'Those inputs do not give a valid drawdown result. Check the numbers and try again.' };
   }
-  return { maxLoss: maxLoss, floor: floor, buffer: buffer, bufferPct: bufferPct };
+    var newPeak = highest * 1.01;
+  var newFloor = newPeak * (1 - drawdownPct / 100);
+  var proBufferAfterPeakGain = current - newFloor;
+  var proTradesBeforeBreach = Math.max(0, Math.floor(buffer / (accountSize * 0.01)));
+  var proSafeDailyLoss = buffer / 2;
+return { maxLoss: maxLoss, floor: floor, buffer: buffer, bufferPct: bufferPct , proBufferAfterPeakGain: proBufferAfterPeakGain, proTradesBeforeBreach: proTradesBeforeBreach, proSafeDailyLoss: proSafeDailyLoss };
 }
 document.getElementById('calc').addEventListener('submit', function (e) {
   e.preventDefault();

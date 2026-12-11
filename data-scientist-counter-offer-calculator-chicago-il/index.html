@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/data-scientist-counter-offer-calculator-chicago-il/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Scientist Counter-Offer Calculator Chicago IL — Negotiate Your Salary</title>
+<meta name="description" content="Free data scientist counter-offer calculator for Chicago, IL. Enter your current offer, target salary, market median and competing offer, and see what to ask, your uplift and its five-year value.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Data Scientist Counter-Offer Calculator Chicago IL",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free data scientist counter-offer calculator for Chicago, IL. Enter your current offer, target salary, market median and competing offer, and see what to ask, your uplift and its five-year value.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Counter-offer ask, salary uplift, uplift percent, five-year value of uplift, locked Pro negotiation numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is a counter-offer calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Take the highest of your target salary, the market median and any competing offer \u2014 that is your ask. For example, a $165,000 target against a $158,000 median and a $160,000 competing offer gives an ask of $165,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the five-year value larger than five times the uplift?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because each year's raise compounds on the higher base. Five years of a $20,000 uplift with 3% annual raises is worth $20,000 \u00d7 5.3091 = $106,182, not $100,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra negotiation numbers computed from your inputs: the monthly uplift, the ten-year value of the uplift with 3% annual raises, and how far your ask sits above the market median. They stay locked on this free page; the Pro tool shows them for every negotiation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee a higher offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only does the negotiation math. Whether an employer accepts your ask also depends on the role, the budget and the hiring market, so use the number as a starting point for a real conversation."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Data Scientist Counter-Offer Calculator Chicago IL</h1>
+  <p>Turn your target, the market median and a competing offer into one clear ask — and see what it is worth over five years.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> A data scientist in Chicago with a $145,000 offer, a $165,000 target, a $158,000 market median and a $160,000 competing offer should ask $165,000. The uplift is $20,000, or 13.79%, worth $106,182 over five years with 3% annual raises. Negotiate from the strongest number and document competing offers. Aim high.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Current offer (USD per year)
+    <input id="currentOffer" type="number" inputmode="decimal" step="any" value="145000" required>
+  </label>
+  <label>Target salary (USD per year)
+    <input id="targetSalary" type="number" inputmode="decimal" step="any" value="165000" required>
+  </label>
+  <label>Market median salary (USD per year)
+    <small>The typical pay for this role in Chicago, IL.</small>
+    <input id="marketMedian" type="number" inputmode="decimal" step="any" value="158000" required>
+  </label>
+  <label>Competing offer (USD per year)
+    <small>Use your current offer if you have no competing offer.</small>
+    <input id="competingOffer" type="number" inputmode="decimal" step="any" value="160000" required>
+  </label>
+  <button type="submit">Calculate my counter-offer</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Ask (counter-offer)</dt><dd class="big" id="outAsk">—</dd>
+    <dt>Uplift over current offer</dt><dd id="outUplift">—</dd>
+    <dt>Uplift percent</dt><dd id="outUpliftPct">—</dd>
+    <dt>Five-year value of uplift</dt><dd id="outFiveYear">—</dd>
+  </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Monthly uplift</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Ten-year value of the uplift</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Ask as % above the market median</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown for every negotiation in the Pro tool below.</p>
+  </div>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">ask = max(target salary, market median, competing offer)<br>
+uplift = ask − current offer<br>
+uplift % = uplift ÷ current offer × 100<br>
+five-year value = uplift × 5.3091 (five years of 3% annual raises)<br>
+monthly uplift = uplift ÷ 12<br>
+ten-year value = uplift × 11.4639 (ten years of 3% annual raises)</p>
+<p>The worked example on this page: the ask is max($165,000, $158,000, $160,000) = $165,000. The uplift over a $145,000 offer is $20,000, or 13.79%. Over five years at 3% annual raises that uplift is worth $20,000 × 5.3091 = $106,182.</p>
+
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_data_scientist_counter_offer_calculator_chicago_il&utm_medium=micro_site&utm_campaign=calc_04_salary_comp&utm_content=top_cta">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/fxhty?utm_source=gh_data_scientist_counter_offer_calculator_chicago_il&utm_medium=micro_site&utm_campaign=calc_04_salary_comp&utm_content=locked_metric_cta">6-Figure Career &amp; Interview OS — $39 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_data_scientist_counter_offer_calculator_chicago_il&utm_medium=micro_site&utm_campaign=calc_04_salary_comp&utm_content=bundle_upsell">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is a counter-offer calculated?</strong></p>
+  <p>A: Take the highest of your target salary, the market median and any competing offer — that is your ask. For example, a $165,000 target against a $158,000 median and a $160,000 competing offer gives an ask of $165,000.</p>
+  <p><strong>Q: Why is the five-year value larger than five times the uplift?</strong></p>
+  <p>A: Because each year's raise compounds on the higher base. Five years of a $20,000 uplift with 3% annual raises is worth $20,000 × 5.3091 = $106,182, not $100,000.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra negotiation numbers computed from your inputs: the monthly uplift, the ten-year value of the uplift with 3% annual raises, and how far your ask sits above the market median. They stay locked on this free page; the Pro tool shows them for every negotiation.</p>
+  <p><strong>Q: Does this calculator guarantee a higher offer?</strong></p>
+  <p>A: No. It only does the negotiation math. Whether an employer accepts your ask also depends on the role, the budget and the hiring market, so use the number as a starting point for a real conversation.</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not career or financial advice. Salary data changes over time and varies by company, so check current market pay for this role in Chicago, IL before negotiating.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+
+function calculateCounterOffer(currentOffer, targetSalary, marketMedian, competingOffer) {
+  var inputs = [currentOffer, targetSalary, marketMedian, competingOffer];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (currentOffer <= 0) return { error: 'Current offer must be greater than zero.' };
+  if (targetSalary <= 0) return { error: 'Target salary must be greater than zero.' };
+  if (marketMedian <= 0) return { error: 'Market median must be greater than zero.' };
+  if (competingOffer <= 0) return { error: 'Competing offer must be greater than zero.' };
+  var ask = Math.max(targetSalary, marketMedian, competingOffer);
+  var uplift = ask - currentOffer;
+  var upliftPct = (uplift / currentOffer) * 100;
+  var fiveYear = uplift * 5.3091;
+  var monthlyUplift = uplift / 12;
+  var tenYear = uplift * 11.4638793;
+  var askVsMedianPct = ((ask - marketMedian) / marketMedian) * 100;
+  if (!isFinite(fiveYear) || !isFinite(tenYear)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return { ask: ask, uplift: uplift, upliftPct: upliftPct, fiveYear: fiveYear, proMonthlyUplift: monthlyUplift, proTenYear: tenYear, proAskVsMedianPct: askVsMedianPct };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateCounterOffer(
+    parseFloat(document.getElementById('currentOffer').value),
+    parseFloat(document.getElementById('targetSalary').value),
+    parseFloat(document.getElementById('marketMedian').value),
+    parseFloat(document.getElementById('competingOffer').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outAsk').textContent = fmtUSD(out.ask);
+  document.getElementById('outUplift').textContent = fmtUSD(out.uplift);
+  document.getElementById('outUpliftPct').textContent = fmtNum(out.upliftPct, 2) + '%';
+  document.getElementById('outFiveYear').textContent = fmtUSD(out.fiveYear);
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

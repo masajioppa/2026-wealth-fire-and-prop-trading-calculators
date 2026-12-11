@@ -26,12 +26,22 @@
   #results dt{color:#5a6b60}
   #results dd{margin:0;font-weight:700;text-align:right}
   #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
   .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
   .cta a{color:#ffd97a;font-weight:700}
   .cta p{margin:6px 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
   footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
   .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
-  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -48,7 +58,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Cost per lead, new clients per month, monthly revenue, ROI percent, break-even clients"
+      "featureList": "Cost per lead, new clients per month, monthly revenue, ROI percent, break-even clients, locked Pro ROI numbers"
     },
     {
       "@type": "FAQPage",
@@ -71,10 +81,10 @@
         },
         {
           "@type": "Question",
-          "name": "How many clients break even?",
+          "name": "What are the locked Pro numbers in my result?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ad spend divided by average client value. $3,200 \u00f7 $450 = 7.1 clients, so eight signed clients cover the month\u2019s spend."
+            "text": "They are extra marketing numbers computed from your inputs: your revenue if your close rate rose 5 points, the leads needed for double your return, and your profit if ad spend rose 20%. They stay locked on this free page; the Pro tool shows them on every campaign."
           }
         },
         {
@@ -131,6 +141,15 @@
     <dt>ROI</dt><dd class="big" id="outROI">—</dd>
     <dt>Break-even clients</dt><dd id="outBreakEven">—</dd>
   </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Revenue if your close rate rose 5 points</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Leads needed for double your return</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Profit if ad spend rose 20%</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every campaign in the Pro tool below.</p>
+  </div>
 </section>
 
 <h2>How the math works</h2>
@@ -138,12 +157,21 @@
 new clients = leads × lead-to-client %<br>
 revenue = new clients × average client value<br>
 ROI % = (revenue − ad spend) ÷ ad spend × 100<br>
-break-even clients = ad spend ÷ average client value</p>
+break-even clients = ad spend ÷ average client value<br>
+revenue at +5 close points = leads × (close rate + 5%) × client value<br>
+leads for double return = (3 × ad spend ÷ client value) ÷ close rate<br>
+profit after 20% spend rise = revenue − ad spend × 1.2</p>
 <p>The worked example on this page: $3,200 ÷ 64 leads = $50 per lead; 64 × 30% = 19.2 clients; 19.2 × $450 = $8,640 revenue; ($8,640 − $3,200) ÷ $3,200 = 170% ROI; break-even $3,200 ÷ $450 = 7.1 clients, so eight signed clients cover the month.</p>
 
-<section class="cta" aria-label="Related tool">
-  <p><strong>Go deeper:</strong> the Local Business Marketing Agency Vault + MRR includes ready-made ad scripts and proposals for this industry.</p>
-  <p><a href="https://masfaz.gumroad.com/l/usgjyt">Local Business Marketing Agency Vault + MRR — $67 on Gumroad</a></p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=chiropractic-clinic-marketing-roi-calculator&utm_medium=calculator&utm_campaign=micro260">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/usgjyt?utm_source=chiropractic-clinic-marketing-roi-calculator&utm_medium=calculator&utm_campaign=micro260">Local Business Marketing Agency Vault + MRR — $67 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=chiropractic-clinic-marketing-roi-calculator&utm_medium=calculator&utm_campaign=micro260">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
 </section>
 
 <section>
@@ -152,8 +180,8 @@ break-even clients = ad spend ÷ average client value</p>
   <p>A: Revenue minus ad spend, divided by ad spend. With $3,200 of spend and $8,640 of revenue, ROI is ($8,640 − $3,200) ÷ $3,200 = 170%.</p>
   <p><strong>Q: What is cost per lead?</strong></p>
   <p>A: Monthly ad spend divided by leads per month. $3,200 of spend for 64 leads is $50 per lead.</p>
-  <p><strong>Q: How many clients break even?</strong></p>
-  <p>A: Ad spend divided by average client value. $3,200 ÷ $450 = 7.1 clients, so eight signed clients cover the month’s spend.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra marketing numbers computed from your inputs: your revenue if your close rate rose 5 points, the leads needed for double your return, and your profit if ad spend rose 20%. They stay locked on this free page; the Pro tool shows them on every campaign.</p>
   <p><strong>Q: Does this calculator guarantee these results?</strong></p>
   <p>A: No. It only does the math on the numbers you enter. Real lead quality, close rates and client values vary by market and season.</p>
 </section>
@@ -187,7 +215,10 @@ function calculateChiropracticROI(spend, leads, conversionPct, clientValue) {
   if (!isFinite(costPerLead) || !isFinite(revenue) || !isFinite(roi) || !isFinite(breakEven)) {
     return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
   }
-  return { costPerLead: costPerLead, clients: clients, revenue: revenue, roi: roi, breakEven: breakEven };
+    var proRevenuePlus5 = leads * ((conversionPct + 5) / 100) * clientValue;
+  var proLeadsDouble = conversionPct > 0 ? (3 * spend / clientValue) / (conversionPct / 100) : 0;
+  var proProfitSpendPlus20 = revenue - spend * 1.2;
+return { costPerLead: costPerLead, clients: clients, revenue: revenue, roi: roi, breakEven: breakEven , proRevenuePlus5: proRevenuePlus5, proLeadsDouble: proLeadsDouble, proProfitSpendPlus20: proProfitSpendPlus20 };
 }
 document.getElementById('calc').addEventListener('submit', function (e) {
   e.preventDefault();

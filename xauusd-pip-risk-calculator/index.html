@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAUUSD Pip Risk Calculator — Gold Position Size by Pip Risk</title>
+<meta name="description" content="Free XAUUSD pip risk calculator. Enter your account balance, risk per trade, stop loss in pips and pip value per lot, and get risk in dollars, position size in lots, and dollars at risk per pip.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "XAUUSD Pip Risk Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free XAUUSD pip risk calculator. Calculates risk in dollars, position size in lots and units, and dollars at risk per pip from balance, risk per trade, stop loss in pips and pip value per lot.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Risk in dollars, position size in lots and units, dollars at risk per pip"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is XAUUSD pip risk calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Risk in dollars equals account balance multiplied by risk percent per trade. Divide that risk by the stop distance in pips multiplied by the pip value per lot to get position size in lots. For example, $500 of risk divided by 20 pips at $10 pip value per lot equals 2.5 lots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much money is at risk per pip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply your position size in lots by the pip value per lot. With 2.5 lots at $10 per pip per lot, each pip of movement is worth $25."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What pip value should I use for gold?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pip value for XAUUSD depends on your broker, lot definition and account currency. Many brokers quote $10 per pip per standard lot, but you should check your broker's specification for the pair you trade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee a profitable gold trade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This calculator only does the position-sizing math. Trading gold involves risk, and no calculator can guarantee a profit or passing a prop-firm challenge."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>XAUUSD Pip Risk Calculator</h1>
+  <p>Size your gold trade from the stop-loss first, so one loss never costs more than the risk you planned.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> A $50,000 account risking 1% per trade risks $500. With a 20-pip stop and $10 pip value per lot, position size is 2.5 lots. Each pip then risks $25, and the stop risks $500. Size from your stop first, then check your prop-firm drawdown and daily loss rules before trading.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Account balance (USD)
+    <input id="balance" type="number" inputmode="decimal" step="any" value="50000" required>
+  </label>
+  <label>Risk per trade (%)
+    <small>1% of a $50,000 account is $500 of risk.</small>
+    <input id="riskPct" type="number" inputmode="decimal" step="any" value="1" required>
+  </label>
+  <label>Stop loss (pips)
+    <small>Distance from entry to stop-loss, in pips.</small>
+    <input id="stopPips" type="number" inputmode="decimal" step="any" value="20" required>
+  </label>
+  <label>Pip value per lot (USD)
+    <small>Often $10 per lot for XAUUSD at 0.01 pip size. Check your broker&#x27;s specification.</small>
+    <input id="pipValue" type="number" inputmode="decimal" step="any" value="10" required>
+  </label>
+  <button type="submit">Calculate pip risk</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Risk per trade</dt><dd id="outRisk">—</dd>
+    <dt>Position size</dt><dd class="big" id="outLots">—</dd>
+    <dt>Position size</dt><dd id="outUnits">—</dd>
+    <dt>Dollars at risk per pip</dt><dd id="outPerPip">—</dd>
+    <dt>Total risk if stop is hit</dt><dd id="outTotalRisk">—</dd>
+  </dl>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">risk USD = balance × risk%<br>
+position size (lots) = risk USD ÷ (stop pips × pip value per lot)<br>
+position size (units) = lots × 100,000<br>
+dollars at risk per pip = lots × pip value per lot<br>
+total risk if stop is hit = dollars per pip × stop pips</p>
+<p>The worked example on this page: $50,000 × 1% = $500 risk; $500 ÷ (20 pips × $10) = 2.5 lots (250,000 units); each pip risks 2.5 × $10 = $25, and 20 pips × $25 = $500 at the stop.</p>
+
+<section class="cta" aria-label="Related tool">
+  <p><strong>Go deeper:</strong> Go deeper: the S2_04 Prop-Firm Risk Calculator + Edge Journal runs this sizing and drawdown math on every trade.</p>
+  <p><a href="https://masfaz.gumroad.com/l/zfpch">S2_04 Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It does not guarantee any trading result. Gold is volatile and pip values vary by broker and account currency — check your broker&#x27;s specification before trading.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function fmtPct(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) + '%';
+}
+
+function calculateXauusdPipRisk(balance, riskPct, stopPips, pipValue) {
+  var inputs = [balance, riskPct, stopPips, pipValue];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (balance <= 0) return { error: 'Account balance must be greater than zero.' };
+  if (riskPct <= 0) return { error: 'Risk per trade must be greater than zero.' };
+  if (stopPips <= 0) return { error: 'Stop loss in pips must be greater than zero.' };
+  if (pipValue <= 0) return { error: 'Pip value per lot must be greater than zero.' };
+  var riskUSD = balance * (riskPct / 100);
+  var lots = riskUSD / (stopPips * pipValue);
+  var units = lots * 100000;
+  var perPip = lots * pipValue;
+  var totalRisk = perPip * stopPips;
+  if (!isFinite(lots) || !isFinite(perPip)) {
+    return { error: 'Those inputs do not give a valid position size. Check the numbers and try again.' };
+  }
+  return { riskUSD: riskUSD, lots: lots, units: units, perPip: perPip, totalRisk: totalRisk };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateXauusdPipRisk(
+    parseFloat(document.getElementById('balance').value),
+    parseFloat(document.getElementById('riskPct').value),
+    parseFloat(document.getElementById('stopPips').value),
+    parseFloat(document.getElementById('pipValue').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outRisk').textContent = fmtUSD(out.riskUSD);
+  document.getElementById('outLots').textContent = fmtNum(out.lots, 2) + ' lots';
+  document.getElementById('outUnits').textContent = fmtNum(out.units, 0) + ' units';
+  document.getElementById('outPerPip').textContent = fmtUSD(out.perPip);
+  document.getElementById('outTotalRisk').textContent = fmtUSD(out.totalRisk);
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

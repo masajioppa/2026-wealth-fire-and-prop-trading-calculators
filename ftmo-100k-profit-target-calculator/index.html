@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTMO 100K Profit Target Calculator — Trades to Target</title>
+<meta name="description" content="Free FTMO 100K profit target calculator. Enter your account size, profit target percent, current balance and average win per trade, and see your target in dollars, remaining profit and how many winning trades you need.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "FTMO 100K Profit Target Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free FTMO 100K profit target calculator. Calculates the profit target in dollars, the profit already made, the remaining profit and the number of winning trades needed at your average win from account size, target percent, current balance and average win per trade.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Profit target in dollars, profit already made, remaining profit, trades needed at average win"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the profit target calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Account size multiplied by the target percent. A $100,000 account with a 10% target needs $10,000 of profit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many trades do I need to reach the target?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the remaining profit by your average win per trade. With $7,000 left and a $500 average win, that is 14 winning trades — before losses, fees and drawdown limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as profit already made?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your current balance minus your account size. At $103,000 on a $100,000 account, $3,000 of profit is already made."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee I pass the challenge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only does the target math. Real trading includes losing trades, and the drawdown rules still apply — check the official FTMO rules for your account."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>FTMO 100K Profit Target Calculator</h1>
+  <p>Turn the 10% target into a number of trades, so you can plan the challenge trade by trade.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> A $100,000 account with a 10% profit target needs $10,000 of profit. At a $103,000 current balance, $3,000 is already made and $7,000 remains. At a $500 average win, that is 14 winning trades to reach the target, before losses and fees. Track your drawdown alongside the target, since both rules apply at once.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Account size (USD)
+    <small>The starting balance of your challenge account.</small>
+    <input id="accountSize" type="number" inputmode="decimal" step="any" value="100000" required>
+  </label>
+  <label>Profit target (%)
+    <small>The profit target for your challenge, usually 10%.</small>
+    <input id="targetPct" type="number" inputmode="decimal" step="any" value="10" required>
+  </label>
+  <label>Current balance (USD)
+    <small>Your balance right now.</small>
+    <input id="current" type="number" inputmode="decimal" step="any" value="103000" required>
+  </label>
+  <label>Average win per trade (USD)
+    <small>Your average winning trade, in dollars.</small>
+    <input id="avgWin" type="number" inputmode="decimal" step="any" value="500" required>
+  </label>
+  <button type="submit">Calculate profit target</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Profit target</dt><dd id="outTarget">—</dd>
+    <dt>Profit already made</dt><dd id="outMade">—</dd>
+    <dt>Remaining profit</dt><dd id="outRemaining">—</dd>
+    <dt>Trades needed at average win</dt><dd class="big" id="outTrades">—</dd>
+  </dl>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">profit target = account size × target%<br>
+profit already made = current balance − account size<br>
+remaining profit = profit target − profit already made<br>
+trades needed = remaining profit ÷ average win per trade (rounded up)</p>
+<p>The worked example on this page: $100,000 × 10% = $10,000 target; $103,000 − $100,000 = $3,000 already made; $10,000 − $3,000 = $7,000 remaining; $7,000 ÷ $500 = 14 trades.</p>
+
+<section class="cta" aria-label="Related tool">
+  <p><strong>Go deeper:</strong> Go deeper: the S2_04 Prop-Firm Risk Calculator + Edge Journal runs this sizing and drawdown math on every trade.</p>
+  <p><a href="https://masfaz.gumroad.com/l/zfpch">S2_04 Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It does not guarantee passing a prop-firm challenge. Profit targets and drawdown rules vary by challenge type — check the official FTMO rules for your account before trading.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function fmtPct(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) + '%';
+}
+
+function calculateFtmo100kProfitTarget(accountSize, targetPct, current, avgWin) {
+  var inputs = [accountSize, targetPct, current, avgWin];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (accountSize <= 0) return { error: 'Account size must be greater than zero.' };
+  if (targetPct <= 0) return { error: 'Profit target must be greater than zero.' };
+  if (current <= 0) return { error: 'Current balance must be greater than zero.' };
+  if (avgWin <= 0) return { error: 'Average win per trade must be greater than zero.' };
+  var target = accountSize * (targetPct / 100);
+  var made = current - accountSize;
+  var remaining = target - made;
+  var trades = remaining > 0 ? Math.ceil(remaining / avgWin) : 0;
+  if (!isFinite(target) || !isFinite(trades)) {
+    return { error: 'Those inputs do not give a valid target result. Check the numbers and try again.' };
+  }
+  return { target: target, made: made, remaining: remaining, trades: trades };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateFtmo100kProfitTarget(
+    parseFloat(document.getElementById('accountSize').value),
+    parseFloat(document.getElementById('targetPct').value),
+    parseFloat(document.getElementById('current').value),
+    parseFloat(document.getElementById('avgWin').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outTarget').textContent = fmtUSD(out.target);
+  document.getElementById('outMade').textContent = fmtUSD(out.made);
+  document.getElementById('outRemaining').textContent = fmtUSD(out.remaining);
+  document.getElementById('outTrades').textContent = fmtNum(out.trades, 0) + ' trades';
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

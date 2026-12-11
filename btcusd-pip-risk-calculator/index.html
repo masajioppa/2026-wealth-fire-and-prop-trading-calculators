@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/btcusd-pip-risk-calculator/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTCUSD Pip Risk Calculator — Bitcoin Position Size by Pip Risk</title>
+<meta name="description" content="Free BTCUSD pip risk calculator. Enter your account balance, risk per trade, stop loss in pips and pip value per lot, and get risk in dollars, position size in lots, and dollars at risk per pip.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "BTCUSD Pip Risk Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free BTCUSD pip risk calculator. Calculates risk in dollars, position size in lots and units, and dollars at risk per pip from balance, risk per trade, stop loss in pips and pip value per lot.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Risk in dollars, position size in lots and units, dollars at risk per pip, locked Pro risk numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is BTCUSD pip risk calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Risk in dollars equals account balance multiplied by risk percent per trade. Divide that risk by the stop distance in pips multiplied by the pip value per lot to get position size in lots. For example, $500 of risk divided by 100 pips at $10 pip value per lot equals 0.5 lots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much money is at risk per pip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply your position size in lots by the pip value per lot. With 0.5 lots at $10 per pip per lot, each pip of movement is worth $5."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra risk numbers computed from your inputs: risk if your stop widens 1.5 times, position size at half risk, and the account drawdown after five losing trades at this risk. They stay locked on this free page; the Pro tool shows them on every trade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee a profitable Bitcoin trade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This calculator only does the position-sizing math. Trading Bitcoin involves risk, and no calculator can guarantee a profit or passing a prop-firm challenge."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>BTCUSD Pip Risk Calculator</h1>
+  <p>Size your Bitcoin trade from the stop-loss first, so one loss never costs more than the risk you planned.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> A $50,000 account risking 1% per trade risks $500. With a 100-pip stop and $10 pip value per lot, position size is 0.5 lots. Each pip then risks $5, and the stop risks $500. Size from your stop first, then check your prop-firm drawdown and daily loss rules before trading.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Account balance (USD)
+    <input id="balance" type="number" inputmode="decimal" step="any" value="50000" required>
+  </label>
+  <label>Risk per trade (%)
+    <small>1% of a $50,000 account is $500 of risk.</small>
+    <input id="riskPct" type="number" inputmode="decimal" step="any" value="1" required>
+  </label>
+  <label>Stop loss (pips)
+    <small>Distance from entry to stop-loss, in pips.</small>
+    <input id="stopPips" type="number" inputmode="decimal" step="any" value="100" required>
+  </label>
+  <label>Pip value per lot (USD)
+    <small>Often $10 per lot for BTCUSD. Check your broker&#x27;s specification.</small>
+    <input id="pipValue" type="number" inputmode="decimal" step="any" value="10" required>
+  </label>
+  <button type="submit">Calculate pip risk</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Risk per trade</dt><dd id="outRisk">—</dd>
+    <dt>Position size</dt><dd class="big" id="outLots">—</dd>
+    <dt>Position size</dt><dd id="outUnits">—</dd>
+    <dt>Dollars at risk per pip</dt><dd id="outPerPip">—</dd>
+    <dt>Total risk if stop is hit</dt><dd id="outTotalRisk">—</dd>
+  </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Risk if your stop widens 1.5&times;</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Position size at half risk (0.5&times;)</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Account drawdown after 5 losing trades</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every trade in the Pro tool below.</p>
+  </div>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">risk USD = balance × risk%<br>
+position size (lots) = risk USD ÷ (stop pips × pip value per lot)<br>
+position size (units) = lots × 100,000<br>
+dollars at risk per pip = lots × pip value per lot<br>
+total risk if stop is hit = dollars per pip × stop pips<br>
+risk if stop widens 1.5× = risk USD × 1.5<br>
+position size at half risk = position size × 0.5<br>
+drawdown after 5 losing trades = risk USD × 5</p>
+<p>The worked example on this page: $50,000 × 1% = $500 risk; $500 ÷ (100 pips × $10) = 0.5 lots (50,000 units); each pip risks 0.5 × $10 = $5, and 100 pips × $5 = $500 at the stop.</p>
+
+<p>Pip risk is only half the job — it feeds straight into sizing. See how the risk per pip turns into lots with <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-50k-position-size-calculator/">position sizing for a $50,000 FTMO account</a>, or run the same step on a smaller account with <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/fundednext-25k-position-size-calculator/">position sizing for a $25,000 FundedNext account</a>.</p>
+<p>Bitcoin moves fast, so it pays to check the numbers at another size as well: <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/e8-funding-200k-position-size-calculator/">position sizing for a $200,000 E8 Funding account</a> and <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/xauusd-pip-risk-calculator/">pip risk for gold (XAUUSD)</a> both use the same formula with different inputs.</p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_btcusd_pip_risk_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=top_cta">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/zfpch?utm_source=gh_btcusd_pip_risk_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=locked_metric_cta">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_btcusd_pip_risk_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=bundle_upsell">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is BTCUSD pip risk calculated?</strong></p>
+  <p>A: Risk in dollars equals account balance multiplied by risk percent per trade. Divide that risk by the stop distance in pips multiplied by the pip value per lot to get position size in lots. For example, $500 of risk divided by 100 pips at $10 pip value per lot equals 0.5 lots.</p>
+  <p><strong>Q: How much money is at risk per pip?</strong></p>
+  <p>A: Multiply your position size in lots by the pip value per lot. With 0.5 lots at $10 per pip per lot, each pip of movement is worth $5.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra risk numbers computed from your inputs: risk if your stop widens 1.5 times, position size at half risk, and the account drawdown after five losing trades at this risk. They stay locked on this free page; the Pro tool shows them on every trade.</p>
+  <p><strong>Q: Does this calculator guarantee a profitable Bitcoin trade?</strong></p>
+  <p>A: No. This calculator only does the position-sizing math. Trading Bitcoin involves risk, and no calculator can guarantee a profit or passing a prop-firm challenge.</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It does not guarantee any trading result. Bitcoin is volatile and pip values vary by broker and account currency — check your broker's specification before trading.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function fmtPct(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) + '%';
+}
+
+function calculateBtcusdPipRisk(balance, riskPct, stopPips, pipValue) {
+  var inputs = [balance, riskPct, stopPips, pipValue];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (balance <= 0) return { error: 'Account balance must be greater than zero.' };
+  if (riskPct <= 0) return { error: 'Risk per trade must be greater than zero.' };
+  if (stopPips <= 0) return { error: 'Stop loss in pips must be greater than zero.' };
+  if (pipValue <= 0) return { error: 'Pip value per lot must be greater than zero.' };
+  var riskUSD = balance * (riskPct / 100);
+  var lots = riskUSD / (stopPips * pipValue);
+  var units = lots * 100000;
+  var perPip = lots * pipValue;
+  var totalRisk = perPip * stopPips;
+  if (!isFinite(lots) || !isFinite(perPip)) {
+    return { error: 'Those inputs do not give a valid position size. Check the numbers and try again.' };
+  }
+  var proRiskWidened = riskUSD * 1.5;
+  var proLotsHalfRisk = lots * 0.5;
+  var proFiveLossUSD = riskUSD * 5;
+  var proFiveLossPct = riskPct * 5;
+  return { riskUSD: riskUSD, lots: lots, units: units, perPip: perPip, totalRisk: totalRisk, proRiskWidened: proRiskWidened, proLotsHalfRisk: proLotsHalfRisk, proFiveLossUSD: proFiveLossUSD, proFiveLossPct: proFiveLossPct };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateBtcusdPipRisk(
+    parseFloat(document.getElementById('balance').value),
+    parseFloat(document.getElementById('riskPct').value),
+    parseFloat(document.getElementById('stopPips').value),
+    parseFloat(document.getElementById('pipValue').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outRisk').textContent = fmtUSD(out.riskUSD);
+  document.getElementById('outLots').textContent = fmtNum(out.lots, 2) + ' lots';
+  document.getElementById('outUnits').textContent = fmtNum(out.units, 0) + ' units';
+  document.getElementById('outPerPip').textContent = fmtUSD(out.perPip);
+  document.getElementById('outTotalRisk').textContent = fmtUSD(out.totalRisk);
+  res.style.display = 'block';
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79cf8e6b26f04eb28a60b1588eaef18a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

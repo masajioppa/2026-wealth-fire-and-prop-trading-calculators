@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://myfundedfx-100k-trailing-drawdown-calculator.pages.dev/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyFundedFX 100K Trailing Drawdown Calculator — Know Your Buffer</title>
+<meta name="description" content="Free MyFundedFX 100K trailing drawdown calculator. Enter your account size, drawdown percent, current balance and highest balance, and see your maximum allowed loss, trailing floor, remaining buffer and buffer percent.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "MyFundedFX 100K Trailing Drawdown Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free MyFundedFX 100K trailing drawdown calculator. Enter your account size, drawdown percent, current balance and highest balance, and see your maximum allowed loss, trailing floor, remaining buffer and buffer percent.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Maximum allowed loss, trailing floor, remaining drawdown buffer, buffer percent, locked Pro drawdown numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the trailing drawdown buffer calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Work out the trailing floor first: your highest balance times one minus the drawdown percent. Then take your current balance minus that floor. For example, a $104,000 peak at 8% drawdown gives a $95,680 floor, so a $96,000 balance leaves a $320 buffer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if my balance falls below the trailing floor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Falling below the floor means the allowed drawdown is used up. Most prop firms close or fail the account then, so check the buffer before each trade and read the current MyFundedFX rules on their own website."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra drawdown numbers worked out from your inputs: the loss from your peak balance to the floor, the buffer left after a further $1,000 fall, and how much of the maximum drawdown you have already used. They stay locked here; the Pro tool shows them on every account check."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee I keep my MyFundedFX account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The page only handles the drawdown math. Keeping an account also depends on your trading, daily loss limits and the current MyFundedFX rules, which you should check on MyFundedFX\u2019s own website."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>MyFundedFX 100K Trailing Drawdown Calculator</h1>
+  <p>Check how much room you have left before the trailing drawdown floor stops your account.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> A $100,000 MyFundedFX account with an 8% trailing drawdown allows at most $8,000 of loss. With a $104,000 peak balance, the trailing floor is $95,680. A current balance of $96,000 leaves a $320 buffer, or 0.32% of the account. Watch the floor after each trade to stay funded. Check daily.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Account size (USD)
+    <input id="accountSize" type="number" inputmode="decimal" step="any" value="100000" required>
+  </label>
+  <label>Trailing drawdown (%)
+    <small>The percent the account can fall from its highest balance.</small>
+    <input id="drawdownPct" type="number" inputmode="decimal" step="any" value="8" required>
+  </label>
+  <label>Current balance (USD)
+    <input id="currentBalance" type="number" inputmode="decimal" step="any" value="96000" required>
+  </label>
+  <label>Highest balance reached (USD)
+    <small>The highest balance your account has reached so far.</small>
+    <input id="highestBalance" type="number" inputmode="decimal" step="any" value="104000" required>
+  </label>
+  <button type="submit">Calculate trailing drawdown</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Maximum allowed loss</dt><dd id="outMaxLoss">—</dd>
+    <dt>Trailing floor</dt><dd id="outFloor">—</dd>
+    <dt>Remaining buffer</dt><dd class="big" id="outBuffer">—</dd>
+    <dt>Buffer percent</dt><dd id="outBufferPct">—</dd>
+  </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Loss from your highest balance to the floor</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Buffer if your balance falls $1,000 more</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Drawdown already used, as % of the maximum</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every account check in the Pro tool below.</p>
+  </div>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">maximum allowed loss = account size × trailing drawdown%<br>
+trailing floor = highest balance × (1 − trailing drawdown%)<br>
+remaining buffer = current balance − trailing floor<br>
+buffer % = remaining buffer ÷ account size × 100<br>
+loss from peak to floor = highest balance − trailing floor<br>
+buffer after a further $1,000 fall = remaining buffer − $1,000<br>
+drawdown used % = (highest balance − current balance) ÷ maximum allowed loss × 100</p>
+<p>The worked example on this page: 8% of $100,000 is an $8,000 maximum loss. A $104,000 peak gives a trailing floor of $104,000 × 0.92 = $95,680. A current balance of $96,000 leaves a buffer of $96,000 − $95,680 = $320, or 0.32% of the account.</p>
+
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=cf_myfundedfx_100k_trailing_drawdown_calculator&utm_medium=micro_site&utm_campaign=calc_01_prop_drawdown&utm_content=top_cta">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/zfpch?utm_source=cf_myfundedfx_100k_trailing_drawdown_calculator&utm_medium=micro_site&utm_campaign=calc_01_prop_drawdown&utm_content=locked_metric_cta">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=cf_myfundedfx_100k_trailing_drawdown_calculator&utm_medium=micro_site&utm_campaign=calc_01_prop_drawdown&utm_content=bundle_upsell">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is the trailing drawdown buffer calculated?</strong></p>
+  <p>A: Work out the trailing floor first: your highest balance times one minus the drawdown percent. Then take your current balance minus that floor. For example, a $104,000 peak at 8% drawdown gives a $95,680 floor, so a $96,000 balance leaves a $320 buffer.</p>
+  <p><strong>Q: What happens if my balance falls below the trailing floor?</strong></p>
+  <p>A: Falling below the floor means the allowed drawdown is used up. Most prop firms close or fail the account then, so check the buffer before each trade and read the current MyFundedFX rules on their own website.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra drawdown numbers worked out from your inputs: the loss from your peak balance to the floor, the buffer left after a further $1,000 fall, and how much of the maximum drawdown you have already used. They stay locked here; the Pro tool shows them on every account check.</p>
+  <p><strong>Q: Does this calculator guarantee I keep my MyFundedFX account?</strong></p>
+  <p>A: No. The page only handles the drawdown math. Keeping an account also depends on your trading, daily loss limits and the current MyFundedFX rules, which you should check on MyFundedFX’s own website.</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It does not guarantee any trading result. MyFundedFX rules, including drawdown and daily loss limits, change over time — check them on MyFundedFX’s own website before trading.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+
+function calculateTrailingDrawdown(accountSize, drawdownPct, currentBalance, highestBalance) {
+  var inputs = [accountSize, drawdownPct, currentBalance, highestBalance];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (accountSize <= 0) return { error: 'Account size must be greater than zero.' };
+  if (drawdownPct <= 0 || drawdownPct >= 100) return { error: 'Trailing drawdown must be between 0% and 100%.' };
+  if (currentBalance < 0) return { error: 'Current balance cannot be negative.' };
+  if (highestBalance < 0) return { error: 'Highest balance cannot be negative.' };
+  var maxLossUSD = accountSize * (drawdownPct / 100);
+  var trailingFloor = highestBalance * (1 - drawdownPct / 100);
+  var bufferUSD = currentBalance - trailingFloor;
+  var bufferPct = (bufferUSD / accountSize) * 100;
+  if (!isFinite(bufferUSD) || !isFinite(bufferPct)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  var proDistanceToFloor = highestBalance - trailingFloor;
+  var proBufferAfter1000Drop = bufferUSD - 1000;
+  var proDrawdownUsedPct = ((highestBalance - currentBalance) / maxLossUSD) * 100;
+  return { maxLossUSD: maxLossUSD, trailingFloor: trailingFloor, bufferUSD: bufferUSD, bufferPct: bufferPct, proDistanceToFloor: proDistanceToFloor, proBufferAfter1000Drop: proBufferAfter1000Drop, proDrawdownUsedPct: proDrawdownUsedPct };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateTrailingDrawdown(
+    parseFloat(document.getElementById('accountSize').value),
+    parseFloat(document.getElementById('drawdownPct').value),
+    parseFloat(document.getElementById('currentBalance').value),
+    parseFloat(document.getElementById('highestBalance').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outMaxLoss').textContent = fmtUSD(out.maxLossUSD);
+  document.getElementById('outFloor').textContent = fmtUSD(out.trailingFloor);
+  document.getElementById('outBuffer').textContent = fmtUSD(out.bufferUSD);
+  document.getElementById('outBufferPct').textContent = fmtNum(out.bufferPct, 2) + '%';
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

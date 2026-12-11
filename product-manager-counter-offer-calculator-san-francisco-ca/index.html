@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Manager Counter-Offer Calculator — San Francisco CA</title>
+<meta name="description" content="Free product manager counter-offer calculator for San Francisco CA. Enter your current offer, target salary, market median and competing offer, and get the salary to ask for, the uplift, and its five-year value.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Product Manager Counter-Offer Calculator — San Francisco CA",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free product manager counter-offer calculator for San Francisco CA. Calculates the salary to ask for, the yearly uplift over the current offer, and the five-year value of that uplift from the numbers you enter.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Salary to ask for, uplift per year, uplift percent, five-year value of the uplift"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much should I counter-offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A common starting point is the highest of your target salary, the market median you found, and any competing offer. This calculator takes that maximum, so the ask is anchored to the strongest of the three numbers you enter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the five-year value calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The yearly uplift is assumed to grow 3% a year, so the five-year value is the uplift multiplied by 1.03^0 + 1.03^1 + 1.03^2 + 1.03^3 + 1.03^4, which equals uplift × 5.3091. For a $30,000 uplift that is about $159,274."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I have no competing offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter 0 for the competing offer. The ask then comes from the higher of your target salary and the market median you entered. A competing offer helps, but it is not required to make a counter-offer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee a higher offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only does the math on the numbers you enter. Whether an employer accepts depends on the role, the budget, and how you present your case, so use the result as preparation, not a promise."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Product Manager Counter-Offer Calculator — San Francisco CA</h1>
+  <p>Work out the salary worth asking for, the uplift over your current offer, and what that uplift is worth over five years.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> A product manager offered $180,000 who asks for $210,000 gains $30,000 a year, a 16.67% uplift. Over five years that uplift is worth about $159,274 if it grows 3% a year. Ask for the highest of your target, the market median, and any competing offer, then justify it with results.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Current offer (USD per year)
+    <input id="currentOffer" type="number" inputmode="decimal" min="0" step="any" value="180000" required>
+  </label>
+  <label>Target salary (USD per year)
+    <small>The salary you would accept happily.</small>
+    <input id="targetSalary" type="number" inputmode="decimal" min="0" step="any" value="210000" required>
+  </label>
+  <label>Market median (USD per year)
+    <small>Enter the median you found for this role and city.</small>
+    <input id="marketMedian" type="number" inputmode="decimal" min="0" step="any" value="200000" required>
+  </label>
+  <label>Competing offer (USD per year)
+    <small>Enter 0 if you have no competing offer.</small>
+    <input id="competingOffer" type="number" inputmode="decimal" min="0" step="any" value="195000" required>
+  </label>
+  <button type="submit">Calculate counter-offer</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your counter-offer</h2>
+  <dl>
+    <dt>Salary to ask for</dt><dd class="big" id="outAsk">—</dd>
+    <dt>Uplift per year</dt><dd id="outUplift">—</dd>
+    <dt>Uplift</dt><dd id="outUpliftPct">—</dd>
+    <dt>Five-year value of uplift</dt><dd id="outFiveYear">—</dd>
+  </dl>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">ask USD = max(target salary, market median, competing offer)<br>
+uplift USD = ask − current offer<br>
+uplift % = uplift ÷ current offer × 100<br>
+five-year value = uplift × (1.03^0 + 1.03^1 + 1.03^2 + 1.03^3 + 1.03^4) = uplift × 5.3091</p>
+<p>The worked example on this page: ask = max($210,000, $200,000, $195,000) = $210,000. Uplift = $210,000 − $180,000 = $30,000 a year, or 16.67%. Five-year value = $30,000 × 5.3091 = $159,274, assuming the uplift grows 3% a year.</p>
+
+<section class="cta" aria-label="Related tool">
+  <p><strong>Go deeper:</strong> the 6-Figure Career & Interview OS covers counter-offers, equity and interview prep for this role.</p>
+  <p><a href="https://masfaz.gumroad.com/l/fxhty">6-Figure Career & Interview OS — $39 on Gumroad</a></p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How much should I counter-offer?</strong></p>
+  <p>A: A common starting point is the highest of your target salary, the market median you found, and any competing offer. This calculator takes that maximum, so the ask is anchored to the strongest of the three numbers you enter.</p>
+  <p><strong>Q: How is the five-year value calculated?</strong></p>
+  <p>A: The yearly uplift is assumed to grow 3% a year, so the five-year value is the uplift multiplied by 1.03^0 + 1.03^1 + 1.03^2 + 1.03^3 + 1.03^4, which equals uplift × 5.3091. For a $30,000 uplift that is about $159,274.</p>
+  <p><strong>Q: What if I have no competing offer?</strong></p>
+  <p>A: Enter 0 for the competing offer. The ask then comes from the higher of your target salary and the market median you entered. A competing offer helps, but it is not required to make a counter-offer.</p>
+  <p><strong>Q: Does this calculator guarantee a higher offer?</strong></p>
+  <p>A: No. It only does the math on the numbers you enter. Whether an employer accepts depends on the role, the budget, and how you present your case, so use the result as preparation, not a promise.</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not career or legal advice. It computes from the numbers you enter — it does not look up salary data, and no market median is quoted here. Check real offers and local pay data before negotiating.</p>
+</footer>
+</main>
+<script>
+function calculateCounterOffer(currentOffer, targetSalary, marketMedian, competingOffer) {
+  var inputs = [currentOffer, targetSalary, marketMedian, competingOffer];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (currentOffer <= 0) return { error: 'Current offer must be greater than zero.' };
+  if (targetSalary < 0 || marketMedian < 0 || competingOffer < 0) {
+    return { error: 'Target salary, market median and competing offer cannot be negative.' };
+  }
+  var ask = Math.max(targetSalary, marketMedian, competingOffer);
+  if (ask <= currentOffer) {
+    return { error: 'The salary to ask for is not above your current offer. Raise your target, the market median, or the competing offer and try again.' };
+  }
+  var uplift = ask - currentOffer;
+  var upliftPct = (uplift / currentOffer) * 100;
+  var fiveYearFactor = 1 + 1.03 + Math.pow(1.03, 2) + Math.pow(1.03, 3) + Math.pow(1.03, 4);
+  var fiveYear = uplift * fiveYearFactor;
+  if (!isFinite(uplift) || !isFinite(fiveYear)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return { ask: ask, uplift: uplift, upliftPct: upliftPct, fiveYear: fiveYear };
+}
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateCounterOffer(
+    parseFloat(document.getElementById('currentOffer').value),
+    parseFloat(document.getElementById('targetSalary').value),
+    parseFloat(document.getElementById('marketMedian').value),
+    parseFloat(document.getElementById('competingOffer').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outAsk').textContent = fmtUSD(out.ask);
+  document.getElementById('outUplift').textContent = fmtUSD(out.uplift);
+  document.getElementById('outUpliftPct').textContent = fmtNum(out.upliftPct, 2) + '%';
+  document.getElementById('outFiveYear').textContent = fmtUSD(out.fiveYear);
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

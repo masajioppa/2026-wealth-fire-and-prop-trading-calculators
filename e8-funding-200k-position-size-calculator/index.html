@@ -26,12 +26,22 @@
   #results dt{color:#5a6b60}
   #results dd{margin:0;font-weight:700;text-align:right}
   #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
   .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
   .cta a{color:#ffd97a;font-weight:700}
   .cta p{margin:6px 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
   footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
   .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
-  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -48,7 +58,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Risk in dollars, stop distance in pips, position size in lots and units, notional value"
+      "featureList": "Risk in dollars, stop distance in pips, position size in lots and units, notional value, locked Pro risk numbers"
     },
     {
       "@type": "FAQPage",
@@ -71,10 +81,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does this calculator guarantee passing an E8 Funding challenge?",
+          "name": "What are the locked Pro numbers in my result?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. This calculator only does the position-sizing math. Passing a challenge also depends on your strategy, discipline, and the current E8 Funding rules, including maximum drawdown and daily loss limits, which you should check on E8 Funding\u2019s own website."
+            "text": "They are extra risk numbers computed from your inputs: risk if your stop widens 1.5 times, position size at half risk, and the account drawdown after five losing trades at this risk. They stay locked on this free page; the Pro tool shows them on every trade."
           }
         },
         {
@@ -140,6 +150,15 @@
     <dt>Position size</dt><dd id="outUnits">—</dd>
     <dt>Notional value</dt><dd id="outNotional">—</dd>
   </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Risk if your stop widens 1.5&times;</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Position size at half risk (0.5&times;)</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Account drawdown after 5 losing trades</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every trade in the Pro tool below.</p>
+  </div>
 </section>
 
 <h2>How the math works</h2>
@@ -148,12 +167,21 @@ stop distance = |entry − stop-loss|<br>
 stop distance (pips) = stop distance ÷ pip size<br>
 position size (units) = risk USD ÷ (stop pips × pip value per lot ÷ 100,000)<br>
 position size (lots) = units ÷ 100,000<br>
-notional value = units × entry price</p>
+notional value = units × entry price<br>
+risk if stop widens 1.5× = risk USD × 1.5<br>
+position size at half risk = position size × 0.5<br>
+drawdown after 5 losing trades = risk USD × 5</p>
 <p>The worked example on this page: $200,000 × 0.5% = $1,000 risk; a 40-pip stop at $10 per pip per lot gives 2.5 lots (250,000 units); notional value is 250,000 × 1.0920 = $273,000.</p>
 
-<section class="cta" aria-label="Related tool">
-  <p><strong>Go deeper:</strong> the Prop-Firm Trader Risk Calculator + Edge Journal runs this sizing and drawdown math on every trade, so you can plan risk the same way across your journal.</p>
-  <p><a href="https://masfaz.gumroad.com/l/zfpch">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=e8-funding-200k-position-size-calculator&utm_medium=calculator&utm_campaign=micro260">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/zfpch?utm_source=e8-funding-200k-position-size-calculator&utm_medium=calculator&utm_campaign=micro260">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=e8-funding-200k-position-size-calculator&utm_medium=calculator&utm_campaign=micro260">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
 </section>
 
 <section>
@@ -162,8 +190,8 @@ notional value = units × entry price</p>
   <p>A: Risk in dollars equals account balance multiplied by risk percent per trade. Divide that risk by the stop distance in pips multiplied by the pip value per lot to get position size in lots. For example, $1,000 of risk divided by 40 pips at $10 pip value per lot equals 2.5 lots.</p>
   <p><strong>Q: What risk percentage should I use per trade?</strong></p>
   <p>A: There is no single correct percentage. Many traders use 0.5% to 1% per trade as a starting point for planning. The right level depends on your trading plan, the account rules, and how much drawdown you can accept.</p>
-  <p><strong>Q: Does this calculator guarantee passing an E8 Funding challenge?</strong></p>
-  <p>A: No. This calculator only does the position-sizing math. Passing a challenge also depends on your strategy, discipline, and the current E8 Funding rules, including maximum drawdown and daily loss limits, which you should check on E8 Funding’s own website.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra risk numbers computed from your inputs: risk if your stop widens 1.5 times, position size at half risk, and the account drawdown after five losing trades at this risk. They stay locked on this free page; the Pro tool shows them on every trade.</p>
   <p><strong>Q: What is pip value per lot?</strong></p>
   <p>A: Pip value per lot is how much one pip of price movement is worth for one standard lot. For many major currency pairs it is $10 per lot, but it varies by instrument and account currency, so check your broker’s specification for the pair you trade.</p>
 </section>
@@ -204,7 +232,11 @@ function calculatePositionSize(balance, riskPct, entry, stop, pipValuePerLot, pi
   if (!isFinite(sizeUnits) || !isFinite(notional)) {
     return { error: 'Those inputs do not give a valid position size. Check the numbers and try again.' };
   }
-  return { riskUSD: riskUSD, stopDistancePrice: stopDistancePrice, stopDistancePips: stopDistancePips, sizeUnits: sizeUnits, sizeLots: sizeLots, notional: notional };
+    var proRiskWidened = riskUSD * 1.5;
+  var proLotsHalfRisk = sizeLots * 0.5;
+  var proFiveLossUSD = riskUSD * 5;
+  var proFiveLossPct = riskPct * 5;
+return { riskUSD: riskUSD, stopDistancePrice: stopDistancePrice, stopDistancePips: stopDistancePips, sizeUnits: sizeUnits, sizeLots: sizeLots, notional: notional , proRiskWidened: proRiskWidened, proLotsHalfRisk: proLotsHalfRisk, proFiveLossUSD: proFiveLossUSD, proFiveLossPct: proFiveLossPct };
 }
 document.getElementById('calc').addEventListener('submit', function (e) {
   e.preventDefault();

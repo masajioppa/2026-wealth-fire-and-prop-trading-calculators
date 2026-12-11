@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/law-firm-marketing-roi-calculator/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Law Firm Marketing ROI Calculator — Cost Per Lead and Return</title>
+<meta name="description" content="Free law firm marketing ROI calculator. Enter your monthly ad spend, leads, lead-to-client rate and average client value, and see cost per lead, new clients, revenue, ROI and break-even.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Law Firm Marketing ROI Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free law firm marketing ROI calculator. Enter your monthly ad spend, leads, lead-to-client rate and average client value, and see cost per lead, new clients, revenue, ROI and break-even.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Cost per lead, new clients per month, revenue, ROI percent, break-even clients, locked Pro campaign numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is law firm marketing ROI calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide ad spend by leads for cost per lead, multiply leads by the conversion rate for new clients, then multiply clients by average client value for revenue. For example, $5,000 for 40 leads at 25% conversion signs 10 clients worth $35,000, a 600% return."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does break-even clients mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the number of new clients needed to cover your ad spend: ad spend divided by average client value. At $5,000 of spend and $3,500 per client, 1.43 clients cover the month \u2014 so two clients already put you ahead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra campaign numbers computed from your inputs: revenue if your conversion rate rose to 30%, cost per new client, and monthly profit after ad spend. They stay locked on this free page; the Pro tool shows them for every campaign."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee these results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only does the marketing math on the numbers you enter. Real lead quality, conversion rates and client values change month to month, so treat the result as a planning estimate."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Law Firm Marketing ROI Calculator</h1>
+  <p>See what each lead and each client really costs — and whether your ad spend pays for itself.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> A law firm spending $5,000 a month for 40 leads at a 25% lead-to-client rate signs 10 new clients. At $3,500 average client value, revenue is $35,000, a 600% return. Cost per lead is $125, and break-even is 1.43 clients. Track cost per client monthly to protect margins. Review often.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Monthly ad spend (USD)
+    <input id="monthlySpend" type="number" inputmode="decimal" step="any" value="5000" required>
+  </label>
+  <label>Leads per month
+    <input id="leads" type="number" inputmode="decimal" step="any" value="40" required>
+  </label>
+  <label>Lead-to-client conversion (%)
+    <input id="conversionPct" type="number" inputmode="decimal" step="any" value="25" required>
+  </label>
+  <label>Average client value (USD)
+    <input id="clientValue" type="number" inputmode="decimal" step="any" value="3500" required>
+  </label>
+  <button type="submit">Calculate marketing ROI</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Cost per lead</dt><dd id="outCPL">—</dd>
+    <dt>New clients per month</dt><dd id="outClients">—</dd>
+    <dt>Revenue</dt><dd class="big" id="outRevenue">—</dd>
+    <dt>ROI</dt><dd id="outROI">—</dd>
+    <dt>Break-even clients</dt><dd id="outBreakEven">—</dd>
+  </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Revenue if conversion rises to 30%</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Cost per new client</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Monthly profit (revenue minus ad spend)</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown for every campaign in the Pro tool below.</p>
+  </div>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">cost per lead = monthly ad spend ÷ leads<br>
+new clients = leads × conversion%<br>
+revenue = new clients × average client value<br>
+ROI % = (revenue − ad spend) ÷ ad spend × 100<br>
+break-even clients = ad spend ÷ average client value<br>
+revenue at 30% conversion = leads × 30% × average client value<br>
+cost per client = ad spend ÷ new clients</p>
+<p>The worked example on this page: $5,000 ÷ 40 leads is $125 per lead. At 25% conversion, 40 leads become 10 clients, and 10 × $3,500 is $35,000 of revenue — a 600% return. Break-even is $5,000 ÷ $3,500 = 1.43 clients.</p>
+
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_law_firm_marketing_roi_calculator&utm_medium=micro_site&utm_campaign=calc_05_local_b2b_roi&utm_content=top_cta">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/usgjyt?utm_source=gh_law_firm_marketing_roi_calculator&utm_medium=micro_site&utm_campaign=calc_05_local_b2b_roi&utm_content=locked_metric_cta">Local Business Marketing Agency Vault + MRR — $67 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_law_firm_marketing_roi_calculator&utm_medium=micro_site&utm_campaign=calc_05_local_b2b_roi&utm_content=bundle_upsell">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is law firm marketing ROI calculated?</strong></p>
+  <p>A: Divide ad spend by leads for cost per lead, multiply leads by the conversion rate for new clients, then multiply clients by average client value for revenue. For example, $5,000 for 40 leads at 25% conversion signs 10 clients worth $35,000, a 600% return.</p>
+  <p><strong>Q: What does break-even clients mean?</strong></p>
+  <p>A: It is the number of new clients needed to cover your ad spend: ad spend divided by average client value. At $5,000 of spend and $3,500 per client, 1.43 clients cover the month — so two clients already put you ahead.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra campaign numbers computed from your inputs: revenue if your conversion rate rose to 30%, cost per new client, and monthly profit after ad spend. They stay locked on this free page; the Pro tool shows them for every campaign.</p>
+  <p><strong>Q: Does this calculator guarantee these results?</strong></p>
+  <p>A: No. It only does the marketing math on the numbers you enter. Real lead quality, conversion rates and client values change month to month, so treat the result as a planning estimate.</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial or marketing advice. Results depend on the numbers you enter; real campaign performance varies, so check your own lead and client data before changing your budget.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+
+function calculateLawFirmROI(monthlySpend, leads, conversionPct, clientValue) {
+  var inputs = [monthlySpend, leads, conversionPct, clientValue];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (monthlySpend <= 0) return { error: 'Monthly ad spend must be greater than zero.' };
+  if (leads <= 0) return { error: 'Leads per month must be greater than zero.' };
+  if (conversionPct <= 0 || conversionPct > 100) return { error: 'Lead-to-client conversion must be between 0% and 100%.' };
+  if (clientValue <= 0) return { error: 'Average client value must be greater than zero.' };
+  var costPerLead = monthlySpend / leads;
+  var newClients = leads * (conversionPct / 100);
+  var revenue = newClients * clientValue;
+  var roiPct = ((revenue - monthlySpend) / monthlySpend) * 100;
+  var breakEvenClients = monthlySpend / clientValue;
+  var revenueAt30 = leads * 0.30 * clientValue;
+  var costPerClient = monthlySpend / newClients;
+  var profit = revenue - monthlySpend;
+  if (!isFinite(revenue) || !isFinite(roiPct)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return { costPerLead: costPerLead, newClients: newClients, revenue: revenue, roiPct: roiPct, breakEvenClients: breakEvenClients, proRevenueAt30: revenueAt30, proCostPerClient: costPerClient, proProfit: profit };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateLawFirmROI(
+    parseFloat(document.getElementById('monthlySpend').value),
+    parseFloat(document.getElementById('leads').value),
+    parseFloat(document.getElementById('conversionPct').value),
+    parseFloat(document.getElementById('clientValue').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outCPL').textContent = fmtUSD(out.costPerLead);
+  document.getElementById('outClients').textContent = fmtNum(out.newClients, 2) + ' clients';
+  document.getElementById('outRevenue').textContent = fmtUSD(out.revenue);
+  document.getElementById('outROI').textContent = fmtNum(out.roiPct, 1) + '%';
+  document.getElementById('outBreakEven').textContent = fmtNum(out.breakEvenClients, 2) + ' clients';
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

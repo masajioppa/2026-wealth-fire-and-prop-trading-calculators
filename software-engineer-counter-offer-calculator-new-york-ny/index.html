@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineer Counter-Offer Calculator — New York NY</title>
+<meta name="description" content="Free software engineer counter-offer calculator for New York NY. Enter your current offer, target salary, market median and competing offer, and see the counter-offer ask, the salary uplift and the 5-year value of the uplift.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Software Engineer Counter-Offer Calculator (New York NY)",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free software engineer counter-offer calculator for New York NY. Calculates the counter-offer ask, the salary uplift in dollars and percent, and the 5-year value of the uplift from current offer, target salary, market median and competing offer.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Counter-offer ask, salary uplift in dollars, uplift percent, 5-year value of the uplift"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the counter-offer ask calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ask is the highest of your target salary, the market median and any competing offer. With a $175,000 target, a $170,000 median and a $180,000 competing offer, the ask is $180,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the uplift?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ask minus your current offer. An $180,000 ask on a $150,000 current offer is a $30,000 uplift, or 20%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the 5-year value of the uplift calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The uplift is compounded at 3% annual raises over 5 years: uplift × (1 + 1.03 + 1.03² + 1.03³ + 1.03⁴). A $30,000 uplift is worth about $159,274 over 5 years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a higher ask guarantee the employer accepts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This calculator only does the offer math. Employers weigh budget, level and competing candidates, so treat the ask as a starting point for negotiation, not a guaranteed outcome."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Software Engineer Counter-Offer Calculator (New York NY)</h1>
+  <p>Turn your target, the market median and a competing offer into one clear counter-offer number.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> With a $150,000 current offer, a $175,000 target, a $170,000 market median and a $180,000 competing offer, the counter-offer ask is $180,000. That is a $30,000 uplift, or 20% over the current offer. Over 5 years at 3% annual raises, the uplift is worth about $159,274. Use the number to negotiate from evidence, not from a guess.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Current offer (USD)
+    <small>The salary on the table right now.</small>
+    <input id="current" type="number" inputmode="decimal" step="any" value="150000" required>
+  </label>
+  <label>Target salary (USD)
+    <small>The salary you want to reach.</small>
+    <input id="target" type="number" inputmode="decimal" step="any" value="175000" required>
+  </label>
+  <label>Market median (USD)
+    <small>The typical salary for this role in New York NY.</small>
+    <input id="median" type="number" inputmode="decimal" step="any" value="170000" required>
+  </label>
+  <label>Competing offer (USD)
+    <small>A written offer from another employer, if you have one.</small>
+    <input id="competing" type="number" inputmode="decimal" step="any" value="180000" required>
+  </label>
+  <button type="submit">Calculate counter-offer</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Counter-offer ask</dt><dd class="big" id="outAsk">—</dd>
+    <dt>Salary uplift</dt><dd id="outUplift">—</dd>
+    <dt>Uplift percent</dt><dd id="outUpliftPct">—</dd>
+    <dt>5-year value of uplift</dt><dd id="outFiveYear">—</dd>
+  </dl>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">ask = max(target, market median, competing offer)<br>
+uplift = ask − current offer<br>
+uplift % = uplift ÷ current offer × 100<br>
+5-year value of uplift = uplift × (1 + 1.03 + 1.03² + 1.03³ + 1.03⁴)<br>
+The 5-year value assumes the uplift grows at 3% annual raises and adds up the uplift over 5 years.</p>
+<p>The worked example on this page: ask = max($175,000, $170,000, $180,000) = $180,000; uplift $180,000 − $150,000 = $30,000, or 20%; 5-year value $30,000 × 5.3091 ≈ $159,274.</p>
+
+<section class="cta" aria-label="Related tool">
+  <p><strong>Go deeper:</strong> Go deeper: the S2_03 6-Figure Career &amp; Interview OS covers counter-offers, equity and interview prep for this role.</p>
+  <p><a href="https://masfaz.gumroad.com/l/fxhty">S2_03 6-Figure Career &amp; Interview OS — $39 on Gumroad</a></p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational planning math only, not career or financial advice. It adds up the offer numbers you enter — it does not claim any salary benchmark or market median. Figures are planning estimates; check real offers and the offer letter before deciding.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function fmtPct(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) + '%';
+}
+
+function calculateCounterOffer(current, target, median, competing) {
+  var inputs = [current, target, median, competing];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (current <= 0) return { error: 'Current offer must be greater than zero.' };
+  if (target <= 0) return { error: 'Target salary must be greater than zero.' };
+  if (median <= 0) return { error: 'Market median must be greater than zero.' };
+  if (competing <= 0) return { error: 'Competing offer must be greater than zero.' };
+  var ask = Math.max(target, median, competing);
+  var uplift = ask - current;
+  var upliftPct = uplift / current * 100;
+  var factor = 1 + 1.03 + Math.pow(1.03, 2) + Math.pow(1.03, 3) + Math.pow(1.03, 4);
+  var fiveYear = uplift * factor;
+  if (!isFinite(ask) || !isFinite(fiveYear)) {
+    return { error: 'Those inputs do not give a valid counter-offer result. Check the numbers and try again.' };
+  }
+  return { ask: ask, uplift: uplift, upliftPct: upliftPct, fiveYear: fiveYear };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateCounterOffer(
+    parseFloat(document.getElementById('current').value),
+    parseFloat(document.getElementById('target').value),
+    parseFloat(document.getElementById('median').value),
+    parseFloat(document.getElementById('competing').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outAsk').textContent = fmtUSD(out.ask);
+  document.getElementById('outUplift').textContent = fmtUSD(out.uplift);
+  document.getElementById('outUpliftPct').textContent = fmtPct(out.upliftPct, 2);
+  document.getElementById('outFiveYear').textContent = fmtUSD(out.fiveYear);
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

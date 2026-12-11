@@ -26,12 +26,22 @@
   #results dt{color:#5a6b60}
   #results dd{margin:0;font-weight:700;text-align:right}
   #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
   .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
   .cta a{color:#ffd97a;font-weight:700}
   .cta p{margin:6px 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
   footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
   .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
-  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -48,7 +58,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Risk in dollars, position size in lots and units, dollars at risk per pip"
+      "featureList": "Risk in dollars, position size in lots and units, dollars at risk per pip, locked Pro risk numbers"
     },
     {
       "@type": "FAQPage",
@@ -71,10 +81,10 @@
         },
         {
           "@type": "Question",
-          "name": "What pip value should I use for gold?",
+          "name": "What are the locked Pro numbers in my result?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pip value for XAUUSD depends on your broker, lot definition and account currency. Many brokers quote $10 per pip per standard lot, but you should check your broker's specification for the pair you trade."
+            "text": "They are extra risk numbers computed from your inputs: risk if your stop widens 1.5 times, position size at half risk, and the account drawdown after five losing trades at this risk. They stay locked on this free page; the Pro tool shows them on every trade."
           }
         },
         {
@@ -133,6 +143,15 @@
     <dt>Dollars at risk per pip</dt><dd id="outPerPip">—</dd>
     <dt>Total risk if stop is hit</dt><dd id="outTotalRisk">—</dd>
   </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Risk if your stop widens 1.5&times;</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Position size at half risk (0.5&times;)</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Account drawdown after 5 losing trades</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every trade in the Pro tool below.</p>
+  </div>
 </section>
 
 <h2>How the math works</h2>
@@ -140,12 +159,33 @@
 position size (lots) = risk USD ÷ (stop pips × pip value per lot)<br>
 position size (units) = lots × 100,000<br>
 dollars at risk per pip = lots × pip value per lot<br>
-total risk if stop is hit = dollars per pip × stop pips</p>
+total risk if stop is hit = dollars per pip × stop pips<br>
+risk if stop widens 1.5× = risk USD × 1.5<br>
+position size at half risk = position size × 0.5<br>
+drawdown after 5 losing trades = risk USD × 5</p>
 <p>The worked example on this page: $50,000 × 1% = $500 risk; $500 ÷ (20 pips × $10) = 2.5 lots (250,000 units); each pip risks 2.5 × $10 = $25, and 20 pips × $25 = $500 at the stop.</p>
 
-<section class="cta" aria-label="Related tool">
-  <p><strong>Go deeper:</strong> the Prop-Firm Risk Calculator + Edge Journal runs this sizing and drawdown math on every trade.</p>
-  <p><a href="https://masfaz.gumroad.com/l/zfpch">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=xauusd-pip-risk-calculator&utm_medium=calculator&utm_campaign=micro260">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/zfpch?utm_source=xauusd-pip-risk-calculator&utm_medium=calculator&utm_campaign=micro260">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=xauusd-pip-risk-calculator&utm_medium=calculator&utm_campaign=micro260">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is XAUUSD pip risk calculated?</strong></p>
+  <p>A: Risk in dollars equals account balance multiplied by risk percent per trade. Divide that risk by the stop distance in pips multiplied by the pip value per lot to get position size in lots. For example, $500 of risk divided by 20 pips at $10 pip value per lot equals 2.5 lots.</p>
+  <p><strong>Q: How much money is at risk per pip?</strong></p>
+  <p>A: Multiply your position size in lots by the pip value per lot. With 2.5 lots at $10 per pip per lot, each pip of movement is worth $25.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra risk numbers computed from your inputs: risk if your stop widens 1.5 times, position size at half risk, and the account drawdown after five losing trades at this risk. They stay locked on this free page; the Pro tool shows them on every trade.</p>
+  <p><strong>Q: Does this calculator guarantee a profitable gold trade?</strong></p>
+  <p>A: No. This calculator only does the position-sizing math. Trading gold involves risk, and no calculator can guarantee a profit or passing a prop-firm challenge.</p>
 </section>
 
 <footer>
@@ -180,7 +220,11 @@ function calculateXauusdPipRisk(balance, riskPct, stopPips, pipValue) {
   if (!isFinite(lots) || !isFinite(perPip)) {
     return { error: 'Those inputs do not give a valid position size. Check the numbers and try again.' };
   }
-  return { riskUSD: riskUSD, lots: lots, units: units, perPip: perPip, totalRisk: totalRisk };
+    var proRiskWidened = riskUSD * 1.5;
+  var proLotsHalfRisk = lots * 0.5;
+  var proFiveLossUSD = riskUSD * 5;
+  var proFiveLossPct = riskPct * 5;
+return { riskUSD: riskUSD, lots: lots, units: units, perPip: perPip, totalRisk: totalRisk , proRiskWidened: proRiskWidened, proLotsHalfRisk: proLotsHalfRisk, proFiveLossUSD: proFiveLossUSD, proFiveLossPct: proFiveLossPct };
 }
 document.getElementById('calc').addEventListener('submit', function (e) {
   e.preventDefault();

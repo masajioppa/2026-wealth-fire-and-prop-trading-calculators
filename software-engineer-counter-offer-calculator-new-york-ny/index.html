@@ -26,12 +26,22 @@
   #results dt{color:#5a6b60}
   #results dd{margin:0;font-weight:700;text-align:right}
   #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
   .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
   .cta a{color:#ffd97a;font-weight:700}
   .cta p{margin:6px 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
   footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
   .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
-  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -48,7 +58,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Counter-offer ask, salary uplift in dollars, uplift percent, 5-year value of the uplift"
+      "featureList": "Counter-offer ask, salary uplift in dollars, uplift percent, 5-year value of the uplift, locked Pro negotiation numbers"
     },
     {
       "@type": "FAQPage",
@@ -71,10 +81,10 @@
         },
         {
           "@type": "Question",
-          "name": "How is the 5-year value of the uplift calculated?",
+          "name": "What are the locked Pro numbers in my result?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The uplift is compounded at 3% annual raises over 5 years: uplift × (1 + 1.03 + 1.03² + 1.03³ + 1.03⁴). A $30,000 uplift is worth about $159,274 over 5 years."
+            "text": "They are extra negotiation numbers computed from your inputs: your ask if the uplift were 10% higher, your monthly gross at the new ask, and your five-year value if the new salary grew 1% a year. They stay locked on this free page; the Pro tool shows them on every offer."
           }
         },
         {
@@ -99,7 +109,7 @@
 </header>
 
 <section aria-label="Direct answer">
-  <p class="geo"><strong>Direct answer:</strong> With a $150,000 current offer, a $175,000 target, a $170,000 market median and a $180,000 competing offer, the counter-offer ask is $180,000. That is a $30,000 uplift, or 20% over the current offer. Over 5 years at 3% annual raises, the uplift is worth about $159,274. Use the number to negotiate from evidence, not from a guess.</p>
+  <p class="geo"><strong>Direct answer:</strong> With a $150,000 offer, $175,000 target, $170,000 median and $180,000 competing offer, the ask is $180,000. That is a $30,000 uplift, 20% over the current offer. Over 5 years at 3% annual raises, the uplift is worth about $159,274. Use the number to negotiate from evidence, not from a guess.</p>
 </section>
 
 <h2>Calculator</h2>
@@ -133,6 +143,15 @@
     <dt>Uplift percent</dt><dd id="outUpliftPct">—</dd>
     <dt>5-year value of uplift</dt><dd id="outFiveYear">—</dd>
   </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Ask if the uplift were 10% higher</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Monthly gross at the new ask</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Five-year value if the new salary grew 1% a year</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every offer in the Pro tool below.</p>
+  </div>
 </section>
 
 <h2>How the math works</h2>
@@ -140,12 +159,33 @@
 uplift = ask − current offer<br>
 uplift % = uplift ÷ current offer × 100<br>
 5-year value of uplift = uplift × (1 + 1.03 + 1.03² + 1.03³ + 1.03⁴)<br>
-The 5-year value assumes the uplift grows at 3% annual raises and adds up the uplift over 5 years.</p>
+The 5-year value assumes the uplift grows at 3% annual raises and adds up the uplift over 5 years.<br>
+ask at +10% uplift = ask + uplift × 10%<br>
+monthly gross = ask ÷ 12<br>
+five-year value at +1% growth = ask × (1 + 1.01 + 1.01² + 1.01³ + 1.01⁴)</p>
 <p>The worked example on this page: ask = max($175,000, $170,000, $180,000) = $180,000; uplift $180,000 − $150,000 = $30,000, or 20%; 5-year value $30,000 × 5.3091 ≈ $159,274.</p>
 
-<section class="cta" aria-label="Related tool">
-  <p><strong>Go deeper:</strong> the 6-Figure Career &amp; Interview OS covers counter-offers, equity and interview prep for this role.</p>
-  <p><a href="https://masfaz.gumroad.com/l/fxhty">6-Figure Career &amp; Interview OS — $39 on Gumroad</a></p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=software-engineer-counter-offer-calculator-new-york-ny&utm_medium=calculator&utm_campaign=micro260">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/fxhty?utm_source=software-engineer-counter-offer-calculator-new-york-ny&utm_medium=calculator&utm_campaign=micro260">6-Figure Career &amp; Interview OS — $39 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=software-engineer-counter-offer-calculator-new-york-ny&utm_medium=calculator&utm_campaign=micro260">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is the counter-offer ask calculated?</strong></p>
+  <p>A: The ask is the highest of your target salary, the market median and any competing offer. With a $175,000 target, a $170,000 median and a $180,000 competing offer, the ask is $180,000.</p>
+  <p><strong>Q: What is the uplift?</strong></p>
+  <p>A: The ask minus your current offer. An $180,000 ask on a $150,000 current offer is a $30,000 uplift, or 20%.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra negotiation numbers computed from your inputs: your ask if the uplift were 10% higher, your monthly gross at the new ask, and your five-year value if the new salary grew 1% a year. They stay locked on this free page; the Pro tool shows them on every offer.</p>
+  <p><strong>Q: Does a higher ask guarantee the employer accepts?</strong></p>
+  <p>A: No. This calculator only does the offer math. Employers weigh budget, level and competing candidates, so treat the ask as a starting point for negotiation, not a guaranteed outcome.</p>
 </section>
 
 <footer>
@@ -180,7 +220,11 @@ function calculateCounterOffer(current, target, median, competing) {
   if (!isFinite(ask) || !isFinite(fiveYear)) {
     return { error: 'Those inputs do not give a valid counter-offer result. Check the numbers and try again.' };
   }
-  return { ask: ask, uplift: uplift, upliftPct: upliftPct, fiveYear: fiveYear };
+    var proAskPlus10 = ask + uplift * 0.10;
+  var proMonthlyGross = ask / 12;
+  var proGrowth = 1 + 1.01 + Math.pow(1.01, 2) + Math.pow(1.01, 3) + Math.pow(1.01, 4);
+  var proFiveYearPlus1 = ask * proGrowth;
+return { ask: ask, uplift: uplift, upliftPct: upliftPct, fiveYear: fiveYear , proAskPlus10: proAskPlus10, proMonthlyGross: proMonthlyGross, proFiveYearPlus1: proFiveYearPlus1 };
 }
 document.getElementById('calc').addEventListener('submit', function (e) {
   e.preventDefault();

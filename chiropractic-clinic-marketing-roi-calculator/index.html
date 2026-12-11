@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiropractic Clinic Marketing ROI Calculator — Ad Spend, Leads & Return</title>
+<meta name="description" content="Free chiropractic clinic marketing ROI calculator. Enter monthly ad spend, leads per month, lead-to-client conversion and average client value, and get cost per lead, new clients, revenue, ROI and break-even clients.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Chiropractic Clinic Marketing ROI Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free chiropractic clinic marketing ROI calculator. Calculates cost per lead, new clients per month, monthly revenue, ROI percent and break-even clients from monthly ad spend, leads per month, lead-to-client conversion and average client value.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Cost per lead, new clients per month, monthly revenue, ROI percent, break-even clients"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is chiropractic clinic marketing ROI calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revenue minus ad spend, divided by ad spend. With $3,200 of spend and $8,640 of revenue, ROI is ($8,640 \u2212 $3,200) \u00f7 $3,200 = 170%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is cost per lead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monthly ad spend divided by leads per month. $3,200 of spend for 64 leads is $50 per lead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many clients break even?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ad spend divided by average client value. $3,200 \u00f7 $450 = 7.1 clients, so eight signed clients cover the month\u2019s spend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee these results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only does the math on the numbers you enter. Real lead quality, close rates and client values vary by market and season."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Chiropractic Clinic Marketing ROI Calculator</h1>
+  <p>Work out what each client costs to win, how many new clients your ads bring in, and whether the spend pays for itself.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> Spending $3,200 a month for 64 chiropractic leads is $50 per lead. At a 30% lead-to-client rate, that is 19.2 new clients. At $450 average client value, revenue is $8,640 and ROI is 170%. Break-even is about 8 clients, so eight signed clients cover the month. Watch close rates closely.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Monthly ad spend (USD)
+    <input id="spend" type="number" inputmode="decimal" step="any" value="3200" required>
+  </label>
+  <label>Leads per month
+    <input id="leads" type="number" inputmode="decimal" step="any" value="64" required>
+  </label>
+  <label>Lead-to-client conversion (%)
+    <small>What share of leads becomes a paying client.</small>
+    <input id="conversion" type="number" inputmode="decimal" step="any" value="30" required>
+  </label>
+  <label>Average client value (USD)
+    <input id="clientValue" type="number" inputmode="decimal" step="any" value="450" required>
+  </label>
+  <button type="submit">Calculate marketing ROI</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your marketing ROI</h2>
+  <dl>
+    <dt>Cost per lead</dt><dd id="outCPL">—</dd>
+    <dt>New clients per month</dt><dd id="outClients">—</dd>
+    <dt>Monthly revenue</dt><dd id="outRevenue">—</dd>
+    <dt>ROI</dt><dd class="big" id="outROI">—</dd>
+    <dt>Break-even clients</dt><dd id="outBreakEven">—</dd>
+  </dl>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">cost per lead = monthly ad spend ÷ leads per month<br>
+new clients = leads × lead-to-client %<br>
+revenue = new clients × average client value<br>
+ROI % = (revenue − ad spend) ÷ ad spend × 100<br>
+break-even clients = ad spend ÷ average client value</p>
+<p>The worked example on this page: $3,200 ÷ 64 leads = $50 per lead; 64 × 30% = 19.2 clients; 19.2 × $450 = $8,640 revenue; ($8,640 − $3,200) ÷ $3,200 = 170% ROI; break-even $3,200 ÷ $450 = 7.1 clients, so eight signed clients cover the month.</p>
+
+<section class="cta" aria-label="Related tool">
+  <p><strong>Go deeper:</strong> the Local Business Marketing Agency Vault + MRR includes ready-made ad scripts and proposals for this industry.</p>
+  <p><a href="https://masfaz.gumroad.com/l/usgjyt">Local Business Marketing Agency Vault + MRR — $67 on Gumroad</a></p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is chiropractic clinic marketing ROI calculated?</strong></p>
+  <p>A: Revenue minus ad spend, divided by ad spend. With $3,200 of spend and $8,640 of revenue, ROI is ($8,640 − $3,200) ÷ $3,200 = 170%.</p>
+  <p><strong>Q: What is cost per lead?</strong></p>
+  <p>A: Monthly ad spend divided by leads per month. $3,200 of spend for 64 leads is $50 per lead.</p>
+  <p><strong>Q: How many clients break even?</strong></p>
+  <p>A: Ad spend divided by average client value. $3,200 ÷ $450 = 7.1 clients, so eight signed clients cover the month’s spend.</p>
+  <p><strong>Q: Does this calculator guarantee these results?</strong></p>
+  <p>A: No. It only does the math on the numbers you enter. Real lead quality, close rates and client values vary by market and season.</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not business or marketing advice. It computes from the numbers you enter. Real lead quality, close rates and client values vary by market and season, so treat the result as a planning estimate.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+
+function calculateChiropracticROI(spend, leads, conversionPct, clientValue) {
+  var inputs = [spend, leads, conversionPct, clientValue];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (spend < 0) return { error: 'Monthly ad spend cannot be negative.' };
+  if (leads <= 0) return { error: 'Leads per month must be greater than zero.' };
+  if (conversionPct < 0 || conversionPct > 100) return { error: 'Lead-to-client conversion must be between 0% and 100%.' };
+  if (clientValue <= 0) return { error: 'Average client value must be greater than zero.' };
+  var costPerLead = spend / leads;
+  var clients = leads * (conversionPct / 100);
+  var revenue = clients * clientValue;
+  var roi = spend === 0 ? 0 : ((revenue - spend) / spend) * 100;
+  var breakEven = spend / clientValue;
+  if (!isFinite(costPerLead) || !isFinite(revenue) || !isFinite(roi) || !isFinite(breakEven)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return { costPerLead: costPerLead, clients: clients, revenue: revenue, roi: roi, breakEven: breakEven };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateChiropracticROI(
+    parseFloat(document.getElementById('spend').value),
+    parseFloat(document.getElementById('leads').value),
+    parseFloat(document.getElementById('conversion').value),
+    parseFloat(document.getElementById('clientValue').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outCPL').textContent = fmtUSD(out.costPerLead);
+  document.getElementById('outClients').textContent = fmtNum(out.clients, 1);
+  document.getElementById('outRevenue').textContent = fmtUSD(out.revenue);
+  document.getElementById('outROI').textContent = fmtNum(out.roi, 1) + '%';
+  document.getElementById('outBreakEven').textContent = fmtNum(out.breakEven, 1);
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

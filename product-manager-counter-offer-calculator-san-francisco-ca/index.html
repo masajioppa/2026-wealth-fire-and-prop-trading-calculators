@@ -26,12 +26,22 @@
   #results dt{color:#5a6b60}
   #results dd{margin:0;font-weight:700;text-align:right}
   #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
   .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
   .cta a{color:#ffd97a;font-weight:700}
   .cta p{margin:6px 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
   footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
   .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
-  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -39,7 +49,7 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "name": "Product Manager Counter-Offer Calculator — San Francisco CA",
+      "name": "Product Manager Counter-Offer Calculator \u2014 San Francisco CA",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
       "description": "Free product manager counter-offer calculator for San Francisco CA. Calculates the salary to ask for, the yearly uplift over the current offer, and the five-year value of that uplift from the numbers you enter.",
@@ -48,7 +58,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Salary to ask for, uplift per year, uplift percent, five-year value of the uplift"
+      "featureList": "Salary to ask for, uplift per year, uplift percent, five-year value of the uplift, locked Pro negotiation numbers"
     },
     {
       "@type": "FAQPage",
@@ -66,15 +76,15 @@
           "name": "How is the five-year value calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The yearly uplift is assumed to grow 3% a year, so the five-year value is the uplift multiplied by 1.03^0 + 1.03^1 + 1.03^2 + 1.03^3 + 1.03^4, which equals uplift × 5.3091. For a $30,000 uplift that is about $159,274."
+            "text": "The yearly uplift is assumed to grow 3% a year, so the five-year value is the uplift multiplied by 1.03^0 + 1.03^1 + 1.03^2 + 1.03^3 + 1.03^4, which equals uplift \u00d7 5.3091. For a $30,000 uplift that is about $159,274."
           }
         },
         {
           "@type": "Question",
-          "name": "What if I have no competing offer?",
+          "name": "What are the locked Pro numbers in my result?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enter 0 for the competing offer. The ask then comes from the higher of your target salary and the market median you entered. A competing offer helps, but it is not required to make a counter-offer."
+            "text": "They are extra negotiation numbers computed from your inputs: your ask if the uplift were 10% higher, your monthly gross at the new ask, and your five-year value if the new salary grew 1% a year. They stay locked on this free page; the Pro tool shows them on every offer."
           }
         },
         {
@@ -132,18 +142,36 @@
     <dt>Uplift</dt><dd id="outUpliftPct">—</dd>
     <dt>Five-year value of uplift</dt><dd id="outFiveYear">—</dd>
   </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Ask if the uplift were 10% higher</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Monthly gross at the new ask</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Five-year value if the new salary grew 1% a year</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every offer in the Pro tool below.</p>
+  </div>
 </section>
 
 <h2>How the math works</h2>
 <p class="formula">ask USD = max(target salary, market median, competing offer)<br>
 uplift USD = ask − current offer<br>
 uplift % = uplift ÷ current offer × 100<br>
-five-year value = uplift × (1.03^0 + 1.03^1 + 1.03^2 + 1.03^3 + 1.03^4) = uplift × 5.3091</p>
+five-year value = uplift × (1.03^0 + 1.03^1 + 1.03^2 + 1.03^3 + 1.03^4) = uplift × 5.3091<br>
+ask at +10% uplift = ask + uplift × 10%<br>
+monthly gross = ask ÷ 12<br>
+five-year value at +1% growth = ask × (1 + 1.01 + 1.01² + 1.01³ + 1.01⁴)</p>
 <p>The worked example on this page: ask = max($210,000, $200,000, $195,000) = $210,000. Uplift = $210,000 − $180,000 = $30,000 a year, or 16.67%. Five-year value = $30,000 × 5.3091 = $159,274, assuming the uplift grows 3% a year.</p>
 
-<section class="cta" aria-label="Related tool">
-  <p><strong>Go deeper:</strong> the 6-Figure Career & Interview OS covers counter-offers, equity and interview prep for this role.</p>
-  <p><a href="https://masfaz.gumroad.com/l/fxhty">6-Figure Career & Interview OS — $39 on Gumroad</a></p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=product-manager-counter-offer-calculator-san-francisco-ca&utm_medium=calculator&utm_campaign=micro260">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/fxhty?utm_source=product-manager-counter-offer-calculator-san-francisco-ca&utm_medium=calculator&utm_campaign=micro260">6-Figure Career &amp; Interview OS — $39 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=product-manager-counter-offer-calculator-san-francisco-ca&utm_medium=calculator&utm_campaign=micro260">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
 </section>
 
 <section>
@@ -152,8 +180,8 @@ five-year value = uplift × (1.03^0 + 1.03^1 + 1.03^2 + 1.03^3 + 1.03^4) = uplif
   <p>A: A common starting point is the highest of your target salary, the market median you found, and any competing offer. This calculator takes that maximum, so the ask is anchored to the strongest of the three numbers you enter.</p>
   <p><strong>Q: How is the five-year value calculated?</strong></p>
   <p>A: The yearly uplift is assumed to grow 3% a year, so the five-year value is the uplift multiplied by 1.03^0 + 1.03^1 + 1.03^2 + 1.03^3 + 1.03^4, which equals uplift × 5.3091. For a $30,000 uplift that is about $159,274.</p>
-  <p><strong>Q: What if I have no competing offer?</strong></p>
-  <p>A: Enter 0 for the competing offer. The ask then comes from the higher of your target salary and the market median you entered. A competing offer helps, but it is not required to make a counter-offer.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra negotiation numbers computed from your inputs: your ask if the uplift were 10% higher, your monthly gross at the new ask, and your five-year value if the new salary grew 1% a year. They stay locked on this free page; the Pro tool shows them on every offer.</p>
   <p><strong>Q: Does this calculator guarantee a higher offer?</strong></p>
   <p>A: No. It only does the math on the numbers you enter. Whether an employer accepts depends on the role, the budget, and how you present your case, so use the result as preparation, not a promise.</p>
 </section>
@@ -183,7 +211,11 @@ function calculateCounterOffer(currentOffer, targetSalary, marketMedian, competi
   if (!isFinite(uplift) || !isFinite(fiveYear)) {
     return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
   }
-  return { ask: ask, uplift: uplift, upliftPct: upliftPct, fiveYear: fiveYear };
+    var proAskPlus10 = ask + uplift * 0.10;
+  var proMonthlyGross = ask / 12;
+  var proGrowth = 1 + 1.01 + Math.pow(1.01, 2) + Math.pow(1.01, 3) + Math.pow(1.01, 4);
+  var proFiveYearPlus1 = ask * proGrowth;
+return { ask: ask, uplift: uplift, upliftPct: upliftPct, fiveYear: fiveYear , proAskPlus10: proAskPlus10, proMonthlyGross: proMonthlyGross, proFiveYearPlus1: proFiveYearPlus1 };
 }
 function fmtUSD(n) {
   return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

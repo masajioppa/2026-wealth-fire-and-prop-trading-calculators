@@ -26,12 +26,22 @@
   #results dt{color:#5a6b60}
   #results dd{margin:0;font-weight:700;text-align:right}
   #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
   .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
   .cta a{color:#ffd97a;font-weight:700}
   .cta p{margin:6px 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
   footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
   .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
-  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -48,7 +58,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Projected portfolio at coast age, years to coast age, gap to FIRE number, Coast FIRE reached or not"
+      "featureList": "Projected portfolio at coast age, years to coast age, gap to FIRE number, Coast FIRE reached or not, locked Pro FIRE numbers"
     },
     {
       "@type": "FAQPage",
@@ -66,15 +76,15 @@
           "name": "How is the projected portfolio calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The current portfolio is grown by compound interest: portfolio × (1 + annual return) raised to the number of years until coast age. For example, $50,000 at 7% for 35 years grows to about $533,829."
+            "text": "The current portfolio is grown by compound interest: portfolio \u00d7 (1 + annual return) raised to the number of years until coast age. For example, $50,000 at 7% for 35 years grows to about $533,829."
           }
         },
         {
           "@type": "Question",
-          "name": "What return should I assume?",
+          "name": "What are the locked Pro numbers in my result?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no single safe number. Many planners test 5% to 7% after inflation for a diversified portfolio, and also test a lower return to see how sensitive the result is. A higher assumed return makes Coast FIRE look easier than it may be."
+            "text": "They are extra FIRE numbers computed from your inputs: your projected portfolio if your return were 1 point higher, your projected portfolio at age 65, and the monthly top-up needed to close the gap by your coast age. They stay locked on this free page; the Pro tool shows them on every plan."
           }
         },
         {
@@ -135,18 +145,36 @@
     <dt>Gap to FIRE number</dt><dd id="outGap">—</dd>
     <dt>Coast FIRE reached?</dt><dd id="outReached">—</dd>
   </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Projected portfolio if your return were 1 point higher</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Projected portfolio at age 65</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Monthly top-up to close the gap by coast age</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every plan in the Pro tool below.</p>
+  </div>
 </section>
 
 <h2>How the math works</h2>
 <p class="formula">years = coast age − current age<br>
 projected portfolio = current portfolio × (1 + return%) ^ years<br>
 gap USD = FIRE number − projected portfolio<br>
-Coast FIRE is reached when projected portfolio ≥ FIRE number</p>
+Coast FIRE is reached when projected portfolio ≥ FIRE number<br>
+projected at +1% return = current portfolio × (1 + return + 1%)<sup>years</sup><br>
+projected at age 65 = current portfolio × (1 + return)<sup>65 − current age</sup><br>
+monthly top-up = gap × return ÷ ((1 + return)<sup>years</sup> − 1) ÷ 12</p>
 <p>The worked example on this page: $50,000 × (1.07) ^ 35 years = about $533,829 at age 60. The gap to a $1,000,000 FIRE number is $1,000,000 − $533,829 = $466,171, so Coast FIRE is not reached yet at this portfolio size.</p>
 
-<section class="cta" aria-label="Related tool">
-  <p><strong>Go deeper:</strong> Run the full version offline: the FIRE & Debt-Freedom Simulator applies this math to your own numbers, no subscription.</p>
-  <p><a href="https://masfaz.gumroad.com/l/sfadcu">FIRE & Debt-Freedom Simulator — $34.99 on Gumroad</a></p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=coast-fire-calculator-age-25&utm_medium=calculator&utm_campaign=micro260">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/sfadcu?utm_source=coast-fire-calculator-age-25&utm_medium=calculator&utm_campaign=micro260">FIRE &amp; Debt-Freedom Simulator — $34.99 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=coast-fire-calculator-age-25&utm_medium=calculator&utm_campaign=micro260">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
 </section>
 
 <section>
@@ -155,8 +183,8 @@ Coast FIRE is reached when projected portfolio ≥ FIRE number</p>
   <p>A: Coast FIRE means your portfolio is large enough that, left alone, investment growth carries it to your FIRE number by retirement age. You can stop contributing and cover living costs from work, while the portfolio coasts to the target.</p>
   <p><strong>Q: How is the projected portfolio calculated?</strong></p>
   <p>A: The current portfolio is grown by compound interest: portfolio × (1 + annual return) raised to the number of years until coast age. For example, $50,000 at 7% for 35 years grows to about $533,829.</p>
-  <p><strong>Q: What return should I assume?</strong></p>
-  <p>A: There is no single safe number. Many planners test 5% to 7% after inflation for a diversified portfolio, and also test a lower return to see how sensitive the result is. A higher assumed return makes Coast FIRE look easier than it may be.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra FIRE numbers computed from your inputs: your projected portfolio if your return were 1 point higher, your projected portfolio at age 65, and the monthly top-up needed to close the gap by your coast age. They stay locked on this free page; the Pro tool shows them on every plan.</p>
   <p><strong>Q: Does this calculator guarantee I can retire at my coast age?</strong></p>
   <p>A: No. It only does the compound-growth math on the numbers you enter. Real returns, taxes, fees and spending all change the outcome, so check your plan against your own situation before acting on it.</p>
 </section>
@@ -181,7 +209,14 @@ function calculateCoastFIRE(currentAge, coastAge, portfolio, returnPct, fireNumb
   if (!isFinite(projected) || !isFinite(gap)) {
     return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
   }
-  return { projected: projected, years: years, gap: gap, reached: projected >= fireNumber };
+    var proProjectedPlus1 = portfolio * Math.pow(1 + (returnPct + 1) / 100, years);
+  var proProjected65 = portfolio * Math.pow(1 + returnPct / 100, 65 - currentAge);
+  var proTopUpMonthly = 0;
+  if (gap > 0) {
+    var proR = returnPct / 100;
+    proTopUpMonthly = proR > 0 ? (gap * proR / (Math.pow(1 + proR, years) - 1) / 12) : (gap / (years * 12));
+  }
+return { projected: projected, years: years, gap: gap, reached: projected >= fireNumber , proProjectedPlus1: proProjectedPlus1, proProjected65: proProjected65, proTopUpMonthly: proTopUpMonthly };
 }
 function fmtUSD(n) {
   return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

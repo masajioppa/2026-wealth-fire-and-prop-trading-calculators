@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://funding-pips-200k-trailing-drawdown-calculator.pages.dev/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funding Pips 200K Trailing Drawdown Calculator — Watch Your Trailing Floor</title>
+<meta name="description" content="Free Funding Pips 200K trailing drawdown calculator. Type in your account size, trailing drawdown percent, current balance and highest balance, and work out the maximum allowed loss, the trailing floor, and the buffer you have left.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Funding Pips 200K Trailing Drawdown Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free Funding Pips 200K trailing drawdown calculator. Type in your account size, trailing drawdown percent, current balance and highest balance, and work out the maximum allowed loss, the trailing floor, and the buffer you have left.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Maximum allowed loss, trailing floor, remaining drawdown buffer, buffer percent, locked Pro drawdown numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I find my remaining trailing drawdown buffer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Work out the trailing floor first: highest balance times one minus the drawdown percent. Then take that floor away from your current balance. For example, a $215,000 peak with a 6% drawdown gives a $202,100 floor, so a $208,500 balance leaves a $6,400 buffer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does maximum allowed loss mean here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the account size times the drawdown percent: the most the account can fall from its peak. On a $200,000 account at 6%, that is $12,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are three extra figures worked out from the numbers you entered: the buffer after one more 1% peak gain, how many losing trades in a row would breach the floor at 1% risk each, and a safe daily loss limit set at half your buffer. They stay hidden on this free page; the Pro tool displays them for every trade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this calculator promise I will pass a Funding Pips challenge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — this page only runs the math. Whether you pass also comes down to your strategy, your discipline, and the firm’s current rules, including maximum drawdown and daily loss limits. Check them on Funding Pips’s own website."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Funding Pips 200K Trailing Drawdown Calculator</h1>
+  <p>Keep an eye on the floor that follows your peak, so you always know how far the account can fall.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> A $200,000 Funding Pips account with a 6% trailing drawdown can lose at most $12,000. With a highest balance of $215,000 and a current balance of $208,500, the remaining buffer is $6,400, or 3.20% of the account. Keep watching the trailing floor, because each new peak lifts it upward daily.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Account size (USD)
+    <input id="accountSize" type="number" inputmode="decimal" step="any" value="200000" required>
+  </label>
+  <label>Trailing drawdown (%)
+    <small>The drawdown limit as a percent of the highest balance.</small>
+    <input id="drawdownPct" type="number" inputmode="decimal" step="any" value="6" required>
+  </label>
+  <label>Current balance (USD)
+    <input id="currentBalance" type="number" inputmode="decimal" step="any" value="208500" required>
+  </label>
+  <label>Highest balance reached (USD)
+    <small>The peak balance your account has reached so far.</small>
+    <input id="highestBalance" type="number" inputmode="decimal" step="any" value="215000" required>
+  </label>
+  <button type="submit">Calculate trailing drawdown</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your trailing drawdown</h2>
+  <dl>
+    <dt>Maximum allowed loss</dt><dd id="outMaxLoss">—</dd>
+    <dt>Trailing floor</dt><dd id="outFloor">—</dd>
+    <dt>Remaining buffer</dt><dd class="big" id="outBuffer">—</dd>
+    <dt>Buffer</dt><dd id="outBufferPct">—</dd>
+  </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Buffer after one more 1% peak gain</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Losing trades in a row before breach (1% risk each)</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Safe daily loss limit (half your buffer)</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown on every trade in the Pro tool below.</p>
+  </div>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">maximum allowed loss = account size &times; trailing drawdown%<br>
+trailing floor = highest balance &times; (1 &minus; trailing drawdown%)<br>
+remaining buffer = current balance &minus; trailing floor<br>
+buffer % = remaining buffer &divide; account size &times; 100<br>
+buffer after 1% peak gain = current balance &minus; (highest balance &times; 1.01 &times; (1 &minus; trailing drawdown%))<br>
+trades before breach = buffer &divide; (account size &times; 1%), rounded down, never below zero<br>
+safe daily loss limit = remaining buffer &divide; 2</p>
+<p>The worked example on this page: maximum allowed loss = $200,000 × 6% = $12,000. Trailing floor = $215,000 × 0.94 = $202,100. Remaining buffer = $208,500 − $202,100 = $6,400, or 3.20% of the account.</p>
+
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=cf_funding_pips_200k_trailing_drawdown_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=top_cta">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/zfpch?utm_source=cf_funding_pips_200k_trailing_drawdown_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=locked_metric_cta">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=cf_funding_pips_200k_trailing_drawdown_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=bundle_upsell">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How do I find my remaining trailing drawdown buffer?</strong></p>
+  <p>A: Work out the trailing floor first: highest balance times one minus the drawdown percent. Then take that floor away from your current balance. For example, a $215,000 peak with a 6% drawdown gives a $202,100 floor, so a $208,500 balance leaves a $6,400 buffer.</p>
+  <p><strong>Q: What does maximum allowed loss mean here?</strong></p>
+  <p>A: It is the account size times the drawdown percent: the most the account can fall from its peak. On a $200,000 account at 6%, that is $12,000.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are three extra figures worked out from the numbers you entered: the buffer after one more 1% peak gain, how many losing trades in a row would breach the floor at 1% risk each, and a safe daily loss limit set at half your buffer. They stay hidden on this free page; the Pro tool displays them for every trade.</p>
+  <p><strong>Q: Can this calculator promise I will pass a Funding Pips challenge?</strong></p>
+  <p>A: No — this page only runs the math. Whether you pass also comes down to your strategy, your discipline, and the firm’s current rules, including maximum drawdown and daily loss limits. Check them on Funding Pips’s own website.</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It does not guarantee any trading result. Funding Pips rules, including drawdown and daily loss limits, change over time — check them on Funding Pips&#x27;s own website before trading.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+
+function calculateTrailingDrawdown(accountSize, drawdownPct, currentBalance, highestBalance) {
+  var inputs = [accountSize, drawdownPct, currentBalance, highestBalance];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (accountSize <= 0) return { error: 'Account size must be greater than zero.' };
+  if (drawdownPct <= 0 || drawdownPct >= 100) return { error: 'Trailing drawdown must be between 0% and 100%.' };
+  if (currentBalance <= 0) return { error: 'Current balance must be greater than zero.' };
+  if (highestBalance <= 0) return { error: 'Highest balance reached must be greater than zero.' };
+  if (currentBalance > highestBalance) return { error: 'Current balance cannot be higher than the highest balance reached.' };
+  var maxLoss = accountSize * (drawdownPct / 100);
+  var floor = highestBalance * (1 - drawdownPct / 100);
+  var buffer = currentBalance - floor;
+  var bufferPct = (buffer / accountSize) * 100;
+  if (!isFinite(maxLoss) || !isFinite(floor) || !isFinite(buffer) || !isFinite(bufferPct)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  var newPeak = highestBalance * 1.01;
+  var newFloor = newPeak * (1 - drawdownPct / 100);
+  var proBufferAfterPeakGain = currentBalance - newFloor;
+  var proTradesBeforeBreach = Math.max(0, Math.floor(buffer / (accountSize * 0.01)));
+  var proSafeDailyLoss = buffer / 2;
+  return { maxLoss: maxLoss, floor: floor, buffer: buffer, bufferPct: bufferPct, proBufferAfterPeakGain: proBufferAfterPeakGain, proTradesBeforeBreach: proTradesBeforeBreach, proSafeDailyLoss: proSafeDailyLoss };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateTrailingDrawdown(
+    parseFloat(document.getElementById('accountSize').value),
+    parseFloat(document.getElementById('drawdownPct').value),
+    parseFloat(document.getElementById('currentBalance').value),
+    parseFloat(document.getElementById('highestBalance').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outMaxLoss').textContent = fmtUSD(out.maxLoss);
+  document.getElementById('outFloor').textContent = fmtUSD(out.floor);
+  document.getElementById('outBuffer').textContent = fmtUSD(out.buffer);
+  document.getElementById('outBufferPct').textContent = fmtNum(out.bufferPct, 2) + '%';
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E8 Funding 200K Position Size Calculator — Risk-Based Lot Sizing</title>
+<meta name="description" content="Free E8 Funding 200K position size calculator. Enter your balance, risk per trade, entry and stop-loss, and get risk in dollars, stop distance in pips, position size in lots and units, and notional value.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "E8 Funding 200K Position Size Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free position size calculator for a $200,000 E8 Funding-style account. Calculates risk in dollars, stop distance in pips, position size in lots and units, and notional value from balance, risk per trade, entry price, stop-loss price and pip value.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Risk in dollars, stop distance in pips, position size in lots and units, notional value"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is E8 Funding position size calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Risk in dollars equals account balance multiplied by risk percent per trade. Divide that risk by the stop distance in pips multiplied by the pip value per lot to get position size in lots. For example, $1,000 of risk divided by 40 pips at $10 pip value per lot equals 2.5 lots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What risk percentage should I use per trade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single correct percentage. Many traders use 0.5% to 1% per trade as a starting point for planning. The right level depends on your trading plan, the account rules, and how much drawdown you can accept."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee passing an E8 Funding challenge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This calculator only does the position-sizing math. Passing a challenge also depends on your strategy, discipline, and the current E8 Funding rules, including maximum drawdown and daily loss limits, which you should check on E8 Funding\u2019s own website."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is pip value per lot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pip value per lot is how much one pip of price movement is worth for one standard lot. For many major currency pairs it is $10 per lot, but it varies by instrument and account currency, so check your broker\u2019s specification for the pair you trade."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>E8 Funding 200K Position Size Calculator</h1>
+  <p>Size every trade from your stop-loss first, so one loss never costs more than the risk you planned.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> A $200,000 E8 Funding account risking 0.5% per trade risks $1,000. Entry 1.0920 and stop-loss 1.0880 give a 40-pip stop. At $10 pip value per lot, position size is 2.5 lots, or 250,000 units. Notional value is $273,000. Size from your stop first, then check E8 Funding drawdown rules first.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Account balance (USD)
+    <input id="balance" type="number" inputmode="decimal" step="any" value="200000" required>
+  </label>
+  <label>Risk per trade (%)
+    <small>0.5% of a $200,000 account is $1,000 of risk.</small>
+    <input id="riskPct" type="number" inputmode="decimal" step="any" value="0.5" required>
+  </label>
+  <label>Entry price
+    <input id="entry" type="number" inputmode="decimal" step="any" value="1.0920" required>
+  </label>
+  <label>Stop-loss price
+    <input id="stop" type="number" inputmode="decimal" step="any" value="1.0880" required>
+  </label>
+  <label>Pip value per lot (USD)
+    <small>Often $10 per lot for major pairs. Check your broker&#x27;s specification.</small>
+    <input id="pipValue" type="number" inputmode="decimal" step="any" value="10" required>
+  </label>
+  <label>Pip size
+    <small>0.0001 for most pairs, 0.01 for JPY pairs and gold.</small>
+    <input id="pipSize" type="number" inputmode="decimal" step="any" value="0.0001" required>
+  </label>
+  <button type="submit">Calculate position size</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>Risk per trade</dt><dd id="outRisk">—</dd>
+    <dt>Stop distance</dt><dd id="outStopPrice">—</dd>
+    <dt>Stop distance</dt><dd id="outStopPips">—</dd>
+    <dt>Position size</dt><dd class="big" id="outLots">—</dd>
+    <dt>Position size</dt><dd id="outUnits">—</dd>
+    <dt>Notional value</dt><dd id="outNotional">—</dd>
+  </dl>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">risk USD = balance × risk%<br>
+stop distance = |entry − stop-loss|<br>
+stop distance (pips) = stop distance ÷ pip size<br>
+position size (units) = risk USD ÷ (stop pips × pip value per lot ÷ 100,000)<br>
+position size (lots) = units ÷ 100,000<br>
+notional value = units × entry price</p>
+<p>The worked example on this page: $200,000 × 0.5% = $1,000 risk; a 40-pip stop at $10 per pip per lot gives 2.5 lots (250,000 units); notional value is 250,000 × 1.0920 = $273,000.</p>
+
+<section class="cta" aria-label="Related tool">
+  <p><strong>Go deeper:</strong> the Prop-Firm Trader Risk Calculator + Edge Journal runs this sizing and drawdown math on every trade, so you can plan risk the same way across your journal.</p>
+  <p><a href="https://masfaz.gumroad.com/l/zfpch">Prop-Firm Trader Risk Calculator + Edge Journal — $44 on Gumroad</a></p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is E8 Funding position size calculated?</strong></p>
+  <p>A: Risk in dollars equals account balance multiplied by risk percent per trade. Divide that risk by the stop distance in pips multiplied by the pip value per lot to get position size in lots. For example, $1,000 of risk divided by 40 pips at $10 pip value per lot equals 2.5 lots.</p>
+  <p><strong>Q: What risk percentage should I use per trade?</strong></p>
+  <p>A: There is no single correct percentage. Many traders use 0.5% to 1% per trade as a starting point for planning. The right level depends on your trading plan, the account rules, and how much drawdown you can accept.</p>
+  <p><strong>Q: Does this calculator guarantee passing an E8 Funding challenge?</strong></p>
+  <p>A: No. This calculator only does the position-sizing math. Passing a challenge also depends on your strategy, discipline, and the current E8 Funding rules, including maximum drawdown and daily loss limits, which you should check on E8 Funding’s own website.</p>
+  <p><strong>Q: What is pip value per lot?</strong></p>
+  <p>A: Pip value per lot is how much one pip of price movement is worth for one standard lot. For many major currency pairs it is $10 per lot, but it varies by instrument and account currency, so check your broker’s specification for the pair you trade.</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It does not guarantee any trading result. E8 Funding rules, including drawdown and daily loss limits, change over time — check them on E8 Funding&#x27;s own website before trading.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+
+function calculatePositionSize(balance, riskPct, entry, stop, pipValuePerLot, pipSize) {
+  var UNITS_PER_LOT = 100000;
+  var inputs = [balance, riskPct, entry, stop, pipValuePerLot, pipSize];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (balance <= 0) return { error: 'Account balance must be greater than zero.' };
+  if (riskPct <= 0) return { error: 'Risk per trade must be greater than zero.' };
+  if (entry <= 0 || stop <= 0) return { error: 'Entry and stop-loss prices must be greater than zero.' };
+  if (pipValuePerLot <= 0) return { error: 'Pip value per lot must be greater than zero.' };
+  if (pipSize <= 0) return { error: 'Pip size must be greater than zero.' };
+  var stopDistancePrice = Math.abs(entry - stop);
+  if (stopDistancePrice === 0) {
+    return { error: 'Entry and stop-loss cannot be the same — the stop distance is zero, so position size cannot be calculated.' };
+  }
+  var riskUSD = balance * (riskPct / 100);
+  var stopDistancePips = stopDistancePrice / pipSize;
+  var valuePerUnitPerPip = pipValuePerLot / UNITS_PER_LOT;
+  var sizeUnits = riskUSD / (stopDistancePips * valuePerUnitPerPip);
+  var sizeLots = sizeUnits / UNITS_PER_LOT;
+  var notional = sizeUnits * entry;
+  if (!isFinite(sizeUnits) || !isFinite(notional)) {
+    return { error: 'Those inputs do not give a valid position size. Check the numbers and try again.' };
+  }
+  return { riskUSD: riskUSD, stopDistancePrice: stopDistancePrice, stopDistancePips: stopDistancePips, sizeUnits: sizeUnits, sizeLots: sizeLots, notional: notional };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculatePositionSize(
+    parseFloat(document.getElementById('balance').value),
+    parseFloat(document.getElementById('riskPct').value),
+    parseFloat(document.getElementById('entry').value),
+    parseFloat(document.getElementById('stop').value),
+    parseFloat(document.getElementById('pipValue').value),
+    parseFloat(document.getElementById('pipSize').value)
+  );
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outRisk').textContent = fmtUSD(out.riskUSD);
+  document.getElementById('outStopPrice').textContent = fmtNum(out.stopDistancePrice, 4);
+  document.getElementById('outStopPips').textContent = fmtNum(out.stopDistancePips, 1) + ' pips';
+  document.getElementById('outLots').textContent = fmtNum(out.sizeLots, 2) + ' lots';
+  document.getElementById('outUnits').textContent = fmtNum(out.sizeUnits, 0) + ' units';
+  document.getElementById('outNotional').textContent = fmtUSD(out.notional);
+  res.style.display = 'block';
+});
+</script>
+</body>
+</html>

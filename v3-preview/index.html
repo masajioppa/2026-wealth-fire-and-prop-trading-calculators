@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTMO 50K Position Size Calculator — Risk-Based Lot Sizing</title>
+<meta name="description" content="Free FTMO 50K position size calculator. Enter your balance, risk per trade, entry and stop-loss, and get risk in dollars, stop distance in pips, position size in lots and units, and notional value.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-50k-position-size-calculator/">
+<style>
+  :root{
+    --emerald-950:#04291e; --emerald-900:#06382a; --emerald-700:#0b6e4f; --emerald-600:#0e8560;
+    --emerald-100:#dff2e7; --emerald-50:#eef7f1; --gold:#c9972f; --gold-bright:#e8bd5a; --gold-soft:#fbf3dd;
+    --ink:#14201a; --muted:#5a6b60; --line:#d8e2da; --card:#ffffff; --bg:#edf3ee;
+    --shadow:0 10px 30px rgba(4,41,30,.10); --shadow-sm:0 4px 14px rgba(4,41,30,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--emerald-700)}
+  .hero{background:linear-gradient(135deg,var(--emerald-950) 0%,var(--emerald-900) 55%,var(--emerald-700) 130%);color:#eaf4ee;padding:44px 20px 84px}
+  .hero-inner{max-width:880px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;margin-bottom:34px}
+  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-weight:900}
+  .brand small{display:block;font-weight:600;color:#bcd8c8;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem}
+  .eyebrow{display:inline-block;color:var(--gold-bright);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+  .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+  h1{font-size:2.35rem;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em;max-width:680px}
+  .hero p.lede{margin:0;color:#cfe6d8;font-size:1.08rem;max-width:640px}
+  main{max-width:880px;margin:-56px auto 0;padding:0 20px 56px;position:relative}
+  .geo{background:var(--card);border-left:5px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px;margin:0 0 26px;font-size:1.02rem}
+  .geo strong{color:var(--emerald-900)}
+  section{margin-top:38px}
+  .kicker{color:var(--gold);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+  h2{font-size:1.5rem;line-height:1.25;color:var(--emerald-900);margin:0 0 10px;letter-spacing:-.01em}
+  .section-intro{color:var(--muted);margin:0 0 18px;max-width:700px}
+  .calc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  label{font-weight:700;display:block;font-size:.94rem;color:var(--emerald-900)}
+  label small{font-weight:400;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
+  input{width:100%;padding:12px 14px;font-size:1.05rem;border:1.5px solid #b9c8bd;border-radius:10px;margin-top:7px;background:#fbfdfb;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  input:focus{outline:none;border-color:var(--emerald-600);box-shadow:0 0 0 3px var(--emerald-100)}
+  input[aria-invalid="true"]{border-color:#c0392b;box-shadow:0 0 0 3px #fdecea}
+  .live-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;margin:18px 0 0}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald-600);box-shadow:0 0 0 4px var(--emerald-100);flex:none}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:10px;padding:13px 16px;font-weight:600;margin:18px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .stat{background:linear-gradient(160deg,var(--emerald-50),#fff 70%);border:1px solid var(--line);border-top:4px solid var(--emerald-700);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm)}
+  .stat.hero-stat{border-top-color:var(--gold);background:linear-gradient(160deg,var(--gold-soft),#fff 75%)}
+  .stat .stat-label{color:var(--muted);font-size:.8rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px}
+  .stat .stat-value{font-size:1.85rem;font-weight:850;line-height:1.1;color:var(--emerald-900);letter-spacing:-.02em;word-break:break-word}
+  .stat .stat-sub{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+  .detail-row{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:.94rem;margin-top:16px}
+  .detail-row strong{color:var(--emerald-900)}
+  .pro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pro-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .pro-badge{align-self:flex-start;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-size:.68rem;font-weight:900;letter-spacing:.12em;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .pro-card h3{font-size:1.05rem;color:var(--emerald-900);margin:0 0 8px;line-height:1.35}
+  .pro-card p{color:var(--muted);font-size:.93rem;margin:0 0 16px;flex:1}
+  .pro-locked{font-size:1.25rem;font-weight:800;color:var(--emerald-900);background:var(--emerald-50);border:1px dashed #a9c6b4;border-radius:10px;padding:10px 14px;text-align:center}
+  .cta{background:linear-gradient(140deg,var(--emerald-950),var(--emerald-900) 60%,#0a5c42);color:#eaf4ee;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .cta .kicker{color:var(--gold-bright)}
+  .cta h2{color:#fff}
+  .cta .section-intro{color:#cfe6d8}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .tier{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--gold);background:rgba(232,189,90,.10)}
+  .tier .tier-name{font-size:.75rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 8px}
+  .tier h3{font-size:1rem;line-height:1.4;margin:0 0 14px;color:#fff;flex:1}
+  .tier a{display:block;text-align:center;background:var(--emerald-600);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 14px;transition:background .15s}
+  .tier a:hover{background:var(--emerald-700)}
+  .tier.featured a{background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950)}
+  .tier.featured a:hover{filter:brightness(1.06)}
+  .cta-note{color:#bcd8c8;font-size:.88rem;margin:16px 0 0}
+  .formula{background:var(--emerald-950);color:#d9efe2;border-radius:14px;padding:20px 22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.75;overflow-x:auto;box-shadow:var(--shadow-sm)}
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);overflow-x:auto;margin-top:18px}
+  table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:560px}
+  caption{text-align:left;font-weight:700;color:var(--emerald-900);padding:16px 18px 6px}
+  th,td{padding:12px 18px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-top:0;color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  tbody tr.default-row{background:var(--gold-soft);font-weight:700}
+  .default-tag{display:inline-block;background:var(--gold);color:var(--emerald-950);font-size:.68rem;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .practice{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .practice-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow-sm)}
+  .practice-card h3{color:var(--emerald-900);margin:0 0 10px;font-size:1.08rem}
+  .practice-card p{color:var(--muted);margin:0}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checklist li{position:relative;padding-left:32px;color:var(--ink)}
+  .checklist li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--emerald-100);color:var(--emerald-700);font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .faq-list{display:grid;gap:12px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow-sm)}
+  summary{font-weight:750;color:var(--emerald-900);cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 2px}
+  footer{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;font-size:.87rem;color:var(--muted)}
+  body{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+  .offer-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;width:calc(100% - 24px);max-width:856px;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,var(--gold-bright),var(--gold));color:var(--emerald-950);border-radius:16px;box-shadow:0 16px 40px rgba(4,41,30,.35);padding:12px 14px 12px 18px;transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
+  .offer-bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .offer-text{flex:1;min-width:0}
+  .offer-label{display:block;font-size:.66rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .offer-title{display:block;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .offer-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;background:var(--emerald-950);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 18px;white-space:nowrap;transition:background .15s}
+  .offer-btn:hover{background:var(--emerald-900)}
+  .offer-close{flex:none;width:36px;height:44px;border:0;background:transparent;color:var(--emerald-950);font-size:1.35rem;line-height:1;cursor:pointer;opacity:.65;padding:0}
+  .offer-close:hover{opacity:1}
+  @media (max-width:560px){
+    .offer-bar{gap:10px;padding:10px 8px 10px 14px}
+    .offer-title{font-size:.9rem}
+    .offer-btn{padding:10px 13px;font-size:.92rem}
+    .offer-close{width:30px}
+  }
+  @media (max-width:760px){
+    .hero{padding:34px 18px 76px}
+    h1{font-size:1.8rem}
+    main{padding:0 14px 44px}
+    .calc-card,.cta{padding:20px}
+    .inputs{grid-template-columns:1fr}
+    .stats,.pro-grid,.tiers,.practice{grid-template-columns:1fr}
+    .stat .stat-value{font-size:1.65rem}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "FTMO 50K Position Size Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free position size calculator for a $50,000 FTMO-style account. Calculates risk in dollars, stop distance in pips, position size in lots and units, and notional value from balance, risk per trade, entry price, stop-loss price and pip value.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Risk in dollars, stop distance in pips, position size in lots and units, notional value, locked Pro risk numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is FTMO position size calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Risk in dollars equals account balance multiplied by risk percent per trade. Divide that risk by the stop distance in pips multiplied by the pip value per lot to get position size in lots. For example, $500 of risk divided by 20 pips at $10 pip value per lot equals 2.5 lots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What risk percentage should I use per trade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single correct percentage. Many traders use 0.5% to 1% per trade as a starting point for planning. The right level depends on your trading plan, the account rules, and how much drawdown you can accept."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra risk numbers computed from your inputs: risk if your stop widens 1.5 times, position size at half risk, and the account drawdown after five losing trades at this risk. They stay locked on this free page; the Pro tool shows them on every trade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is pip value per lot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pip value per lot is how much one pip of price movement is worth for one standard lot. For many major currency pairs it is $10 per lot, but it varies by instrument and account currency, so check your broker's specification for the pair you trade."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="brand-mark">M</span><span>MasFaz Wealth<small>Wealth, career &amp; market edge systems</small></span></div>
+    <p class="eyebrow">Prop-firm risk tool</p>
+    <h1>FTMO 50K Position Size Calculator</h1>
+    <p class="lede">Size every trade from your stop-loss first, so one loss never costs more than the risk you planned.</p>
+  </div>
+</header>
+
+<main>
+  <p class="geo"><strong>Quick answer:</strong> A $50,000 FTMO account risking 1% per trade risks $500. Entry 1.0850 and stop-loss 1.0830 give a 20-pip stop. At $10 pip value per lot, position size is 2.5 lots, or 250,000 units. Notional value is $271,250. Always check FTMO's drawdown and daily loss rules before you trade.</p>
+
+  <section aria-label="Position size calculator">
+    <p class="kicker">Free calculator</p>
+    <h2>Is your position size protecting the account?</h2>
+    <p class="section-intro">Defaults use a $50,000 account risking 1% with a 20-pip stop. Replace them with your own balance, entry, and stop-loss — the answer updates as you type.</p>
+
+    <div class="calc-card">
+      <form id="calc" novalidate>
+        <div class="inputs">
+          <label>Account balance (USD)
+            <input id="balance" type="number" inputmode="decimal" min="0" step="any" value="50000" required>
+          </label>
+          <label>Risk per trade (%)
+            <small>1% of a $50,000 account is $500 of risk.</small>
+            <input id="riskPct" type="number" inputmode="decimal" min="0" step="any" value="1" required>
+          </label>
+          <label>Entry price
+            <input id="entry" type="number" inputmode="decimal" min="0" step="any" value="1.0850" required>
+          </label>
+          <label>Stop-loss price
+            <input id="stop" type="number" inputmode="decimal" min="0" step="any" value="1.0830" required>
+          </label>
+          <label>Pip value per lot (USD)
+            <small>Often $10 per lot for major pairs. Check your broker's specification.</small>
+            <input id="pipValue" type="number" inputmode="decimal" min="0" step="any" value="10" required>
+          </label>
+          <label>Pip size
+            <small>0.0001 for most pairs, 0.01 for JPY pairs and gold.</small>
+            <input id="pipSize" type="number" inputmode="decimal" min="0" step="any" value="0.0001" required>
+          </label>
+        </div>
+      </form>
+
+      <p class="live-note"><span class="live-dot" aria-hidden="true"></span>Your estimate updates as you type — no button to press.</p>
+      <p id="error" role="alert"></p>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat">
+          <p class="stat-label">Risk per trade</p>
+          <div class="stat-value" id="outRisk">$500.00</div>
+          <p class="stat-sub">What one stopped-out trade costs</p>
+        </div>
+        <div class="stat hero-stat">
+          <p class="stat-label">Position size</p>
+          <div class="stat-value" id="outLots">2.50 lots</div>
+          <p class="stat-sub" id="outUnits">250,000 units</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Notional exposure</p>
+          <div class="stat-value" id="outNotional">$271,250.00</div>
+          <p class="stat-sub">Total value controlled by the trade</p>
+        </div>
+      </div>
+      <div class="detail-row">
+        <span>Stop distance: <strong id="outStopPips">20.0 pips</strong></span>
+        <span>Stop distance (price): <strong id="outStopPrice">0.0020</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Locked Pro metrics">
+    <p class="kicker">Go deeper</p>
+    <h2>Which Pro metrics help you decide next?</h2>
+    <p class="section-intro">The free calculator gives you the core size. The Pro planning metrics help you decide whether the trade still fits your plan when conditions change.</p>
+    <div class="pro-grid">
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Risk if your stop widens 1.5&times;</h3>
+        <p>Helps you decide whether a wider, safer stop still keeps the loss inside your daily limit.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Position size at half risk</h3>
+        <p>Helps you decide the smaller size to use on a cautious day or a lower-confidence setup.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Drawdown after 5 losing trades</h3>
+        <p>Helps you decide whether this risk level survives a normal losing streak without breaking the account rules.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Go further with the full toolkit">
+    <p class="kicker">Full toolkit</p>
+    <h2>Go further, at your own pace</h2>
+    <p class="section-intro">Start free, then add the full toolkit when it fits your plan. Each tool is a one-time purchase on Gumroad.</p>
+    <div class="tiers">
+      <article class="tier">
+        <p class="tier-name">Free</p>
+        <h3>5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free</h3>
+        <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_ftmo_50k_position_size_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=top_cta">Get the free kit</a>
+      </article>
+      <article class="tier featured">
+        <p class="tier-name">Pro</p>
+        <h3>Prop-Firm Trader Risk Calculator + Edge Journal — $44</h3>
+        <a href="https://masfaz.gumroad.com/l/zfpch?utm_source=gh_ftmo_50k_position_size_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=locked_metric_cta">Unlock the Pro metrics</a>
+      </article>
+      <article class="tier">
+        <p class="tier-name">Master</p>
+        <h3>Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99)</h3>
+        <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_ftmo_50k_position_size_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=bundle_upsell">See the master bundle</a>
+      </article>
+    </div>
+    <p class="cta-note">Built for traders who want a repeatable risk routine, not a one-off guess at lot size.</p>
+  </section>
+
+  <section aria-label="How the math works">
+    <p class="kicker">The math</p>
+    <h2>How is position size calculated?</h2>
+    <p class="section-intro">One standard lot is 100,000 units. The worked example on this page: $50,000 &times; 1% = $500 risk; a 20-pip stop at $10 per pip per lot gives 2.5 lots (250,000 units); notional value is 250,000 &times; 1.0850 = $271,250.</p>
+    <div class="formula">risk USD = balance &times; risk%<br>
+stop distance = |entry &minus; stop-loss|<br>
+stop distance (pips) = stop distance &divide; pip size<br>
+position size (lots) = risk USD &divide; (stop pips &times; pip value per lot)<br>
+position size (units) = lots &times; 100,000<br>
+notional value = units &times; entry price</div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Position size at four risk levels — $50,000 account, 20-pip stop, entry 1.0850</caption>
+        <thead>
+          <tr><th scope="col">Risk per trade</th><th scope="col">Risk ($)</th><th scope="col">Position size</th><th scope="col">Units</th><th scope="col">Notional</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0.5%</td><td>$250</td><td>1.25 lots</td><td>125,000</td><td>$135,625</td></tr>
+          <tr class="default-row"><td>1%<span class="default-tag">DEFAULT</span></td><td>$500</td><td>2.50 lots</td><td>250,000</td><td>$271,250</td></tr>
+          <tr><td>1.5%</td><td>$750</td><td>3.75 lots</td><td>375,000</td><td>$406,875</td></tr>
+          <tr><td>2%</td><td>$1,000</td><td>5.00 lots</td><td>500,000</td><td>$542,500</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Once your size is set, the next question is how much room a losing streak leaves you — check <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-10k-trailing-drawdown-calculator/">the trailing drawdown buffer on a $10,000 FTMO account</a> to work that out from the same kind of inputs. For the other side of the same challenge, <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-100k-profit-target-calculator/">the profit target on a $100,000 FTMO account</a> shows what the firm asks for in return.</p>
+    <p>The same math holds on other firms and account sizes too — compare <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/fundednext-25k-position-size-calculator/">position sizing for a $25,000 FundedNext account</a>, <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/fundednext-200k-trailing-drawdown-calculator/">the trailing drawdown buffer on a $200,000 FundedNext account</a>, or <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/apex-trader-funding-100k-position-size-calculator/">position sizing for a $100,000 Apex account</a>.</p>
+  </section>
+
+  <section aria-label="Practical guidance">
+    <p class="kicker">Mentor notes</p>
+    <h2>What should you test first?</h2>
+    <p class="section-intro">Position size is a habit before it is a number. Test the routine, not just the result.</p>
+    <div class="practice">
+      <article class="practice-card">
+        <h3>Start with the stop, not the size</h3>
+        <p>Place the stop where the trade idea is proven wrong, then let this calculator set the lots. Shrinking the stop just to afford a bigger size quietly turns a planned 1% risk into something else.</p>
+      </article>
+      <article class="practice-card">
+        <h3>One practical test this week</h3>
+        <ul class="checklist">
+          <li>Write the planned risk in dollars before you enter, every trade, for five trades.</li>
+          <li>Compare each planned risk with the actual loss or win when the trade closes.</li>
+          <li>Note any trade where the size changed after entry — and why.</li>
+        </ul>
+      </article>
+    </div>
+    <p>Change one variable at a time, keep the risk rule constant, then compare the journal with this calculator before raising your risk level.</p>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <p class="kicker">Questions</p>
+    <h2>Questions traders ask before trusting this estimate</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How is FTMO position size calculated?</summary>
+        <p>Risk in dollars equals account balance multiplied by risk percent per trade. Divide that risk by the stop distance in pips multiplied by the pip value per lot to get position size in lots. For example, $500 of risk divided by 20 pips at $10 pip value per lot equals 2.5 lots.</p>
+      </details>
+      <details>
+        <summary>What risk percentage should I use per trade?</summary>
+        <p>There is no single correct percentage. Many traders use 0.5% to 1% per trade as a starting point for planning. The right level depends on your trading plan, the account rules, and how much drawdown you can accept.</p>
+      </details>
+      <details>
+        <summary>What are the locked Pro numbers in my result?</summary>
+        <p>They are extra risk numbers computed from your inputs: risk if your stop widens 1.5 times, position size at half risk, and the account drawdown after five losing trades at this risk. They stay locked on this free page; the Pro tool shows them on every trade.</p>
+      </details>
+      <details>
+        <summary>What is pip value per lot?</summary>
+        <p>Pip value per lot is how much one pip of price movement is worth for one standard lot. For many major currency pairs it is $10 per lot, but it varies by instrument and account currency, so check your broker's specification for the pair you trade.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It does not guarantee any trading result. FTMO rules, including drawdown and daily loss limits, change over time — check them on FTMO's own website before trading.</p>
+  </footer>
+</main>
+<div class="offer-bar" id="offerBar" role="complementary" aria-label="Free resource">
+  <div class="offer-text">
+    <span class="offer-label">Free resource</span>
+    <span class="offer-title">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit</span>
+  </div>
+  <a class="offer-btn" href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_ftmo_50k_position_size_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=sticky_bar">Get the free kit &rarr;</a>
+  <button class="offer-close" id="offerClose" type="button" aria-label="Dismiss">&times;</button>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79cf8e6b26f04eb28a60b1588eaef18a"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var bar = document.getElementById('offerBar');
+  var closeBtn = document.getElementById('offerClose');
+  if (!bar || !closeBtn) return;
+  var dismissed = false;
+  function onScroll() {
+    if (dismissed) return;
+    if (window.scrollY > 600) { bar.classList.add('show'); }
+    else { bar.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  closeBtn.addEventListener('click', function () {
+    dismissed = true;
+    bar.classList.remove('show');
+  });
+  onScroll();
+})();
+</script>
+<script>
+function calculatePositionSize(balance, riskPct, entry, stop, pipValuePerLot, pipSize) {
+  var UNITS_PER_LOT = 100000;
+  var inputs = [balance, riskPct, entry, stop, pipValuePerLot, pipSize];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (balance <= 0) return { error: 'Account balance must be greater than zero.' };
+  if (riskPct <= 0) return { error: 'Risk per trade must be greater than zero.' };
+  if (entry <= 0 || stop <= 0) return { error: 'Entry and stop-loss prices must be greater than zero.' };
+  if (pipValuePerLot <= 0) return { error: 'Pip value per lot must be greater than zero.' };
+  if (pipSize <= 0) return { error: 'Pip size must be greater than zero.' };
+  var stopDistancePrice = Math.abs(entry - stop);
+  if (stopDistancePrice === 0) {
+    return { error: 'Entry and stop-loss cannot be the same — the stop distance is zero, so position size cannot be calculated.' };
+  }
+  var riskUSD = balance * (riskPct / 100);
+  var stopDistancePips = stopDistancePrice / pipSize;
+  var valuePerUnitPerPip = pipValuePerLot / UNITS_PER_LOT;
+  var sizeUnits = riskUSD / (stopDistancePips * valuePerUnitPerPip);
+  var sizeLots = sizeUnits / UNITS_PER_LOT;
+  var notional = sizeUnits * entry;
+  if (!isFinite(sizeUnits) || !isFinite(notional)) {
+    return { error: 'Those inputs do not give a valid position size. Check the numbers and try again.' };
+  }
+  var proRiskWidened = riskUSD * 1.5;
+  var proLotsHalfRisk = sizeLots * 0.5;
+  var proFiveLossUSD = riskUSD * 5;
+  var proFiveLossPct = riskPct * 5;
+  return { riskUSD: riskUSD, stopDistancePrice: stopDistancePrice, stopDistancePips: stopDistancePips, sizeUnits: sizeUnits, sizeLots: sizeLots, notional: notional, proRiskWidened: proRiskWidened, proLotsHalfRisk: proLotsHalfRisk, proFiveLossUSD: proFiveLossUSD, proFiveLossPct: proFiveLossPct };
+}
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function updateCalculator() {
+  var fields = ['balance', 'riskPct', 'entry', 'stop', 'pipValue', 'pipSize'];
+  var values = fields.map(function (id) { return parseFloat(document.getElementById(id).value); });
+  var err = document.getElementById('error');
+  var out = calculatePositionSize(values[0], values[1], values[2], values[3], values[4], values[5]);
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    ['outRisk', 'outLots', 'outNotional'].forEach(function (id) { document.getElementById(id).textContent = '—'; });
+    document.getElementById('outUnits').textContent = 'Check the inputs above';
+    document.getElementById('outStopPips').textContent = '—';
+    document.getElementById('outStopPrice').textContent = '—';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outRisk').textContent = fmtUSD(out.riskUSD);
+  document.getElementById('outStopPrice').textContent = fmtNum(out.stopDistancePrice, 4);
+  document.getElementById('outStopPips').textContent = fmtNum(out.stopDistancePips, 1) + ' pips';
+  document.getElementById('outLots').textContent = fmtNum(out.sizeLots, 2) + ' lots';
+  document.getElementById('outUnits').textContent = fmtNum(out.sizeUnits, 0) + ' units';
+  document.getElementById('outNotional').textContent = fmtUSD(out.notional);
+}
+['balance', 'riskPct', 'entry', 'stop', 'pipValue', 'pipSize'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', updateCalculator);
+});
+document.getElementById('calc').addEventListener('submit', function (e) { e.preventDefault(); updateCalculator(); });
+updateCalculator();
+</script>
+</body>
+</html>

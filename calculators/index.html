@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Wealth, Career &amp; Market Edge Calculators | MasFaz Wealth</title>
+<meta name="description" content="Free calculators for prop-firm traders, FIRE planners, salary negotiators, and local business owners. Position size, drawdown, Coast FIRE, total comp, counter-offers, and marketing ROI — every calculator shows its math.">
+<link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/calculators/">
+<meta property="og:title" content="Free Wealth, Career &amp; Market Edge Calculators">
+<meta property="og:description" content="56 free calculators for prop-firm risk, FIRE planning, salary negotiation, and local business ROI. Every calculator shows its math.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/calculators/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Wealth, Career &amp; Market Edge Calculators">
+<meta name="twitter:description" content="56 free calculators for prop-firm risk, FIRE planning, salary negotiation, and local business ROI. Every calculator shows its math.">
+<style>
+  :root{
+    --emerald-950:#04291e; --emerald-900:#06382a; --emerald-700:#0b6e4f; --emerald-600:#0e8560;
+    --emerald-100:#dff2e7; --emerald-50:#eef7f1; --gold:#c9972f; --gold-bright:#e8bd5a; --gold-soft:#fbf3dd;
+    --ink:#14201a; --muted:#5a6b60; --line:#d8e2da; --card:#ffffff; --bg:#edf3ee;
+    --shadow:0 10px 30px rgba(4,41,30,.10); --shadow-sm:0 4px 14px rgba(4,41,30,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+  a{color:var(--emerald-700)}
+  .hero{background:linear-gradient(135deg,var(--emerald-950) 0%,var(--emerald-900) 55%,var(--emerald-700) 130%);color:#eaf4ee;padding:44px 20px 84px}
+  .hero-inner{max-width:980px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;margin-bottom:34px}
+  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-weight:900}
+  .brand small{display:block;font-weight:600;color:#bcd8c8;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem}
+  .eyebrow{display:inline-block;color:var(--gold-bright);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+  .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+  h1{font-size:2.35rem;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em;max-width:760px}
+  .hero p.lede{margin:0;color:#cfe6d8;font-size:1.08rem;max-width:720px}
+  main{max-width:980px;margin:-56px auto 0;padding:0 20px 56px;position:relative}
+  .finder{background:var(--card);border-left:5px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:22px;margin:0 0 8px}
+  .finder strong{color:var(--emerald-900)}
+  .finder p{margin:0 0 16px}
+  .jump-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .jump-links a{display:inline-flex;gap:7px;align-items:center;border:1.5px solid var(--emerald-700);border-radius:999px;padding:7px 13px;color:var(--emerald-900);font-weight:750;text-decoration:none;font-size:.92rem}
+  .jump-links a:hover{border-color:var(--gold);background:var(--gold-soft)}
+  .jump-links span{background:var(--emerald-100);border-radius:999px;padding:0 8px;font-size:.8rem}
+  label{font-weight:700;display:block;font-size:.94rem;color:var(--emerald-900)}
+  input{width:100%;padding:12px 14px;font-size:1rem;border:1.5px solid #b9c8bd;border-radius:10px;margin-top:7px;background:#fbfdfb;color:var(--ink)}
+  input:focus{outline:none;border-color:var(--emerald-600);box-shadow:0 0 0 3px var(--emerald-100)}
+  .filter-note{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+  section{margin-top:42px;scroll-margin-top:20px}
+  .kicker{color:var(--gold);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+  h2{font-size:1.5rem;line-height:1.25;color:var(--emerald-900);margin:0 0 10px;letter-spacing:-.01em}
+  .section-intro{color:var(--muted);margin:0 0 8px;max-width:760px}
+  .count-line{display:inline-block;background:var(--gold-soft);border:1px solid #ead9a8;color:var(--emerald-900);font-weight:800;font-size:.85rem;border-radius:999px;padding:3px 12px;margin:4px 0 18px}
+  .calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .calc-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--emerald-700);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+  .calc-card:hover{border-top-color:var(--gold);transform:translateY(-2px)}
+  .calc-card:focus-visible{outline:none;box-shadow:0 0 0 3px var(--emerald-100)}
+  .calc-name{font-weight:850;color:var(--emerald-900);font-size:1.05rem;line-height:1.35;margin-bottom:8px}
+  .calc-desc{color:var(--muted);font-size:.94rem;flex:1}
+  .calc-open{color:var(--emerald-700);font-weight:800;margin-top:16px}
+  .calc-card[hidden],section[hidden]{display:none}
+  .cta{background:linear-gradient(140deg,var(--emerald-950),var(--emerald-900) 60%,#0a5c42);color:#eaf4ee;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .cta .kicker{color:var(--gold-bright)}
+  .cta h2{color:#fff}
+  .cta .section-intro{color:#cfe6d8}
+  .tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+  .tier{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--gold);background:rgba(232,189,90,.10)}
+  .tier-name{font-size:.75rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 8px}
+  .tier h3{font-size:1rem;line-height:1.4;margin:0 0 10px;color:#fff}
+  .tier p{color:#cfe6d8;font-size:.94rem;margin:0 0 16px;flex:1}
+  .tier a{display:block;text-align:center;background:var(--emerald-600);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 14px}
+  .tier a:hover{background:var(--emerald-700)}
+  .tier.featured a{background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950)}
+  .cta-note{color:#bcd8c8;font-size:.88rem;margin:16px 0 0}
+  footer{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;font-size:.87rem;color:var(--muted)}
+  .offer-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;width:calc(100% - 24px);max-width:856px;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,var(--gold-bright),var(--gold));color:var(--emerald-950);border-radius:16px;box-shadow:0 16px 40px rgba(4,41,30,.35);padding:12px 14px 12px 18px;transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
+  .offer-bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .offer-text{flex:1;min-width:0}
+  .offer-label{display:block;font-size:.66rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .offer-title{display:block;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .offer-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;background:var(--emerald-950);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 18px;white-space:nowrap}
+  .offer-btn:hover{background:var(--emerald-900)}
+  .offer-close{flex:none;width:36px;height:44px;border:0;background:transparent;color:var(--emerald-950);font-size:1.35rem;line-height:1;cursor:pointer;opacity:.65;padding:0}
+  .offer-close:hover{opacity:1}
+  @media (max-width:760px){
+    .hero{padding:34px 18px 76px} h1{font-size:1.8rem} main{padding:0 14px 44px}
+    .calc-grid,.tiers{grid-template-columns:1fr} .cta{padding:20px}
+  }
+  @media (max-width:560px){
+    .offer-bar{gap:10px;padding:10px 8px 10px 14px} .offer-title{font-size:.9rem}
+    .offer-btn{padding:10px 13px;font-size:.92rem} .offer-close{width:30px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Wealth, Career & Market Edge Calculators",
+  "description": "Free calculators for prop-firm traders, FIRE planners, salary negotiators, and local business owners. Every calculator shows its math.",
+  "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/calculators/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MasFaz Wealth Calculators",
+    "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 56,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "FTMO 10K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-10k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "FTMO 50K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-50k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "FTMO 100K Profit Target Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-100k-profit-target-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "FundedNext 25K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/fundednext-25k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "FundedNext 200K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/fundednext-200k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "The5ers 10K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/the5ers-10k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "The5ers 100K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/the5ers-100k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "E8 Funding 50K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/e8-funding-50k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "E8 Funding 200K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/e8-funding-200k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "Apex Trader Funding 25K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/apex-trader-funding-25k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "Apex Trader Funding 100K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/apex-trader-funding-100k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "name": "Topstep 10K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/topstep-10k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "Topstep 50K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/topstep-50k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "name": "Funding Pips 25K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/funding-pips-25k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "name": "Funding Pips 200K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/funding-pips-200k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "name": "MyFundedFX 10K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/myfundedfx-10k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "name": "MyFundedFX 100K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/myfundedfx-100k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "name": "Alpha Capital Group 50K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/alpha-capital-group-50k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "name": "Alpha Capital Group 200K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/alpha-capital-group-200k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 20,
+        "name": "Blue Guardian 25K Trailing Drawdown Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/blue-guardian-25k-trailing-drawdown-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 21,
+        "name": "Blue Guardian 100K Position Size Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/blue-guardian-100k-position-size-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 22,
+        "name": "XAUUSD Pip Risk Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/xauusd-pip-risk-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 23,
+        "name": "BTCUSD Pip Risk Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/btcusd-pip-risk-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 24,
+        "name": "NAS100 Pip Risk Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/nas100-pip-risk-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 25,
+        "name": "GBPUSD Pip Risk Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/gbpusd-pip-risk-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 26,
+        "name": "XAGUSD Pip Risk Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/xagusd-pip-risk-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 27,
+        "name": "USDCHF Pip Risk Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/usdchf-pip-risk-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 28,
+        "name": "DAX40 Pip Risk Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/dax40-pip-risk-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 29,
+        "name": "Coast FIRE Calculator (Age 25)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-25/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 30,
+        "name": "Coast FIRE Calculator (Age 30)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-30/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 31,
+        "name": "Coast FIRE Calculator (Age 35)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-35/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 32,
+        "name": "Coast FIRE Calculator (Age 40)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-40/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 33,
+        "name": "Coast FIRE Calculator (Age 45)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-45/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 34,
+        "name": "Lean FIRE Calculator (Age 25)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-25/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 35,
+        "name": "Lean FIRE Calculator (Age 30)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-30/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 36,
+        "name": "Lean FIRE Calculator (Age 35)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-35/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 37,
+        "name": "Lean FIRE Calculator (Age 40)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-40/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 38,
+        "name": "Lean FIRE Calculator (Age 45)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-45/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 39,
+        "name": "Software Engineer Total Comp Calculator (San Francisco CA)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/software-engineer-total-comp-calculator-san-francisco-ca/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 40,
+        "name": "Software Engineer Counter-Offer Calculator (New York NY)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/software-engineer-counter-offer-calculator-new-york-ny/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 41,
+        "name": "Product Manager Counter-Offer Calculator (San Francisco CA)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/product-manager-counter-offer-calculator-san-francisco-ca/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 42,
+        "name": "Product Manager Total Comp Calculator (Chicago IL)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/product-manager-total-comp-calculator-chicago-il/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 43,
+        "name": "Data Scientist Total Comp Calculator (Austin TX)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/data-scientist-total-comp-calculator-austin-tx/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 44,
+        "name": "Data Scientist Counter-Offer Calculator (Chicago IL)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/data-scientist-counter-offer-calculator-chicago-il/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 45,
+        "name": "UX Designer Total Comp Calculator (Seattle WA)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ux-designer-total-comp-calculator-seattle-wa/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 46,
+        "name": "UX Designer Counter-Offer Calculator (Austin TX)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ux-designer-counter-offer-calculator-austin-tx/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 47,
+        "name": "DevOps Engineer Total Comp Calculator (New York NY)",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/devops-engineer-total-comp-calculator-new-york-ny/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 48,
+        "name": "HVAC Marketing ROI Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/hvac-marketing-roi-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 49,
+        "name": "Roofing Marketing ROI Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/roofing-marketing-roi-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 50,
+        "name": "Dental Clinic Marketing ROI Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/dental-clinic-marketing-roi-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 51,
+        "name": "Med Spa Marketing ROI Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/med-spa-marketing-roi-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 52,
+        "name": "Chiropractic Clinic Marketing ROI Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/chiropractic-clinic-marketing-roi-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 53,
+        "name": "Law Firm Marketing ROI Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/law-firm-marketing-roi-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 54,
+        "name": "Real Estate Agency Marketing ROI Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/real-estate-agency-marketing-roi-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 55,
+        "name": "Plumbing Marketing ROI Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/plumbing-marketing-roi-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 56,
+        "name": "Electrical Contractor Marketing ROI Calculator",
+        "url": "https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/electrical-contractor-marketing-roi-calculator/"
+      }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="brand-mark">M</span><span>MasFaz Wealth<small>Wealth, career &amp; market edge systems</small></span></div>
+    <p class="eyebrow">Free calculators</p>
+    <h1>Wealth, Career &amp; Market Edge Calculators</h1>
+    <p class="lede">Free tools for prop-firm traders, FIRE planners, salary negotiators, and local business owners — every calculator shows its math, so you can check the answer before you act on it.</p>
+  </div>
+</header>
+
+<main>
+  <div class="finder">
+    <p><strong>Start with the decision in front of you.</strong> Pick a topic below, or search by firm, instrument, role, city, or business type. All 56 calculators are free to use.</p>
+    <nav class="jump-links" aria-label="Calculator topics">
+        <a href="#prop-firm">Prop-firm risk <span>28</span></a>
+        <a href="#fire-debt">FIRE &amp; debt freedom <span>10</span></a>
+        <a href="#salary-comp">Salary &amp; total comp <span>9</span></a>
+        <a href="#local-roi">Local business ROI <span>9</span></a>
+    </nav>
+    <label for="calcSearch">Search calculators
+      <input id="calcSearch" type="search" placeholder="Try FTMO, Coast FIRE, counter-offer, HVAC…" autocomplete="off">
+    </label>
+    <p class="filter-note" id="filterNote" aria-live="polite">Showing all 56 calculators.</p>
+  </div>
+
+  <section id="prop-firm" aria-label="Prop-firm risk calculators">
+    <p class="kicker">Prop-firm risk</p>
+    <h2>How much risk can your funded account actually carry?</h2>
+    <p class="section-intro">Position size, trailing drawdown, profit targets, and pip risk — sized from your stop and account rules, not from a guess.</p>
+    <p class="count-line">28 free calculators</p>
+    <div class="calc-grid">
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-10k-trailing-drawdown-calculator/" data-search="ftmo 10k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">FTMO 10K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-50k-position-size-calculator/" data-search="ftmo 50k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">FTMO 50K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ftmo-100k-profit-target-calculator/" data-search="ftmo 100k profit target calculator work out the profit target in dollars, how much remains, and how many average winning trades that represents.">
+          <span class="calc-name">FTMO 100K Profit Target Calculator</span>
+          <span class="calc-desc">Work out the profit target in dollars, how much remains, and how many average winning trades that represents.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/fundednext-25k-position-size-calculator/" data-search="fundednext 25k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">FundedNext 25K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/fundednext-200k-trailing-drawdown-calculator/" data-search="fundednext 200k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">FundedNext 200K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/the5ers-10k-position-size-calculator/" data-search="the5ers 10k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">The5ers 10K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/the5ers-100k-trailing-drawdown-calculator/" data-search="the5ers 100k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">The5ers 100K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/e8-funding-50k-trailing-drawdown-calculator/" data-search="e8 funding 50k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">E8 Funding 50K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/e8-funding-200k-position-size-calculator/" data-search="e8 funding 200k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">E8 Funding 200K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/apex-trader-funding-25k-trailing-drawdown-calculator/" data-search="apex trader funding 25k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">Apex Trader Funding 25K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/apex-trader-funding-100k-position-size-calculator/" data-search="apex trader funding 100k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">Apex Trader Funding 100K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/topstep-10k-trailing-drawdown-calculator/" data-search="topstep 10k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">Topstep 10K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/topstep-50k-position-size-calculator/" data-search="topstep 50k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">Topstep 50K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/funding-pips-25k-position-size-calculator/" data-search="funding pips 25k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">Funding Pips 25K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/funding-pips-200k-trailing-drawdown-calculator/" data-search="funding pips 200k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">Funding Pips 200K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/myfundedfx-10k-position-size-calculator/" data-search="myfundedfx 10k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">MyFundedFX 10K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/myfundedfx-100k-trailing-drawdown-calculator/" data-search="myfundedfx 100k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">MyFundedFX 100K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/alpha-capital-group-50k-trailing-drawdown-calculator/" data-search="alpha capital group 50k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">Alpha Capital Group 50K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/alpha-capital-group-200k-position-size-calculator/" data-search="alpha capital group 200k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">Alpha Capital Group 200K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/blue-guardian-25k-trailing-drawdown-calculator/" data-search="blue guardian 25k trailing drawdown calculator see your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.">
+          <span class="calc-name">Blue Guardian 25K Trailing Drawdown Calculator</span>
+          <span class="calc-desc">See your maximum allowed loss and remaining drawdown buffer from account size, drawdown percentage, current balance, and highest balance reached.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/blue-guardian-100k-position-size-calculator/" data-search="blue guardian 100k position size calculator turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.">
+          <span class="calc-name">Blue Guardian 100K Position Size Calculator</span>
+          <span class="calc-desc">Turn your balance, risk percentage, entry, and stop-loss into risk dollars, lot size, units, and notional exposure.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/xauusd-pip-risk-calculator/" data-search="xauusd pip risk calculator size a xauusd trade from your balance, risk percentage, stop distance in pips, and pip value per lot.">
+          <span class="calc-name">XAUUSD Pip Risk Calculator</span>
+          <span class="calc-desc">Size a XAUUSD trade from your balance, risk percentage, stop distance in pips, and pip value per lot.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/btcusd-pip-risk-calculator/" data-search="btcusd pip risk calculator size a btcusd trade from your balance, risk percentage, stop distance in pips, and pip value per lot.">
+          <span class="calc-name">BTCUSD Pip Risk Calculator</span>
+          <span class="calc-desc">Size a BTCUSD trade from your balance, risk percentage, stop distance in pips, and pip value per lot.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/nas100-pip-risk-calculator/" data-search="nas100 pip risk calculator size a nas100 trade from your balance, risk percentage, stop distance in pips, and pip value per lot.">
+          <span class="calc-name">NAS100 Pip Risk Calculator</span>
+          <span class="calc-desc">Size a NAS100 trade from your balance, risk percentage, stop distance in pips, and pip value per lot.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/gbpusd-pip-risk-calculator/" data-search="gbpusd pip risk calculator size a gbpusd trade from your balance, risk percentage, stop distance in pips, and pip value per lot.">
+          <span class="calc-name">GBPUSD Pip Risk Calculator</span>
+          <span class="calc-desc">Size a GBPUSD trade from your balance, risk percentage, stop distance in pips, and pip value per lot.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/xagusd-pip-risk-calculator/" data-search="xagusd pip risk calculator size a xagusd trade from your balance, risk percentage, stop distance in pips, and pip value per lot.">
+          <span class="calc-name">XAGUSD Pip Risk Calculator</span>
+          <span class="calc-desc">Size a XAGUSD trade from your balance, risk percentage, stop distance in pips, and pip value per lot.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/usdchf-pip-risk-calculator/" data-search="usdchf pip risk calculator size a usdchf trade from your balance, risk percentage, stop distance in pips, and pip value per lot.">
+          <span class="calc-name">USDCHF Pip Risk Calculator</span>
+          <span class="calc-desc">Size a USDCHF trade from your balance, risk percentage, stop distance in pips, and pip value per lot.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/dax40-pip-risk-calculator/" data-search="dax40 pip risk calculator size a dax40 trade from your balance, risk percentage, stop distance in pips, and pip value per lot.">
+          <span class="calc-name">DAX40 Pip Risk Calculator</span>
+          <span class="calc-desc">Size a DAX40 trade from your balance, risk percentage, stop distance in pips, and pip value per lot.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+    </div>
+  </section>
+  <section id="fire-debt" aria-label="FIRE &amp; debt freedom calculators">
+    <p class="kicker">FIRE &amp; debt freedom</p>
+    <h2>When could your money start carrying more of the load?</h2>
+    <p class="section-intro">Coast FIRE and Lean FIRE planning that shows the projection, the target, and the gap in plain dollars.</p>
+    <p class="count-line">10 free calculators</p>
+    <div class="calc-grid">
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-25/" data-search="coast fire calculator (age 25) project whether your portfolio can coast to your fire number by age 25, and see the remaining gap in dollars.">
+          <span class="calc-name">Coast FIRE Calculator (Age 25)</span>
+          <span class="calc-desc">Project whether your portfolio can coast to your FIRE number by age 25, and see the remaining gap in dollars.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-30/" data-search="coast fire calculator (age 30) project whether your portfolio can coast to your fire number by age 30, and see the remaining gap in dollars.">
+          <span class="calc-name">Coast FIRE Calculator (Age 30)</span>
+          <span class="calc-desc">Project whether your portfolio can coast to your FIRE number by age 30, and see the remaining gap in dollars.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-35/" data-search="coast fire calculator (age 35) project whether your portfolio can coast to your fire number by age 35, and see the remaining gap in dollars.">
+          <span class="calc-name">Coast FIRE Calculator (Age 35)</span>
+          <span class="calc-desc">Project whether your portfolio can coast to your FIRE number by age 35, and see the remaining gap in dollars.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-40/" data-search="coast fire calculator (age 40) project whether your portfolio can coast to your fire number by age 40, and see the remaining gap in dollars.">
+          <span class="calc-name">Coast FIRE Calculator (Age 40)</span>
+          <span class="calc-desc">Project whether your portfolio can coast to your FIRE number by age 40, and see the remaining gap in dollars.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-45/" data-search="coast fire calculator (age 45) project whether your portfolio can coast to your fire number by age 45, and see the remaining gap in dollars.">
+          <span class="calc-name">Coast FIRE Calculator (Age 45)</span>
+          <span class="calc-desc">Project whether your portfolio can coast to your FIRE number by age 45, and see the remaining gap in dollars.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-25/" data-search="lean fire calculator (age 25) estimate your lean fire number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.">
+          <span class="calc-name">Lean FIRE Calculator (Age 25)</span>
+          <span class="calc-desc">Estimate your Lean FIRE number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-30/" data-search="lean fire calculator (age 30) estimate your lean fire number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.">
+          <span class="calc-name">Lean FIRE Calculator (Age 30)</span>
+          <span class="calc-desc">Estimate your Lean FIRE number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-35/" data-search="lean fire calculator (age 35) estimate your lean fire number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.">
+          <span class="calc-name">Lean FIRE Calculator (Age 35)</span>
+          <span class="calc-desc">Estimate your Lean FIRE number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-40/" data-search="lean fire calculator (age 40) estimate your lean fire number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.">
+          <span class="calc-name">Lean FIRE Calculator (Age 40)</span>
+          <span class="calc-desc">Estimate your Lean FIRE number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-45/" data-search="lean fire calculator (age 45) estimate your lean fire number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.">
+          <span class="calc-name">Lean FIRE Calculator (Age 45)</span>
+          <span class="calc-desc">Estimate your Lean FIRE number from annual expenses and withdrawal rate, then see how savings and monthly contributions affect the timeline.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+    </div>
+  </section>
+  <section id="salary-comp" aria-label="Salary &amp; total comp calculators">
+    <p class="kicker">Salary &amp; total comp</p>
+    <h2>What is the offer really worth — and what should you ask for?</h2>
+    <p class="section-intro">Total-compensation and counter-offer math built only from figures you enter, so the negotiation starts from evidence.</p>
+    <p class="count-line">9 free calculators</p>
+    <div class="calc-grid">
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/software-engineer-total-comp-calculator-san-francisco-ca/" data-search="software engineer total comp calculator (san francisco ca) add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.">
+          <span class="calc-name">Software Engineer Total Comp Calculator (San Francisco CA)</span>
+          <span class="calc-desc">Add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/software-engineer-counter-offer-calculator-new-york-ny/" data-search="software engineer counter-offer calculator (new york ny) compare your current offer with your target and other figures you enter to frame an ask, the uplift, and its five-year value.">
+          <span class="calc-name">Software Engineer Counter-Offer Calculator (New York NY)</span>
+          <span class="calc-desc">Compare your current offer with your target and other figures you enter to frame an ask, the uplift, and its five-year value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/product-manager-counter-offer-calculator-san-francisco-ca/" data-search="product manager counter-offer calculator (san francisco ca) compare your current offer with your target and other figures you enter to frame an ask, the uplift, and its five-year value.">
+          <span class="calc-name">Product Manager Counter-Offer Calculator (San Francisco CA)</span>
+          <span class="calc-desc">Compare your current offer with your target and other figures you enter to frame an ask, the uplift, and its five-year value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/product-manager-total-comp-calculator-chicago-il/" data-search="product manager total comp calculator (chicago il) add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.">
+          <span class="calc-name">Product Manager Total Comp Calculator (Chicago IL)</span>
+          <span class="calc-desc">Add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/data-scientist-total-comp-calculator-austin-tx/" data-search="data scientist total comp calculator (austin tx) add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.">
+          <span class="calc-name">Data Scientist Total Comp Calculator (Austin TX)</span>
+          <span class="calc-desc">Add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/data-scientist-counter-offer-calculator-chicago-il/" data-search="data scientist counter-offer calculator (chicago il) compare your current offer with your target and other figures you enter to frame an ask, the uplift, and its five-year value.">
+          <span class="calc-name">Data Scientist Counter-Offer Calculator (Chicago IL)</span>
+          <span class="calc-desc">Compare your current offer with your target and other figures you enter to frame an ask, the uplift, and its five-year value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ux-designer-total-comp-calculator-seattle-wa/" data-search="ux designer total comp calculator (seattle wa) add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.">
+          <span class="calc-name">UX Designer Total Comp Calculator (Seattle WA)</span>
+          <span class="calc-desc">Add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/ux-designer-counter-offer-calculator-austin-tx/" data-search="ux designer counter-offer calculator (austin tx) compare your current offer with your target and other figures you enter to frame an ask, the uplift, and its five-year value.">
+          <span class="calc-name">UX Designer Counter-Offer Calculator (Austin TX)</span>
+          <span class="calc-desc">Compare your current offer with your target and other figures you enter to frame an ask, the uplift, and its five-year value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/devops-engineer-total-comp-calculator-new-york-ny/" data-search="devops engineer total comp calculator (new york ny) add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.">
+          <span class="calc-name">DevOps Engineer Total Comp Calculator (New York NY)</span>
+          <span class="calc-desc">Add base salary, bonus, annual equity value, and benefits into one clear total-compensation figure from the numbers you enter.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+    </div>
+  </section>
+  <section id="local-roi" aria-label="Local business ROI calculators">
+    <p class="kicker">Local business ROI</p>
+    <h2>Is the marketing spend earning its keep?</h2>
+    <p class="section-intro">Lead cost, client conversion, revenue, ROI, and break-even clients for local service businesses.</p>
+    <p class="count-line">9 free calculators</p>
+    <div class="calc-grid">
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/hvac-marketing-roi-calculator/" data-search="hvac marketing roi calculator estimate cost per lead, new clients, revenue, roi, and break-even clients for hvac marketing from spend, leads, conversion rate, and client value.">
+          <span class="calc-name">HVAC Marketing ROI Calculator</span>
+          <span class="calc-desc">Estimate cost per lead, new clients, revenue, ROI, and break-even clients for hvac marketing from spend, leads, conversion rate, and client value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/roofing-marketing-roi-calculator/" data-search="roofing marketing roi calculator estimate cost per lead, new clients, revenue, roi, and break-even clients for roofing marketing from spend, leads, conversion rate, and client value.">
+          <span class="calc-name">Roofing Marketing ROI Calculator</span>
+          <span class="calc-desc">Estimate cost per lead, new clients, revenue, ROI, and break-even clients for roofing marketing from spend, leads, conversion rate, and client value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/dental-clinic-marketing-roi-calculator/" data-search="dental clinic marketing roi calculator estimate cost per lead, new clients, revenue, roi, and break-even clients for dental clinic marketing from spend, leads, conversion rate, and client value.">
+          <span class="calc-name">Dental Clinic Marketing ROI Calculator</span>
+          <span class="calc-desc">Estimate cost per lead, new clients, revenue, ROI, and break-even clients for dental clinic marketing from spend, leads, conversion rate, and client value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/med-spa-marketing-roi-calculator/" data-search="med spa marketing roi calculator estimate cost per lead, new clients, revenue, roi, and break-even clients for med spa marketing from spend, leads, conversion rate, and client value.">
+          <span class="calc-name">Med Spa Marketing ROI Calculator</span>
+          <span class="calc-desc">Estimate cost per lead, new clients, revenue, ROI, and break-even clients for med spa marketing from spend, leads, conversion rate, and client value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/chiropractic-clinic-marketing-roi-calculator/" data-search="chiropractic clinic marketing roi calculator estimate cost per lead, new clients, revenue, roi, and break-even clients for chiropractic clinic marketing from spend, leads, conversion rate, and client value.">
+          <span class="calc-name">Chiropractic Clinic Marketing ROI Calculator</span>
+          <span class="calc-desc">Estimate cost per lead, new clients, revenue, ROI, and break-even clients for chiropractic clinic marketing from spend, leads, conversion rate, and client value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/law-firm-marketing-roi-calculator/" data-search="law firm marketing roi calculator estimate cost per lead, new clients, revenue, roi, and break-even clients for law firm marketing from spend, leads, conversion rate, and client value.">
+          <span class="calc-name">Law Firm Marketing ROI Calculator</span>
+          <span class="calc-desc">Estimate cost per lead, new clients, revenue, ROI, and break-even clients for law firm marketing from spend, leads, conversion rate, and client value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/real-estate-agency-marketing-roi-calculator/" data-search="real estate agency marketing roi calculator estimate cost per lead, new clients, revenue, roi, and break-even clients for real estate agency marketing from spend, leads, conversion rate, and client value.">
+          <span class="calc-name">Real Estate Agency Marketing ROI Calculator</span>
+          <span class="calc-desc">Estimate cost per lead, new clients, revenue, ROI, and break-even clients for real estate agency marketing from spend, leads, conversion rate, and client value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/plumbing-marketing-roi-calculator/" data-search="plumbing marketing roi calculator estimate cost per lead, new clients, revenue, roi, and break-even clients for plumbing marketing from spend, leads, conversion rate, and client value.">
+          <span class="calc-name">Plumbing Marketing ROI Calculator</span>
+          <span class="calc-desc">Estimate cost per lead, new clients, revenue, ROI, and break-even clients for plumbing marketing from spend, leads, conversion rate, and client value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+        <a class="calc-card" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/electrical-contractor-marketing-roi-calculator/" data-search="electrical contractor marketing roi calculator estimate cost per lead, new clients, revenue, roi, and break-even clients for electrical contractor marketing from spend, leads, conversion rate, and client value.">
+          <span class="calc-name">Electrical Contractor Marketing ROI Calculator</span>
+          <span class="calc-desc">Estimate cost per lead, new clients, revenue, ROI, and break-even clients for electrical contractor marketing from spend, leads, conversion rate, and client value.</span>
+          <span class="calc-open">Open calculator &rarr;</span>
+        </a>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Go further with the full toolkit">
+    <p class="kicker">Full toolkit</p>
+    <h2>Want the systems behind the calculators?</h2>
+    <p class="section-intro">Start free, then add the complete toolkit when it fits your plan. Each tool is a one-time purchase on Gumroad.</p>
+    <div class="tiers">
+      <article class="tier">
+        <p class="tier-name">Free</p>
+        <h3>5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free</h3>
+        <p>A short, practical starting point for preparing a salary conversation and choosing a debt-payoff order.</p>
+        <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_calculators_hub&amp;utm_medium=micro_site&amp;utm_campaign=calc_hub_directory&amp;utm_content=top_cta">Get the free kit</a>
+      </article>
+      <article class="tier featured">
+        <p class="tier-name">Master</p>
+        <h3>Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99)</h3>
+        <p>The complete set of wealth, career, trading-risk, and local-business systems in one bundle.</p>
+        <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_calculators_hub&amp;utm_medium=micro_site&amp;utm_campaign=calc_hub_directory&amp;utm_content=bundle_upsell">See the master bundle</a>
+      </article>
+    </div>
+    <p class="cta-note">Built for people who want a repeatable routine for money decisions, not a one-off guess.</p>
+  </section>
+
+  <footer>
+    <p><strong>Disclaimer:</strong> These calculators provide educational math only, not financial, investment, tax, legal, or career advice. Results depend on the figures and assumptions you enter and do not guarantee any outcome. Check current prop-firm rules, employer offer terms, and your own circumstances before acting.</p>
+  </footer>
+</main>
+
+<div class="offer-bar" id="offerBar" role="complementary" aria-label="Free resource">
+  <div class="offer-text">
+    <span class="offer-label">Free resource</span>
+    <span class="offer-title">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit</span>
+  </div>
+  <a class="offer-btn" href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_calculators_hub&amp;utm_medium=micro_site&amp;utm_campaign=calc_hub_directory&amp;utm_content=sticky_bar">Get the free kit &rarr;</a>
+  <button class="offer-close" id="offerClose" type="button" aria-label="Dismiss">&times;</button>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79cf8e6b26f04eb28a60b1588eaef18a"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var search = document.getElementById('calcSearch');
+  var note = document.getElementById('filterNote');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.calc-card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  function filter() {
+    var q = search.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = !q || card.getAttribute('data-search').indexOf(q) !== -1;
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    sections.forEach(function (section) {
+      var any = section.querySelector('.calc-card:not([hidden])');
+      section.hidden = !any;
+    });
+    note.textContent = q ? ('Showing ' + shown + ' of 56 calculators.') : 'Showing all 56 calculators.';
+  }
+  search.addEventListener('input', filter);
+
+  var bar = document.getElementById('offerBar');
+  var closeBtn = document.getElementById('offerClose');
+  if (!bar || !closeBtn) return;
+  var dismissed = false;
+  function onScroll() {
+    if (dismissed) return;
+    if (window.scrollY > 600) { bar.classList.add('show'); }
+    else { bar.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  closeBtn.addEventListener('click', function () {
+    dismissed = true;
+    bar.classList.remove('show');
+  });
+  onScroll();
+})();
+</script>
+</body>
+</html>

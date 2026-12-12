@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="canonical" href="https://coast-fire-calculator-age-45.pages.dev/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coast FIRE Calculator Age 45 — Is Your Portfolio Ready to Coast?</title>
@@ -32,6 +33,16 @@
   footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
   .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
   @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
 </style>
 <script type="application/ld+json">
 {
@@ -48,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Projected portfolio at coast age, years to coast age, gap to FIRE number, Coast FIRE reached or not"
+      "featureList": "Projected portfolio at coast age, years to coast age, gap to FIRE number, Coast FIRE reached or not, locked Pro numbers"
     },
     {
       "@type": "FAQPage",
@@ -135,18 +146,39 @@
     <dt>Gap to FIRE number</dt><dd id="outGap">—</dd>
     <dt>Coast FIRE reached?</dt><dd id="outReached">—</dd>
   </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Projected portfolio at 1% higher return</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Projected portfolio at age 65</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Monthly top-up needed to close the gap</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown in full in the Pro tool below.</p>
+  </div>
+
 </section>
 
 <h2>How the math works</h2>
 <p class="formula">years = coast age − current age<br>
 projected portfolio = current portfolio × (1 + return%) ^ years<br>
 gap USD = FIRE number − projected portfolio<br>
-Coast FIRE is reached when projected portfolio ≥ FIRE number</p>
+Coast FIRE is reached when projected portfolio ≥ FIRE number<br>
+projection at 1% higher return = current portfolio &times; (1 + return% + 1%)<sup>years</sup><br>
+projection at 65 = current portfolio &times; (1 + return%)<sup>65 &minus; current age</sup><br>
+monthly top-up = the level monthly amount whose future value at your return closes the gap by your coast age</p>
 <p>The worked example on this page: $300,000 × (1.07) ^ 17 years = about $947,645 at age 62. The gap to a $1,400,000 FIRE number is $1,400,000 − $947,645 = $452,355, so Coast FIRE is not reached yet at this portfolio size.</p>
+<p>Compare this with starting earlier: <a href="https://coast-fire-calculator-age-40.pages.dev/">the Coast FIRE projection starting at age 40</a> has five extra years of compounding. A leaner spending target also moves the finish line — see <a href="https://lean-fire-calculator-age-25.pages.dev/">the Lean FIRE number at age 25</a>. On the income side, <a href="https://data-scientist-total-comp-calculator-austin-tx.pages.dev/">an Austin data scientist total comp breakdown</a> totals the pay that could close the gap faster.</p>
+<p><a href="https://data-scientist-counter-offer-calculator-chicago-il.pages.dev/">A data scientist counter-offer calculation for Chicago</a> shows how a negotiated raise changes what you can save each month.</p>
 
-<section class="cta" aria-label="Related tool">
-  <p><strong>Go deeper:</strong> Want the full version offline? The FIRE & Debt-Freedom Simulator runs this same math on your own numbers, no subscription.</p>
-  <p><a href="https://masfaz.gumroad.com/l/sfadcu">FIRE & Debt-Freedom Simulator — $34.99 on Gumroad</a></p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=cf_coast_fire_calculator_age_45&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=top_cta">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/sfadcu?utm_source=cf_coast_fire_calculator_age_45&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=locked_metric_cta">FIRE &amp; Debt-Freedom Simulator — $34.99 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=cf_coast_fire_calculator_age_45&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=bundle_upsell">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
 </section>
 
 <section>
@@ -182,13 +214,22 @@ function calculateCoastFIRE(currentAge, coastAge, portfolio, returnPct, fireNumb
   if (coastAge <= currentAge) return { error: 'Coast age must be greater than your current age.' };
   if (portfolio < 0) return { error: 'Current portfolio cannot be negative.' };
   if (fireNumber <= 0) return { error: 'FIRE number must be greater than zero.' };
+  if (returnPct <= -100) return { error: 'Expected return must be greater than -100%.' };
   var years = coastAge - currentAge;
   var projected = portfolio * Math.pow(1 + returnPct / 100, years);
   var gap = fireNumber - projected;
   if (!isFinite(projected) || !isFinite(gap)) {
     return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
   }
-  return { projected: projected, years: years, gap: gap, reached: projected >= fireNumber };
+  var proProjectedPlus1 = portfolio * Math.pow(1 + (returnPct + 1) / 100, years);
+  var proProjectedAt65 = portfolio * Math.pow(1 + returnPct / 100, Math.max(0, 65 - currentAge));
+  var proMonthlyTopUp = 0;
+  if (gap > 0) {
+    var monthlyRate = Math.pow(1 + returnPct / 100, 1 / 12) - 1;
+    var months = years * 12;
+    proMonthlyTopUp = monthlyRate === 0 ? gap / months : gap * monthlyRate / (Math.pow(1 + monthlyRate, months) - 1);
+  }
+  return { projected: projected, years: years, gap: gap, reached: projected >= fireNumber, proProjectedPlus1: proProjectedPlus1, proProjectedAt65: proProjectedAt65, proMonthlyTopUp: proMonthlyTopUp };
 }
 document.getElementById('calc').addEventListener('submit', function (e) {
   e.preventDefault();

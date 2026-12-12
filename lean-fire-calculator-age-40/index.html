@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-40/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean FIRE Calculator Age 40 — Years to Your FIRE Number</title>
+<meta name="description" content="Free Lean FIRE calculator for age 40. Enter annual expenses, withdrawal rate, current savings, monthly contribution and expected return to get your FIRE number and years to reach it.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#14201a;background:#f6f8f6;line-height:1.55}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header{border-bottom:3px solid #0b6e4f;padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px;color:#0b3d2e}
+  h2{font-size:1.15rem;color:#0b3d2e;margin-top:28px}
+  .geo{background:#eef7f1;border-left:4px solid #0b6e4f;padding:14px 16px;border-radius:0 8px 8px 0}
+  form{background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;display:grid;gap:14px}
+  label{font-weight:600;display:block;font-size:.95rem}
+  label small{font-weight:400;color:#5a6b60;display:block}
+  input{width:100%;padding:10px 12px;font-size:1rem;border:1px solid #b9c8bd;border-radius:8px;margin-top:6px}
+  input:focus{outline:2px solid #0b6e4f;outline-offset:1px}
+  button{background:#0b6e4f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:hover{background:#095c41}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:8px;padding:12px 14px;font-weight:600}
+  #results{display:none;background:#fff;border:1px solid #d8e2da;border-radius:12px;padding:18px;margin-top:16px}
+  #results dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  #results dt{color:#5a6b60}
+  #results dd{margin:0;font-weight:700;text-align:right}
+  #results dd.big{font-size:1.25rem;color:#0b3d2e}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
+  .cta{background:#0b3d2e;color:#eaf4ee;border-radius:12px;padding:18px;margin-top:28px}
+  .cta a{color:#ffd97a;font-weight:700}
+  .cta p{margin:6px 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
+  footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
+  .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
+  @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}.pro dl{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Lean FIRE Calculator Age 40",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free Lean FIRE calculator for age 40. Enter annual expenses, withdrawal rate, current savings, monthly contribution and expected return to get your FIRE number and years to reach it.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Calculator result, locked Pro numbers computed from your inputs"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Lean FIRE at age 40?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lean FIRE means reaching financial independence on modest spending, usually by keeping annual expenses low so the FIRE number stays reachable. With $40,000 of yearly spending and a 4% withdrawal rate, the target is $1,000,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are the years to FIRE calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your savings grow at the return you enter, and your monthly contributions are added each year and also grow. The calculator finds the first year the total reaches your FIRE number. For example, $200,000 saved plus $2,000 a month at 7% reaches $1,000,000 in about 13.4 years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra FIRE numbers computed from your inputs: your FIRE number at a stricter 3.5% withdrawal rate, the years to FIRE if you double your monthly contribution, and your projected portfolio at age 55. They stay locked on this free page; the Pro tool shows them for every plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator guarantee I can retire at my FIRE age?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only does the compound-growth math on the numbers you enter. Real returns, taxes, fees and spending all change the outcome, so check your plan against your own situation before acting on it."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Lean FIRE Calculator (Age 40)</h1>
+  <p>Find your Lean FIRE number at 40 and how many years of saving and growth it takes to reach it.</p>
+</header>
+
+<section aria-label="Direct answer">
+  <p class="geo"><strong>Direct answer:</strong> With $40,000 of yearly spending and a 4% withdrawal rate, the Lean FIRE number is $1,000,000. Starting from $200,000 saved and adding $2,000 a month at 7% a year, the target is reached in about 13.4 years, around age 53. Spending less shortens the path for most savers. Start early.</p>
+</section>
+
+<h2>Calculator</h2>
+<form id="calc" novalidate>
+  <label>Annual expenses (USD)
+    <input id="annualExpenses" type="number" inputmode="decimal" step="any" value="40000" required>
+  </label>
+  <label>Withdrawal rate (%)<small>4% is the commonly used planning rate; try 3.5% for a stricter target.</small>
+    <input id="withdrawalPct" type="number" inputmode="decimal" step="any" value="4" required>
+  </label>
+  <label>Current savings (USD)
+    <input id="currentSavings" type="number" inputmode="decimal" step="any" value="200000" required>
+  </label>
+  <label>Monthly contribution (USD)
+    <input id="monthlyContribution" type="number" inputmode="decimal" step="any" value="2000" required>
+  </label>
+  <label>Expected annual return (%)<small>A planning assumption, not a guaranteed return.</small>
+    <input id="returnPct" type="number" inputmode="decimal" step="any" value="7" required>
+  </label>
+  <button type="submit">Calculate years to Lean FIRE</button>
+</form>
+
+<p id="error" role="alert"></p>
+
+<section id="results" aria-live="polite">
+  <h2 style="margin-top:0">Your result</h2>
+  <dl>
+    <dt>FIRE number</dt><dd class=big id="outFireNumber">—</dd>
+    <dt>Years to FIRE</dt><dd id="outYears">—</dd>
+    <dt>Age when you reach FIRE</dt><dd id="outFireAge">—</dd>
+    <dt>Your total contributions by then</dt><dd id="outTotalContrib">—</dd>
+  </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>FIRE number at a 3.5% withdrawal rate</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Years to FIRE if you double your monthly contribution</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Portfolio at age 55 (15 years from now)</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown for every plan in the Pro tool below.</p>
+  </div>
+</section>
+
+<h2>How the math works</h2>
+<p class="formula">FIRE number = annual expenses ÷ withdrawal rate<br>future value after n years = savings × (1 + r)^n + annual contribution × (((1 + r)^n − 1) ÷ r)<br>years to FIRE = smallest n where future value ≥ FIRE number<br>FIRE number at 3.5% = annual expenses ÷ 0.035<br>portfolio at age 55 = future value after 15 years</p>
+<p>The worked example on this page: $40,000 ÷ 4% gives a $1,000,000 FIRE number. From $200,000 saved, adding $2,000 a month ($24,000 a year) at 7% a year reaches $1,000,000 in about 13.4 years, around age 53.</p>
+
+<p>See how the starting age changes the path with <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-35/">Lean FIRE at age 35</a> five years earlier and <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-30/">Lean FIRE at age 30</a> ten years earlier, using the same spending math.</p>
+<p>Lean FIRE is the smaller sibling of Coast FIRE — compare it with <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-40/">Coast FIRE at age 40</a> at this same age, and <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-45/">Coast FIRE at age 45</a> for the longer view.</p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_lean_fire_calculator_age_40&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=top_cta">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/sfadcu?utm_source=gh_lean_fire_calculator_age_40&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=locked_metric_cta">FIRE &amp; Debt-Freedom Simulator — $34.99 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_lean_fire_calculator_age_40&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=bundle_upsell">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: What is Lean FIRE at age 40?</strong></p>
+  <p>A: Lean FIRE means reaching financial independence on modest spending, usually by keeping annual expenses low so the FIRE number stays reachable. With $40,000 of yearly spending and a 4% withdrawal rate, the target is $1,000,000.</p>
+  <p><strong>Q: How are the years to FIRE calculated?</strong></p>
+  <p>A: Your savings grow at the return you enter, and your monthly contributions are added each year and also grow. The calculator finds the first year the total reaches your FIRE number. For example, $200,000 saved plus $2,000 a month at 7% reaches $1,000,000 in about 13.4 years.</p>
+  <p><strong>Q: What are the locked Pro numbers in my result?</strong></p>
+  <p>A: They are extra FIRE numbers computed from your inputs: your FIRE number at a stricter 3.5% withdrawal rate, the years to FIRE if you double your monthly contribution, and your projected portfolio at age 55. They stay locked on this free page; the Pro tool shows them for every plan.</p>
+  <p><strong>Q: Does this calculator guarantee I can retire at my FIRE age?</strong></p>
+  <p>A: No. It only does the compound-growth math on the numbers you enter. Real returns, taxes, fees and spending all change the outcome, so check your plan against your own situation before acting on it.</p>
+</section>
+
+<footer>
+  <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It assumes one fixed annual return and no taxes or fees. Real investment returns vary every year, so treat the result as a planning estimate.</p>
+</footer>
+</main>
+<script>
+function fmtUSD(n) {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function fmtPct(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) + '%';
+}
+
+function calculateLeanFIRE40(annualExpenses, withdrawalPct, currentSavings, monthlyContribution, returnPct) {
+  var inputs = [annualExpenses, withdrawalPct, currentSavings, monthlyContribution, returnPct];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (annualExpenses <= 0) return { error: 'Annual expenses must be greater than zero.' };
+  if (withdrawalPct <= 0 || withdrawalPct >= 100) return { error: 'Withdrawal rate must be between 0% and 100%.' };
+  if (currentSavings < 0) return { error: 'Current savings cannot be negative.' };
+  if (monthlyContribution < 0) return { error: 'Monthly contribution cannot be negative.' };
+  if (returnPct < 0) return { error: 'Expected return cannot be negative.' };
+  var r = returnPct / 100;
+  var fireNumber = annualExpenses / (withdrawalPct / 100);
+  var annualContribution = monthlyContribution * 12;
+  function fv(n, savings, annualContrib) {
+    if (r === 0) return savings + annualContrib * n;
+    var g = Math.pow(1 + r, n);
+    return savings * g + annualContrib * ((g - 1) / r);
+  }
+  function yearsToTarget(savings, annualContrib) {
+    if (fv(0, savings, annualContrib) >= fireNumber) return 0;
+    for (var n = 0.05; n <= 100; n += 0.05) {
+      if (fv(n, savings, annualContrib) >= fireNumber) return n;
+    }
+    return null;
+  }
+  var years = yearsToTarget(currentSavings, annualContribution);
+  if (years === null) {
+    return { error: 'Those inputs do not reach the FIRE number within 100 years. Try higher contributions or a higher return.' };
+  }
+  var fireAt35 = annualExpenses / 0.035;
+  var yearsDouble = yearsToTarget(currentSavings, annualContribution * 2);
+  var portfolioProAge = fv(15, currentSavings, annualContribution);
+  var totalContrib = annualContribution * years;
+  if (!isFinite(fireNumber) || !isFinite(portfolioProAge)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return { fireNumber: fireNumber, years: years, fireAge: 40 + years, totalContrib: totalContrib, proFireAt35: fireAt35, proYearsDouble: yearsDouble, proPortfolioAge55: portfolioProAge };
+}
+document.getElementById('calc').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('error');
+  var res = document.getElementById('results');
+  var out = calculateLeanFIRE40(parseFloat(document.getElementById('annualExpenses').value), parseFloat(document.getElementById('withdrawalPct').value), parseFloat(document.getElementById('currentSavings').value), parseFloat(document.getElementById('monthlyContribution').value), parseFloat(document.getElementById('returnPct').value));
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    res.style.display = 'none';
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outFireNumber').textContent = fmtUSD(out.fireNumber);
+  document.getElementById('outYears').textContent = fmtNum(out.years, 1) + ' years';
+  document.getElementById('outFireAge').textContent = 'Age ' + fmtNum(out.fireAge, 1);
+  document.getElementById('outTotalContrib').textContent = fmtUSD(out.totalContrib);
+  res.style.display = 'block';
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79cf8e6b26f04eb28a60b1588eaef18a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

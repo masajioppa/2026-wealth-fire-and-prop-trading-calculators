@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="canonical" href="https://product-manager-total-comp-calculator-chicago-il.pages.dev/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product Manager Total Comp Calculator — Chicago IL Pay Breakdown</title>
@@ -32,6 +33,16 @@
   footer{margin-top:28px;font-size:.85rem;color:#5a6b60}
   .formula{background:#fff;border:1px solid #d8e2da;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;overflow-x:auto}
   @media (max-width:480px){h1{font-size:1.35rem}#results dl{grid-template-columns:1fr}}
+  .pro{margin-top:16px;border-top:1px dashed #b9c8bd;padding-top:12px}
+  .pro h3{font-size:1rem;color:#0b3d2e;margin:0 0 10px}
+  .pro dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+  .pro dt{color:#5a6b60}
+  .pro dd{margin:0;font-weight:700;text-align:right;color:#0b3d2e}
+  .pro .protag{display:inline-block;background:#0b6e4f;color:#fff;font-size:.7rem;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .pro p{font-size:.9rem;color:#5a6b60;margin:10px 0 0}
+  .cta h2{color:#eaf4ee;margin-top:0}
+  .cta ul{margin:8px 0;padding-left:20px}
+  .cta li{margin:8px 0}
 </style>
 <script type="application/ld+json">
 {
@@ -48,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "featureList": "Total compensation per year, bonus per year, equity per year, benefits per year"
+      "featureList": "Total compensation per year, bonus per year, equity per year, benefits per year, locked Pro numbers"
     },
     {
       "@type": "FAQPage",
@@ -138,17 +149,50 @@
     <dt>Equity per year</dt><dd id="outEquity">—</dd>
     <dt>Benefits per year</dt><dd id="outBenefits">—</dd>
   </dl>
+  <div class="pro">
+    <h3>Pro numbers</h3>
+    <dl>
+      <dt>Total comp if bonus lands 5 points higher</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>Monthly gross pay</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+      <dt>5-year value at 1% yearly growth</dt><dd>&#128274; &bull;&bull;&bull;<span class="protag">Pro</span></dd>
+    </dl>
+    <p>These three numbers are computed from your inputs above. They stay locked on this free page and are shown in full in the Pro tool below.</p>
+  </div>
+
 </section>
 
 <h2>How the math works</h2>
 <p class="formula">bonus USD per year = base × bonus%<br>
 equity USD per year = equity grant ÷ vesting years<br>
-total comp USD per year = base + bonus per year + equity per year + benefits</p>
+total comp USD per year = base + bonus per year + equity per year + benefits<br>
+bonus 5 points higher = base &times; (bonus% + 5%)<br>
+monthly gross = total comp &divide; 12<br>
+5-year value = total comp &times; ((1.01<sup>5</sup> &minus; 1) &divide; 0.01)</p>
 <p>The worked example on this page: $175,000 base + $21,000 bonus (12%) + $40,000 equity per year ($160,000 ÷ 4 years) + $25,000 benefits = $261,000 total compensation per year. This page makes no claim about a market median — enter your own numbers.</p>
+<p>The same breakdown for a different role and city is in <a href="https://data-scientist-total-comp-calculator-austin-tx.pages.dev/">an Austin data scientist total compensation calculation</a>. When an offer needs pushing, <a href="https://data-scientist-counter-offer-calculator-chicago-il.pages.dev/">a data scientist counter-offer calculation for Chicago</a> works out the ask and the uplift. Pay is only half the plan, though — <a href="https://coast-fire-calculator-age-40.pages.dev/">the Coast FIRE projection starting at age 40</a> shows what the savings from this package could grow into.</p>
+<p><a href="https://coast-fire-calculator-age-45.pages.dev/">Coast FIRE starting at age 45</a> runs the same projection with a shorter runway.</p>
 
-<section class="cta" aria-label="Related tool">
-  <p><strong>Go deeper:</strong> the 6-Figure Career &amp; Interview OS walks through counter-offers, equity and interview prep for this role.</p>
-  <p><a href="https://masfaz.gumroad.com/l/fxhty">6-Figure Career &amp; Interview OS — $39 on Gumroad</a></p>
+<section class="cta" aria-label="Go further with the full toolkit">
+  <h2>Go further</h2>
+  <p>Start free, then add the full toolkit when it fits your plan.</p>
+  <ul>
+    <li><strong>Free:</strong> <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=cf_product_manager_total_comp_calculator_chicago_il&amp;utm_medium=micro_site&amp;utm_campaign=calc_04_salary_comp&amp;utm_content=top_cta">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free on Gumroad</a></li>
+    <li><strong>Pro:</strong> <a href="https://masfaz.gumroad.com/l/fxhty?utm_source=cf_product_manager_total_comp_calculator_chicago_il&amp;utm_medium=micro_site&amp;utm_campaign=calc_04_salary_comp&amp;utm_content=locked_metric_cta">6-Figure Career &amp; Interview OS — $39 on Gumroad</a></li>
+    <li><strong>Master:</strong> <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=cf_product_manager_total_comp_calculator_chicago_il&amp;utm_medium=micro_site&amp;utm_campaign=calc_04_salary_comp&amp;utm_content=bundle_upsell">Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99) on Gumroad</a></li>
+  </ul>
+  <p>Each tool above is a one-time purchase on Gumroad.</p>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <p><strong>Q: How is total compensation calculated?</strong></p>
+  <p>A: Add the base salary, the yearly bonus, the yearly equity and the yearly benefits together. The bonus is the base salary times the bonus percent, and the yearly equity is the total grant split across the vesting years.</p>
+  <p><strong>Q: Why is there no market median on this page?</strong></p>
+  <p>A: This page invents no market median and quotes none. Pay shifts a lot by company, level and timing, so the calculator only adds up the numbers you enter from your own offer.</p>
+  <p><strong>Q: How do I compare two offers?</strong></p>
+  <p>A: Put each offer through the calculator on its own, using its own base, bonus, equity and vesting years, then compare the yearly totals — and read the vesting and bonus terms too, not only the headline number.</p>
+  <p><strong>Q: Does equity count as cash?</strong></p>
+  <p>A: No. Equity vests over time and its value can move up or down. This calculator simply spreads the grant evenly over the vesting years as a planning estimate.</p>
 </section>
 
 <footer>
@@ -182,7 +226,10 @@ function calculateTotalComp(base, bonusPct, equity, vesting, benefits) {
   if (!isFinite(total)) {
     return { error: 'Those inputs do not give a valid total. Check the numbers and try again.' };
   }
-  return { total: total, base: base, bonus: bonus, equityPerYear: equityPerYear, benefits: benefits };
+  var proTotalBonusPlus5 = base + base * ((bonusPct + 5) / 100) + equityPerYear + benefits;
+  var proMonthlyGross = total / 12;
+  var proFiveYearValue = total * ((Math.pow(1.01, 5) - 1) / 0.01);
+  return { total: total, base: base, bonus: bonus, equityPerYear: equityPerYear, benefits: benefits, proTotalBonusPlus5: proTotalBonusPlus5, proMonthlyGross: proMonthlyGross, proFiveYearValue: proFiveYearValue };
 }
 document.getElementById('calc').addEventListener('submit', function (e) {
   e.preventDefault();

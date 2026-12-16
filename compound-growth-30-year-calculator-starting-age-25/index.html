@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Growth 30 Year Calculator Starting Age 25 — Future Value</title>
+<meta name="description" content="Free compound growth calculator for 30 years starting at age 25. Enter starting balance, monthly contribution, annual return and years to get future value, total contributed and growth from compounding.">
+<link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/compound-growth-30-year-calculator-starting-age-25/">
+<meta property="og:title" content="Compound Growth 30 Year Calculator Starting Age 25 — Future Value">
+<meta property="og:description" content="Free compound growth calculator for 30 years starting at age 25. Enter starting balance, monthly contribution, annual return and years to get future value, total contributed and growth from compounding.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/compound-growth-30-year-calculator-starting-age-25/">
+<meta property="og:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/fire-debt.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compound Growth 30 Year Calculator Starting Age 25 — Future Value">
+<meta name="twitter:description" content="Free compound growth calculator for 30 years starting at age 25. Enter starting balance, monthly contribution, annual return and years to get future value, total contributed and growth from compounding.">
+<meta name="twitter:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/fire-debt.png">
+<style>
+  :root{
+    --emerald-950:#04291e; --emerald-900:#06382a; --emerald-700:#0b6e4f; --emerald-600:#0e8560;
+    --emerald-100:#dff2e7; --emerald-50:#eef7f1; --gold:#c9972f; --gold-bright:#e8bd5a; --gold-soft:#fbf3dd;
+    --ink:#14201a; --muted:#5a6b60; --line:#d8e2da; --card:#ffffff; --bg:#edf3ee;
+    --shadow:0 10px 30px rgba(4,41,30,.10); --shadow-sm:0 4px 14px rgba(4,41,30,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--emerald-700)}
+  .hero{background:linear-gradient(135deg,var(--emerald-950) 0%,var(--emerald-900) 55%,var(--emerald-700) 130%);color:#eaf4ee;padding:44px 20px 84px}
+  .hero-inner{max-width:880px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;margin-bottom:34px}
+  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-weight:900}
+  .brand small{display:block;font-weight:600;color:#bcd8c8;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .eyebrow{display:inline-block;color:var(--gold-bright);font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+  .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+  h1{font-size:2.35rem;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em;max-width:680px}
+  .hero p.lede{margin:0;color:#cfe6d8;font-size:1.08rem;max-width:640px}
+  main{max-width:880px;margin:-56px auto 0;padding:0 20px 56px;position:relative}
+  .geo{background:var(--card);border-left:5px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px;margin:0 0 26px;font-size:1.02rem}
+  .geo strong{color:var(--emerald-900)}
+  section{margin-top:38px}
+  .kicker{color:var(--gold);font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+  h2{font-size:1.5rem;line-height:1.25;color:var(--emerald-900);margin:0 0 10px;letter-spacing:-.01em}
+  .section-intro{color:var(--muted);margin:0 0 18px;max-width:700px}
+  .calc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  label{font-weight:700;display:block;font-size:.94rem;color:var(--emerald-900)}
+  label small{font-weight:400;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
+  input{width:100%;padding:12px 14px;font-size:1.05rem;border:1.5px solid #b9c8bd;border-radius:10px;margin-top:7px;background:#fbfdfb;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  input:focus{outline:none;border-color:var(--emerald-600);box-shadow:0 0 0 3px var(--emerald-100)}
+  input[aria-invalid="true"]{border-color:#c0392b;box-shadow:0 0 0 3px #fdecea}
+  .live-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;margin:18px 0 0}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald-600);box-shadow:0 0 0 4px var(--emerald-100);flex:none}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:10px;padding:13px 16px;font-weight:600;margin:18px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .stat{background:linear-gradient(160deg,var(--emerald-50),#fff 70%);border:1px solid var(--line);border-top:4px solid var(--emerald-700);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm)}
+  .stat.hero-stat{border-top-color:var(--gold);background:linear-gradient(160deg,var(--gold-soft),#fff 75%)}
+  .stat .stat-label{color:var(--muted);font-size:.85rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px}
+  .stat .stat-value{font-size:1.85rem;font-weight:850;line-height:1.1;color:var(--emerald-900);letter-spacing:-.02em;word-break:break-word}
+  .stat .stat-sub{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+  .detail-row{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:.94rem;margin-top:16px}
+  .detail-row strong{color:var(--emerald-900)}
+  .share-row{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+  .share-heading{color:var(--muted);font-size:.92rem;font-weight:700;margin:0 0 10px}
+  .share-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:1.5px solid var(--emerald-700);border-radius:999px;background:#fff;color:var(--emerald-900);font-family:inherit;font-weight:700;font-size:.92rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+  .share-btn:hover{border-color:var(--gold);background:var(--gold-soft)}
+  .share-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--emerald-100)}
+  .embed-row{margin-top:16px}
+  .embed-panel{display:none;margin-top:10px}
+  .embed-panel.open{display:block}
+  .embed-panel textarea{width:100%;min-height:76px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--emerald-50);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.5;resize:vertical}
+  .embed-credit{display:none;text-align:center;padding:14px 20px 22px;color:var(--muted);font-size:.92rem}
+  body.embed{background:#fff}
+  body.embed .hero,body.embed .geo,body.embed main>section:not(.calc-section),body.embed footer,body.embed .offer-bar,body.embed .share-row,body.embed .embed-row{display:none}
+  body.embed main{margin-top:0;padding-top:24px}
+  body.embed .embed-credit{display:block}
+  .pro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pro-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .pro-badge{align-self:flex-start;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-size:.85rem;font-weight:900;letter-spacing:.12em;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .pro-card h3{font-size:1.05rem;color:var(--emerald-900);margin:0 0 8px;line-height:1.35}
+  .pro-card p{color:var(--muted);font-size:.93rem;margin:0 0 16px;flex:1}
+  .pro-locked{font-size:1.25rem;font-weight:800;color:var(--emerald-900);background:var(--emerald-50);border:1px dashed #a9c6b4;border-radius:10px;padding:10px 14px;text-align:center}
+  .cta{background:linear-gradient(140deg,var(--emerald-950),var(--emerald-900) 60%,#0a5c42);color:#eaf4ee;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .cta .kicker{color:var(--gold-bright)}
+  .cta h2{color:#fff}
+  .cta .section-intro{color:#cfe6d8}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .tier{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--gold);background:rgba(232,189,90,.10)}
+  .tier .tier-name{font-size:.85rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 8px}
+  .tier h3{font-size:1rem;line-height:1.4;margin:0 0 14px;color:#fff;flex:1}
+  .tier a{display:block;text-align:center;background:var(--emerald-600);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 14px;transition:background .15s}
+  .tier a:hover{background:var(--emerald-700)}
+  .tier.featured a{background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950)}
+  .tier.featured a:hover{filter:brightness(1.06)}
+  .cta-note{color:#bcd8c8;font-size:.88rem;margin:16px 0 0}
+  .formula{background:var(--emerald-950);color:#d9efe2;border-radius:14px;padding:20px 22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.75;overflow-x:auto;box-shadow:var(--shadow-sm)}
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);overflow-x:auto;margin-top:18px}
+  table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:560px}
+  caption{text-align:left;font-weight:700;color:var(--emerald-900);padding:16px 18px 6px}
+  th,td{padding:12px 18px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-top:0;color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+  tbody tr.default-row{background:var(--gold-soft);font-weight:700}
+  .default-tag{display:inline-block;background:var(--gold);color:var(--emerald-950);font-size:.85rem;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .practice{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .practice-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow-sm)}
+  .practice-card h3{color:var(--emerald-900);margin:0 0 10px;font-size:1.08rem}
+  .practice-card p{color:var(--muted);margin:0}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checklist li{position:relative;padding-left:32px;color:var(--ink)}
+  .checklist li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--emerald-100);color:var(--emerald-700);font-size:.85rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .faq-list{display:grid;gap:12px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow-sm)}
+  summary{font-weight:750;color:var(--emerald-900);cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 2px}
+  footer{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;font-size:.87rem;color:var(--muted)}
+  body{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+  .offer-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;width:calc(100% - 24px);max-width:856px;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,var(--gold-bright),var(--gold));color:var(--emerald-950);border-radius:16px;box-shadow:0 16px 40px rgba(4,41,30,.35);padding:12px 14px 12px 18px;transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
+  .offer-bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .offer-text{flex:1;min-width:0}
+  .offer-label{display:block;font-size:.85rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .offer-title{display:block;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .offer-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;background:var(--emerald-950);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 18px;white-space:nowrap;transition:background .15s}
+  .offer-btn:hover{background:var(--emerald-900)}
+  .offer-close{flex:none;width:36px;height:44px;border:0;background:transparent;color:var(--emerald-950);font-size:1.35rem;line-height:1;cursor:pointer;opacity:.65;padding:0}
+  .offer-close:hover{opacity:1}
+  @media (max-width:560px){
+    .offer-bar{gap:10px;padding:10px 8px 10px 14px}
+    .offer-title{font-size:.9rem}
+    .offer-btn{padding:10px 13px;font-size:.92rem}
+    .offer-close{width:30px}
+  }
+  @media (max-width:760px){
+    .hero{padding:34px 18px 76px}
+    h1{font-size:1.8rem}
+    main{padding:0 14px 44px}
+    .calc-card,.cta{padding:20px}
+    .inputs{grid-template-columns:1fr}
+    .stats,.pro-grid,.tiers,.practice{grid-template-columns:1fr}
+    .stat .stat-value{font-size:1.65rem}
+  }
+  html{font-size:17px}
+  body{font-size:1rem;line-height:1.65}
+  h1{font-size:clamp(1.7rem,6vw,2.35rem)}
+  label small,.stat .stat-sub,.share-heading,footer{font-size:.85rem}
+  input,select,button,textarea{font-size:16px;min-height:44px}
+  .share-btn,.offer-btn,.tier a{min-height:44px;font-size:16px}
+  .offer-close{min-width:44px;min-height:44px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Compound Growth 30 Year Calculator (Starting Age 25)",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free compound growth calculator for 30 years starting at age 25. Enter starting balance, monthly contribution, annual return and years to get future value, total contributed and growth from compounding.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Future value, total contributed, growth from compounding, locked Pro planning numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the example future value calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The yearly return is converted to a monthly rate, (1 + return) to the power 1/12 minus 1, and applied for 360 months. A $10,000 start plus $500 a month at a 7% assumed return grows to about $660,849 \u2014 $180,000 contributed, $10,000 starting balance, and about $470,849 of growth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does growth beat contributions over 30 years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because early contributions compound for decades: money added at 25 has 30 years of growth, money added at 54 has one. That is why the scenario table shows growth pulling ahead of contributions as the horizon lengthens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a 7% return guaranteed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a planning assumption you can change, not a promise. Try 5% and 9% to see the range, and remember taxes, fees, and inflation are not modelled here. The contribution and the years are the parts you control directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra planning numbers computed from your inputs: the projected value if you start five years later, the projected value at a return 2 points lower, and the monthly contribution that reaches $1,000,000 in this time frame. They stay locked on this free page; model these scenarios in the Pro tool alongside your debts and other savings."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="brand-mark">M</span><span>MasFaz Wealth<small>Wealth, career &amp; market edge systems</small></span></div>
+    <p class="eyebrow">FIRE planning tool</p>
+    <h1>Compound Growth 30 Year Calculator (Starting Age 25)</h1>
+    <p class="lede">Thirty years from 25 takes you to 55 — long enough for growth to out-earn your contributions. Price what a steady monthly amount becomes, and how much of the finish is compounding rather than cash you put in.</p>
+  </div>
+</header>
+
+<main>
+  <p class="geo"><strong>Quick answer:</strong> Starting at age 25 with $10,000 and contributing $500 monthly for 30 years at a 7% assumed yearly return grows to about $660,849. You contribute $180,000 of that; compounding adds about $470,849. Start early, raise contributions with pay increases. single month together with steady habits and honest numbers.</p>
+
+  <section class="calc-section" aria-label="Compound growth calculator">
+    <p class="kicker">Free calculator</p>
+    <h2>What does 30 years of compounding from 25 actually build?</h2>
+    <p class="section-intro">Defaults use a $10,000 starting balance, $500 contributed each month, a 7% assumed yearly return, and 30 years. Replace them with your own figures — the answer updates as you type.</p>
+
+    <div class="calc-card">
+      <form id="calc" novalidate>
+        <div class="inputs">
+          <label>Starting balance (USD)
+            <small>What you have invested today, at age 25. Enter 0 to start from nothing.</small>
+            <input id="startingBalance" type="number" inputmode="decimal" min="0" step="any" value="10000" required>
+          </label>
+          <label>Monthly contribution (USD)
+            <small>What you add every month from here.</small>
+            <input id="monthlyContribution" type="number" inputmode="decimal" min="0" step="any" value="500" required>
+          </label>
+          <label>Assumed yearly return (%)
+            <small>A planning assumption, not a promise. Try lower values too.</small>
+            <input id="annualReturn" type="number" inputmode="decimal" min="0" step="any" value="7" required>
+          </label>
+          <label>Years of growth
+            <small>30 years from age 25 reaches age 55.</small>
+            <input id="years" type="number" inputmode="decimal" min="0" step="any" value="30" required>
+          </label>
+        </div>
+      </form>
+
+      <p class="live-note"><span class="live-dot" aria-hidden="true"></span>Your estimate updates as you type — no button to press.</p>
+      <p id="error" role="alert"></p>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat">
+          <p class="stat-label">Total contributed</p>
+          <div class="stat-value" id="outContributed">$180,000</div>
+          <p class="stat-sub" id="outContributedSub">$500 a month for 30 years</p>
+        </div>
+        <div class="stat hero-stat">
+          <p class="stat-label">Future value</p>
+          <div class="stat-value" id="outFutureValue">$660,849</div>
+          <p class="stat-sub" id="outFutureValueSub">At age 55 on these assumptions</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Growth from compounding</p>
+          <div class="stat-value" id="outGrowth">$470,849</div>
+          <p class="stat-sub" id="outGrowthSub">Beyond starting balance and contributions</p>
+        </div>
+      </div>
+      <div class="detail-row">
+        <span>Starting balance: <strong id="outStarting">$10,000</strong></span>
+        <span>Growth share of future value: <strong id="outGrowthShare">71.2%</strong></span>
+        <span>Age at the end: <strong id="outEndAge">Age 55</strong></span>
+      </div>
+
+      <div class="share-row">
+        <p class="share-heading">Found this useful? Share your result</p>
+        <div class="share-btns">
+          <button class="share-btn" id="shareNative" type="button">Share</button>
+          <a class="share-btn" id="shareX" href="https://twitter.com/intent/tweet?text=My%2030-year%20compound%20growth%20plan%20from%20age%2025%3A%20%24500%2Fmonth%20plus%20%2410%2C000%20starting%20at%207%25%20assumed%20return%20grows%20to%20%24660%2C849%20%E2%80%94%20%24470%2C849%20from%20compounding.%20Free%20calculator%3A&amp;url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fcompound-growth-30-year-calculator-starting-age-25%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" id="shareWhatsApp" href="https://wa.me/?text=My%2030-year%20compound%20growth%20plan%20from%20age%2025%3A%20%24500%2Fmonth%20plus%20%2410%2C000%20starting%20at%207%25%20assumed%20return%20grows%20to%20%24660%2C849%20%E2%80%94%20%24470%2C849%20from%20compounding.%20Free%20calculator%3A%20https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fcompound-growth-30-year-calculator-starting-age-25%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share-btn" id="shareTelegram" href="https://t.me/share/url?url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fcompound-growth-30-year-calculator-starting-age-25%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result&amp;text=My%2030-year%20compound%20growth%20plan%20from%20age%2025%3A%20%24500%2Fmonth%20plus%20%2410%2C000%20starting%20at%207%25%20assumed%20return%20grows%20to%20%24660%2C849%20%E2%80%94%20%24470%2C849%20from%20compounding.%20Free%20calculator%3A" target="_blank" rel="noopener">Telegram</a>
+          <a class="share-btn" id="shareFacebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fcompound-growth-30-year-calculator-starting-age-25%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-btn" id="shareLinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fcompound-growth-30-year-calculator-starting-age-25%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="share-btn" id="shareCopy" type="button">Copy result</button>
+        </div>
+      </div>
+      <div class="embed-row">
+        <p class="share-heading">Run a blog or community? Embed this calculator free</p>
+        <div class="share-btns">
+          <button class="share-btn" id="embedToggle" type="button" aria-expanded="false">Get embed code</button>
+          <button class="share-btn" id="embedCopy" type="button">Copy embed code</button>
+        </div>
+        <div class="embed-panel" id="embedPanel">
+          <textarea id="embedCode" readonly aria-label="Embed code">&lt;iframe src=&quot;https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/compound-growth-30-year-calculator-starting-age-25/?embed=1&quot; width=&quot;100%&quot; height=&quot;720&quot; style=&quot;border:0;max-width:880px&quot; loading=&quot;lazy&quot; title=&quot;Compound Growth 30 Year Calculator (Starting Age 25)&quot;&gt;&lt;/iframe&gt;&lt;p&gt;Calculator by &lt;a href=&quot;https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/compound-growth-30-year-calculator-starting-age-25/?utm_source=embed&amp;utm_medium=embed&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=embed_credit&quot;&gt;MasFaz Wealth&lt;/a&gt;&lt;/p&gt;</textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Locked Pro metrics">
+    <p class="kicker">Go deeper</p>
+    <h2>Which Pro metrics help you decide next?</h2>
+    <p class="section-intro">The free calculator gives you the core answer. These Pro planning metrics are computed from your inputs and stay locked here — model these scenarios in the Pro tool to decide what to do next.</p>
+    <div class="pro-grid">
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Projected value if you start five years later</h3>
+        <p>Helps you decide what waiting actually costs before you postpone the first transfer.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Projected value at a return 2 points lower</h3>
+        <p>Helps you decide how much of the plan depends on the return assumption.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Monthly contribution that reaches $1,000,000 in this time frame</h3>
+        <p>Helps you decide whether a seven-figure target needs more saving or more years.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Go further with the full toolkit">
+    <p class="kicker">Full toolkit</p>
+    <h2>Go further, at your own pace</h2>
+    <p class="section-intro">Start free, then add the full toolkit when it fits your plan. Each tool is a one-time purchase on Gumroad.</p>
+    <div class="tiers">
+      <article class="tier">
+        <p class="tier-name">Free</p>
+        <h3>5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free</h3>
+        <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_compound_growth_30_year_calculator_starting_age_25&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=top_cta">Get the free kit</a>
+      </article>
+      <article class="tier featured">
+        <p class="tier-name">Pro</p>
+        <h3>FIRE &amp; Debt-Freedom Simulator — $34.99</h3>
+        <a href="https://masfaz.gumroad.com/l/sfadcu?utm_source=gh_compound_growth_30_year_calculator_starting_age_25&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=locked_metric_cta">Model these scenarios in the Pro tool</a>
+      </article>
+      <article class="tier">
+        <p class="tier-name">Master</p>
+        <h3>Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99)</h3>
+        <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_compound_growth_30_year_calculator_starting_age_25&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=bundle_upsell">See the master bundle</a>
+      </article>
+    </div>
+    <p class="cta-note">Built for people who want a repeatable routine for money decisions, not a one-off guess.</p>
+  </section>
+
+  <section aria-label="How the math works">
+    <p class="kicker">The math</p>
+    <h2>How is 30-year compound growth calculated?</h2>
+    <p class="section-intro">The worked example on this page: a $10,000 starting balance plus $500 a month for 30 years at a 7% assumed yearly return grows to about $660,849. Contributions total $180,000, so about $470,849 of the finish is growth from compounding rather than cash put in.</p>
+    <div class="formula">monthly rate = (1 + yearly return)<sup>1/12</sup> &minus; 1<br>
+future value = starting balance &times; (1 + monthly rate)<sup>months</sup> + monthly contribution &times; (((1 + monthly rate)<sup>months</sup> &minus; 1) &divide; monthly rate)<br>
+total contributed = monthly contribution &times; months<br>
+growth = future value &minus; starting balance &minus; total contributed</div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Growth at four horizons — $10,000 starting balance, $500 a month, 7% assumed return</caption>
+        <thead>
+          <tr><th scope="col">Years of growth</th><th scope="col">Total contributed</th><th scope="col">Future value</th><th scope="col">Growth</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10 years</td><td>$60,000</td><td>$105,197</td><td>$35,197</td></tr>
+          <tr><td>20 years</td><td>$120,000</td><td>$292,465</td><td>$162,465</td></tr>
+          <tr class="default-row"><td>30 years<span class="default-tag">DEFAULT</span></td><td>$180,000</td><td>$660,849</td><td>$470,849</td></tr>
+          <tr><td>40 years</td><td>$240,000</td><td>$1,385,516</td><td>$1,135,516</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>See the same starting age through other lenses: <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/savings-rate-to-fire-calculator-age-25/">the savings rate to FIRE at age 25</a> turns pay into a rate and a FIRE number, <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/coast-fire-calculator-age-25/">Coast FIRE at age 25</a> shows what early saving can coast to, <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/fat-fire-calculator-age-25/">the Fat FIRE number at age 25</a> sizes the portfolio from spending, and <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/lean-fire-calculator-age-25/">Lean FIRE at age 25</a> prices a leaner target. Browse every tool in <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/calculators/">the calculator directory</a>.</p>
+  </section>
+
+  <section aria-label="Practical guidance">
+    <p class="kicker">Mentor notes</p>
+    <h2>What should you test first?</h2>
+    <p class="section-intro">A number is only useful once it changes a decision. Test the habit behind it, not just the result.</p>
+    <div class="practice">
+      <article class="practice-card">
+        <h3>Buy years first, then raise the amount</h3>
+        <p>On the defaults you contribute $180,000 over 30 years and compounding adds about $470,849 on top of the $10,000 start. The practical lesson at 25 is sequencing: starting the transfer now, even smaller, beats a larger amount started at 35, because the early contributions get the most years of growth.</p>
+      </article>
+      <article class="practice-card">
+        <h3>One practical test this week</h3>
+        <ul class="checklist">
+          <li>Automate the monthly contribution for payday, before spending adjusts.</li>
+          <li>Raise the contribution with each pay increase instead of waiting for a perfect amount.</li>
+          <li>Re-run the return at 5% to see how much of the finish depends on the assumption.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <p class="kicker">Questions</p>
+    <h2>Questions savers ask before trusting this estimate</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How is the example future value calculated?</summary>
+        <p>The yearly return is converted to a monthly rate, (1 + return) to the power 1/12 minus 1, and applied for 360 months. A $10,000 start plus $500 a month at a 7% assumed return grows to about $660,849 — $180,000 contributed, $10,000 starting balance, and about $470,849 of growth.</p>
+      </details>
+      <details>
+        <summary>Why does growth beat contributions over 30 years?</summary>
+        <p>Because early contributions compound for decades: money added at 25 has 30 years of growth, money added at 54 has one. That is why the scenario table shows growth pulling ahead of contributions as the horizon lengthens.</p>
+      </details>
+      <details>
+        <summary>Is a 7% return guaranteed?</summary>
+        <p>No. It is a planning assumption you can change, not a promise. Try 5% and 9% to see the range, and remember taxes, fees, and inflation are not modelled here. The contribution and the years are the parts you control directly.</p>
+      </details>
+      <details>
+        <summary>What are the locked Pro numbers in my result?</summary>
+        <p>They are extra planning numbers computed from your inputs: the projected value if you start five years later, the projected value at a return 2 points lower, and the monthly contribution that reaches $1,000,000 in this time frame. They stay locked on this free page; model these scenarios in the Pro tool alongside your debts and other savings.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It assumes a constant return with monthly compounding and steady monthly contributions. It ignores taxes, fees, inflation, and market ups and downs — real growth will not arrive in a smooth line.</p>
+  </footer>
+</main>
+<p class="embed-credit">Calculator by <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/compound-growth-30-year-calculator-starting-age-25/?utm_source=embed&amp;utm_medium=embed&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=embed_credit" target="_blank" rel="noopener">MasFaz Wealth</a> — open the full calculator with worked examples and Pro metrics.</p>
+<div class="offer-bar" id="offerBar" role="complementary" aria-label="Free resource">
+  <div class="offer-text">
+    <span class="offer-label">Free resource</span>
+    <span class="offer-title">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit</span>
+  </div>
+  <a class="offer-btn" href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_compound_growth_30_year_calculator_starting_age_25&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=sticky_bar">Get the free kit &rarr;</a>
+  <button class="offer-close" id="offerClose" type="button" aria-label="Dismiss">&times;</button>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79cf8e6b26f04eb28a60b1588eaef18a"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var bar = document.getElementById('offerBar');
+  var closeBtn = document.getElementById('offerClose');
+  if (!bar || !closeBtn) return;
+  var dismissed = false;
+  function onScroll() {
+    if (dismissed) return;
+    if (window.scrollY > 600) { bar.classList.add('show'); }
+    else { bar.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  closeBtn.addEventListener('click', function () {
+    dismissed = true;
+    bar.classList.remove('show');
+  });
+  onScroll();
+})();
+</script>
+<script>
+(function () {
+  if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    document.body.classList.add('embed');
+  }
+  var toggle = document.getElementById('embedToggle');
+  var panel = document.getElementById('embedPanel');
+  var code = document.getElementById('embedCode');
+  var copyBtn = document.getElementById('embedCopy');
+  if (!toggle || !panel || !code || !copyBtn) return;
+  toggle.addEventListener('click', function () {
+    var open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { code.focus(); code.select(); }
+  });
+  copyBtn.addEventListener('click', function () {
+    panel.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    code.focus(); code.select();
+    function done() {
+      var old = copyBtn.textContent;
+      copyBtn.textContent = 'Copied \u2713';
+      setTimeout(function () { copyBtn.textContent = old; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.value).then(done, function () {
+        document.execCommand('copy'); done();
+      });
+    } else {
+      document.execCommand('copy'); done();
+    }
+  });
+})();
+</script>
+<script>
+var SHARE_URL = 'https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/compound-growth-30-year-calculator-starting-age-25/?utm_source=visitor_share&utm_medium=share&utm_campaign=calc_02_fire_sim&utm_content=share_result';
+function shareFmtMoney(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function shareFmtNum(n) {
+  return (Math.round(n * 100) / 100).toString();
+}
+function buildShareText(startingBalance, monthlyContribution, annualReturn, years) {
+  var generic = 'Free compound growth 30-year calculator starting at age 25 — future value, total contributed and growth from compounding:';
+  var out = calculateCompoundGrowth(startingBalance, monthlyContribution, annualReturn, years);
+  if (out.error) return { text: generic, url: SHARE_URL, full: generic + ' ' + SHARE_URL };
+  var text = 'My ' + shareFmtNum(years) + '-year compound growth plan from age 25: '
+    + shareFmtMoney(monthlyContribution) + '/month plus ' + shareFmtMoney(startingBalance)
+    + ' starting at ' + shareFmtNum(annualReturn) + '% assumed return grows to '
+    + shareFmtMoney(out.futureValue) + ' \u2014 ' + shareFmtMoney(out.growth)
+    + ' from compounding. Free calculator:';
+  return { text: text, url: SHARE_URL, full: text + ' ' + SHARE_URL };
+}
+function calculateCompoundGrowth(startingBalance, monthlyContribution, annualReturn, years) {
+  var inputs = [startingBalance, monthlyContribution, annualReturn, years];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (startingBalance < 0) return { error: 'Starting balance cannot be negative. Enter 0 to start from nothing.' };
+  if (monthlyContribution < 0) return { error: 'Monthly contribution cannot be negative.' };
+  if (startingBalance === 0 && monthlyContribution === 0) return { error: 'Enter a starting balance or a monthly contribution above zero.' };
+  if (annualReturn < 0 || annualReturn > 50) return { error: 'Assumed yearly return must be between 0% and 50%.' };
+  if (years <= 0 || years > 60) return { error: 'Years of growth must be between 1 and 60.' };
+  function futureValue(start, contrib, retPct, yrs) {
+    var months = Math.round(yrs * 12);
+    if (months <= 0) return start;
+    var rm = Math.pow(1 + retPct / 100, 1 / 12) - 1;
+    if (rm === 0) return start + contrib * months;
+    var grown = Math.pow(1 + rm, months);
+    return start * grown + contrib * (grown - 1) / rm;
+  }
+  var months = Math.round(years * 12);
+  var future = futureValue(startingBalance, monthlyContribution, annualReturn, years);
+  var contributed = monthlyContribution * months;
+  var growth = future - startingBalance - contributed;
+  var rm = Math.pow(1 + annualReturn / 100, 1 / 12) - 1;
+  var grownStart = startingBalance * Math.pow(1 + rm, months);
+  var toMillion;
+  if (grownStart >= 1000000) toMillion = 0;
+  else if (rm === 0) toMillion = (1000000 - startingBalance) / months;
+  else toMillion = (1000000 - grownStart) * rm / (Math.pow(1 + rm, months) - 1);
+  var result = {
+    futureValue: future,
+    totalContributed: contributed,
+    growth: growth,
+    growthShare: future === 0 ? 0 : growth / future * 100,
+    endAge: 25 + years,
+    proDelay5: futureValue(startingBalance, monthlyContribution, annualReturn, Math.max(years - 5, 0)),
+    proReturnMinus2: futureValue(startingBalance, monthlyContribution, annualReturn - 2, years),
+    proMonthlyToMillion: toMillion
+  };
+  if (!isFinite(result.futureValue) || !isFinite(result.growth)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return result;
+}
+
+function currentShare() {
+  var ids = ['startingBalance', 'monthlyContribution', 'annualReturn', 'years'];
+  var v = ids.map(function (id) { return parseFloat(document.getElementById(id).value); });
+  return buildShareText.apply(null, v);
+}
+function refreshShareLinks() {
+  var s = currentShare();
+  var t = encodeURIComponent(s.text);
+  var u = encodeURIComponent(s.url);
+  var full = encodeURIComponent(s.full);
+  document.getElementById('shareX').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  document.getElementById('shareWhatsApp').href = 'https://wa.me/?text=' + full;
+  document.getElementById('shareTelegram').href = 'https://t.me/share/url?url=' + u + '&text=' + t;
+  document.getElementById('shareFacebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  document.getElementById('shareLinkedIn').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+}
+function copyShareText(btn) {
+  var s = currentShare();
+  function done() {
+    var original = btn.textContent;
+    btn.textContent = 'Copied \u2713';
+    setTimeout(function () { btn.textContent = original; }, 2000);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = s.full;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(s.full).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+['startingBalance', 'monthlyContribution', 'annualReturn', 'years'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', refreshShareLinks);
+});
+document.getElementById('shareCopy').addEventListener('click', function () { copyShareText(this); });
+document.getElementById('shareNative').addEventListener('click', function () {
+  var s = currentShare();
+  if (navigator.share) {
+    navigator.share({ title: 'Compound Growth 30 Year Calculator (Starting Age 25)', text: s.text, url: s.url }).catch(function () { /* visitor cancelled */ });
+  } else {
+    copyShareText(this);
+  }
+});
+refreshShareLinks();
+</script>
+<script>
+function calculateCompoundGrowth(startingBalance, monthlyContribution, annualReturn, years) {
+  var inputs = [startingBalance, monthlyContribution, annualReturn, years];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (startingBalance < 0) return { error: 'Starting balance cannot be negative. Enter 0 to start from nothing.' };
+  if (monthlyContribution < 0) return { error: 'Monthly contribution cannot be negative.' };
+  if (startingBalance === 0 && monthlyContribution === 0) return { error: 'Enter a starting balance or a monthly contribution above zero.' };
+  if (annualReturn < 0 || annualReturn > 50) return { error: 'Assumed yearly return must be between 0% and 50%.' };
+  if (years <= 0 || years > 60) return { error: 'Years of growth must be between 1 and 60.' };
+  function futureValue(start, contrib, retPct, yrs) {
+    var months = Math.round(yrs * 12);
+    if (months <= 0) return start;
+    var rm = Math.pow(1 + retPct / 100, 1 / 12) - 1;
+    if (rm === 0) return start + contrib * months;
+    var grown = Math.pow(1 + rm, months);
+    return start * grown + contrib * (grown - 1) / rm;
+  }
+  var months = Math.round(years * 12);
+  var future = futureValue(startingBalance, monthlyContribution, annualReturn, years);
+  var contributed = monthlyContribution * months;
+  var growth = future - startingBalance - contributed;
+  var rm = Math.pow(1 + annualReturn / 100, 1 / 12) - 1;
+  var grownStart = startingBalance * Math.pow(1 + rm, months);
+  var toMillion;
+  if (grownStart >= 1000000) toMillion = 0;
+  else if (rm === 0) toMillion = (1000000 - startingBalance) / months;
+  else toMillion = (1000000 - grownStart) * rm / (Math.pow(1 + rm, months) - 1);
+  var result = {
+    futureValue: future,
+    totalContributed: contributed,
+    growth: growth,
+    growthShare: future === 0 ? 0 : growth / future * 100,
+    endAge: 25 + years,
+    proDelay5: futureValue(startingBalance, monthlyContribution, annualReturn, Math.max(years - 5, 0)),
+    proReturnMinus2: futureValue(startingBalance, monthlyContribution, annualReturn - 2, years),
+    proMonthlyToMillion: toMillion
+  };
+  if (!isFinite(result.futureValue) || !isFinite(result.growth)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return result;
+}
+function fmtUSD0(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function fmtPlain(n) {
+  return (Math.round(n * 100) / 100).toString();
+}
+function updateCalculator() {
+  var fields = ['startingBalance', 'monthlyContribution', 'annualReturn', 'years'];
+  var v = fields.map(function (id) { return parseFloat(document.getElementById(id).value); });
+  var err = document.getElementById('error');
+  var out = calculateCompoundGrowth(v[0], v[1], v[2], v[3]);
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    ['outContributed', 'outFutureValue', 'outGrowth', 'outStarting', 'outGrowthShare', 'outEndAge', 'outContributedSub', 'outFutureValueSub', 'outGrowthSub'].forEach(function (id) {
+      document.getElementById(id).textContent = '\u2014';
+    });
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outContributed').textContent = fmtUSD0(out.totalContributed);
+  document.getElementById('outFutureValue').textContent = fmtUSD0(out.futureValue);
+  document.getElementById('outGrowth').textContent = fmtUSD0(out.growth);
+  document.getElementById('outStarting').textContent = fmtUSD0(v[0]);
+  document.getElementById('outGrowthShare').textContent = fmtNum(out.growthShare, 1) + '%';
+  document.getElementById('outEndAge').textContent = 'Age ' + fmtPlain(out.endAge);
+  document.getElementById('outContributedSub').textContent = fmtUSD0(v[1]) + ' a month for ' + fmtPlain(v[3]) + ' years';
+  document.getElementById('outFutureValueSub').textContent = 'At age ' + fmtPlain(out.endAge) + ' on these assumptions';
+  document.getElementById('outGrowthSub').textContent = 'Beyond starting balance and contributions';
+}
+['startingBalance', 'monthlyContribution', 'annualReturn', 'years'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', updateCalculator);
+});
+document.getElementById('calc').addEventListener('submit', function (e) { e.preventDefault(); updateCalculator(); });
+updateCalculator();
+</script>
+</body>
+</html>

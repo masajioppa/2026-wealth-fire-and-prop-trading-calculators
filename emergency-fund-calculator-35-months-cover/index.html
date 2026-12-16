@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Fund Calculator — 35 Months of Cover, Target and Gap</title>
+<meta name="description" content="Free emergency fund calculator for 35 months of cover. Enter monthly essential expenses, months of cover target, current fund and monthly saving to get your target fund, the gap, and months to a full fund.">
+<link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/emergency-fund-calculator-35-months-cover/">
+<meta property="og:title" content="Emergency Fund Calculator — 35 Months of Cover, Target and Gap">
+<meta property="og:description" content="Free emergency fund calculator for 35 months of cover. Enter monthly essential expenses, months of cover target, current fund and monthly saving to get your target fund, the gap, and months to a full fund.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/emergency-fund-calculator-35-months-cover/">
+<meta property="og:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/fire-debt.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emergency Fund Calculator — 35 Months of Cover, Target and Gap">
+<meta name="twitter:description" content="Free emergency fund calculator for 35 months of cover. Enter monthly essential expenses, months of cover target, current fund and monthly saving to get your target fund, the gap, and months to a full fund.">
+<meta name="twitter:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/fire-debt.png">
+<style>
+  :root{
+    --emerald-950:#04291e; --emerald-900:#06382a; --emerald-700:#0b6e4f; --emerald-600:#0e8560;
+    --emerald-100:#dff2e7; --emerald-50:#eef7f1; --gold:#c9972f; --gold-bright:#e8bd5a; --gold-soft:#fbf3dd;
+    --ink:#14201a; --muted:#5a6b60; --line:#d8e2da; --card:#ffffff; --bg:#edf3ee;
+    --shadow:0 10px 30px rgba(4,41,30,.10); --shadow-sm:0 4px 14px rgba(4,41,30,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--emerald-700)}
+  .hero{background:linear-gradient(135deg,var(--emerald-950) 0%,var(--emerald-900) 55%,var(--emerald-700) 130%);color:#eaf4ee;padding:44px 20px 84px}
+  .hero-inner{max-width:880px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;margin-bottom:34px}
+  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-weight:900}
+  .brand small{display:block;font-weight:600;color:#bcd8c8;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .eyebrow{display:inline-block;color:var(--gold-bright);font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+  .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+  h1{font-size:2.35rem;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em;max-width:680px}
+  .hero p.lede{margin:0;color:#cfe6d8;font-size:1.08rem;max-width:640px}
+  main{max-width:880px;margin:-56px auto 0;padding:0 20px 56px;position:relative}
+  .geo{background:var(--card);border-left:5px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px;margin:0 0 26px;font-size:1.02rem}
+  .geo strong{color:var(--emerald-900)}
+  section{margin-top:38px}
+  .kicker{color:var(--gold);font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+  h2{font-size:1.5rem;line-height:1.25;color:var(--emerald-900);margin:0 0 10px;letter-spacing:-.01em}
+  .section-intro{color:var(--muted);margin:0 0 18px;max-width:700px}
+  .calc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  label{font-weight:700;display:block;font-size:.94rem;color:var(--emerald-900)}
+  label small{font-weight:400;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
+  input{width:100%;padding:12px 14px;font-size:1.05rem;border:1.5px solid #b9c8bd;border-radius:10px;margin-top:7px;background:#fbfdfb;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  input:focus{outline:none;border-color:var(--emerald-600);box-shadow:0 0 0 3px var(--emerald-100)}
+  input[aria-invalid="true"]{border-color:#c0392b;box-shadow:0 0 0 3px #fdecea}
+  .live-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;margin:18px 0 0}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald-600);box-shadow:0 0 0 4px var(--emerald-100);flex:none}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:10px;padding:13px 16px;font-weight:600;margin:18px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .stat{background:linear-gradient(160deg,var(--emerald-50),#fff 70%);border:1px solid var(--line);border-top:4px solid var(--emerald-700);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm)}
+  .stat.hero-stat{border-top-color:var(--gold);background:linear-gradient(160deg,var(--gold-soft),#fff 75%)}
+  .stat .stat-label{color:var(--muted);font-size:.85rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px}
+  .stat .stat-value{font-size:1.85rem;font-weight:850;line-height:1.1;color:var(--emerald-900);letter-spacing:-.02em;word-break:break-word}
+  .stat .stat-sub{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+  .detail-row{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:.94rem;margin-top:16px}
+  .detail-row strong{color:var(--emerald-900)}
+  .share-row{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+  .share-heading{color:var(--muted);font-size:.92rem;font-weight:700;margin:0 0 10px}
+  .share-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:1.5px solid var(--emerald-700);border-radius:999px;background:#fff;color:var(--emerald-900);font-family:inherit;font-weight:700;font-size:.92rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+  .share-btn:hover{border-color:var(--gold);background:var(--gold-soft)}
+  .share-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--emerald-100)}
+  .embed-row{margin-top:16px}
+  .embed-panel{display:none;margin-top:10px}
+  .embed-panel.open{display:block}
+  .embed-panel textarea{width:100%;min-height:76px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--emerald-50);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.5;resize:vertical}
+  .embed-credit{display:none;text-align:center;padding:14px 20px 22px;color:var(--muted);font-size:.92rem}
+  body.embed{background:#fff}
+  body.embed .hero,body.embed .geo,body.embed main>section:not(.calc-section),body.embed footer,body.embed .offer-bar,body.embed .share-row,body.embed .embed-row{display:none}
+  body.embed main{margin-top:0;padding-top:24px}
+  body.embed .embed-credit{display:block}
+  .pro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pro-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .pro-badge{align-self:flex-start;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-size:.85rem;font-weight:900;letter-spacing:.12em;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .pro-card h3{font-size:1.05rem;color:var(--emerald-900);margin:0 0 8px;line-height:1.35}
+  .pro-card p{color:var(--muted);font-size:.93rem;margin:0 0 16px;flex:1}
+  .pro-locked{font-size:1.25rem;font-weight:800;color:var(--emerald-900);background:var(--emerald-50);border:1px dashed #a9c6b4;border-radius:10px;padding:10px 14px;text-align:center}
+  .cta{background:linear-gradient(140deg,var(--emerald-950),var(--emerald-900) 60%,#0a5c42);color:#eaf4ee;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .cta .kicker{color:var(--gold-bright)}
+  .cta h2{color:#fff}
+  .cta .section-intro{color:#cfe6d8}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .tier{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--gold);background:rgba(232,189,90,.10)}
+  .tier .tier-name{font-size:.85rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 8px}
+  .tier h3{font-size:1rem;line-height:1.4;margin:0 0 14px;color:#fff;flex:1}
+  .tier a{display:block;text-align:center;background:var(--emerald-600);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 14px;transition:background .15s}
+  .tier a:hover{background:var(--emerald-700)}
+  .tier.featured a{background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950)}
+  .tier.featured a:hover{filter:brightness(1.06)}
+  .cta-note{color:#bcd8c8;font-size:.88rem;margin:16px 0 0}
+  .formula{background:var(--emerald-950);color:#d9efe2;border-radius:14px;padding:20px 22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.75;overflow-x:auto;box-shadow:var(--shadow-sm)}
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);overflow-x:auto;margin-top:18px}
+  table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:560px}
+  caption{text-align:left;font-weight:700;color:var(--emerald-900);padding:16px 18px 6px}
+  th,td{padding:12px 18px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-top:0;color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+  tbody tr.default-row{background:var(--gold-soft);font-weight:700}
+  .default-tag{display:inline-block;background:var(--gold);color:var(--emerald-950);font-size:.85rem;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .practice{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .practice-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow-sm)}
+  .practice-card h3{color:var(--emerald-900);margin:0 0 10px;font-size:1.08rem}
+  .practice-card p{color:var(--muted);margin:0}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checklist li{position:relative;padding-left:32px;color:var(--ink)}
+  .checklist li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--emerald-100);color:var(--emerald-700);font-size:.85rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .faq-list{display:grid;gap:12px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow-sm)}
+  summary{font-weight:750;color:var(--emerald-900);cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 2px}
+  footer{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;font-size:.87rem;color:var(--muted)}
+  body{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+  .offer-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;width:calc(100% - 24px);max-width:856px;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,var(--gold-bright),var(--gold));color:var(--emerald-950);border-radius:16px;box-shadow:0 16px 40px rgba(4,41,30,.35);padding:12px 14px 12px 18px;transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
+  .offer-bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .offer-text{flex:1;min-width:0}
+  .offer-label{display:block;font-size:.85rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .offer-title{display:block;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .offer-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;background:var(--emerald-950);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 18px;white-space:nowrap;transition:background .15s}
+  .offer-btn:hover{background:var(--emerald-900)}
+  .offer-close{flex:none;width:36px;height:44px;border:0;background:transparent;color:var(--emerald-950);font-size:1.35rem;line-height:1;cursor:pointer;opacity:.65;padding:0}
+  .offer-close:hover{opacity:1}
+  @media (max-width:560px){
+    .offer-bar{gap:10px;padding:10px 8px 10px 14px}
+    .offer-title{font-size:.9rem}
+    .offer-btn{padding:10px 13px;font-size:.92rem}
+    .offer-close{width:30px}
+  }
+  @media (max-width:760px){
+    .hero{padding:34px 18px 76px}
+    h1{font-size:1.8rem}
+    main{padding:0 14px 44px}
+    .calc-card,.cta{padding:20px}
+    .inputs{grid-template-columns:1fr}
+    .stats,.pro-grid,.tiers,.practice{grid-template-columns:1fr}
+    .stat .stat-value{font-size:1.65rem}
+  }
+  html{font-size:17px}
+  body{font-size:1rem;line-height:1.65}
+  h1{font-size:clamp(1.7rem,6vw,2.35rem)}
+  label small,.stat .stat-sub,.share-heading,footer{font-size:.85rem}
+  input,select,button,textarea{font-size:16px;min-height:44px}
+  .share-btn,.offer-btn,.tier a{min-height:44px;font-size:16px}
+  .offer-close{min-width:44px;min-height:44px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Emergency Fund Calculator (35 Months Cover)",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Free emergency fund calculator for 35 months of cover. Enter monthly essential expenses, months of cover target, current fund and monthly saving to get your target fund, the gap, and months to a full fund.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Target emergency fund, gap still to save, months to a full fund, cover already saved, locked Pro planning numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the 35-month target calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Target fund equals monthly essential expenses multiplied by months of cover: $5,200 times 35 is $182,000. The gap is the target minus your current fund \u2014 $140,000 on the defaults \u2014 and at $1,400 a month that gap fills in 100.0 months, ignoring any interest earned."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does 35 months of cover make sense?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When several risks stack: a mortgage, dependents, one main income, and work that could take a year or more to replace. It is insurance against a combined shock, not a savings trophy \u2014 if your risks are smaller, a shallower target frees cash for debt payoff or investing sooner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the cost of holding this much cash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Opportunity cost: $182,000 held for safety will likely grow slower than invested money, and inflation erodes it. That is the premium for never being forced to borrow or sell in a crisis. Stage the build and re-decide at each milestone rather than committing blindly to the full figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra planning numbers computed from your inputs: your target with six more months of cover, the months to a full fund if you save 25% more each month, and the monthly saving needed to finish within 24 months. They stay locked on this free page; model these scenarios in the Pro tool alongside your debts and other savings."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="brand-mark">M</span><span>MasFaz Wealth<small>Wealth, career &amp; market edge systems</small></span></div>
+    <p class="eyebrow">Emergency fund tool</p>
+    <h1>Emergency Fund Calculator (35 Months Cover)</h1>
+    <p class="lede">Thirty-five months of cover is the target a household sets when a mortgage and dependents ride on one or two incomes, and a job loss could coincide with a health bill. Size it from essentials, then judge the saving path.</p>
+  </div>
+</header>
+
+<main>
+  <p class="geo"><strong>Quick answer:</strong> Covering 35 months of essential expenses at $5,200 a month means a target emergency fund of $182,000. With $42,000 saved, the gap is $140,000, and saving $1,400 a month fills it in about 100.0 months. Count only essential spending, keep the fund separate, and review the target yearly.</p>
+
+  <section class="calc-section" aria-label="Emergency fund calculator">
+    <p class="kicker">Free calculator</p>
+    <h2>What does 35 months of essential cover cost?</h2>
+    <p class="section-intro">Defaults use $5,200 a month of essential expenses, a 35-month cover target, $42,000 already saved, and $1,400 saved each month. Replace them with your own figures — the answer updates as you type.</p>
+
+    <div class="calc-card">
+      <form id="calc" novalidate>
+        <div class="inputs">
+          <label>Monthly essential expenses (USD)
+            <small>Housing, utilities, food, transport, insurance, minimum payments only.</small>
+            <input id="monthlyExpenses" type="number" inputmode="decimal" min="0" step="any" value="5200" required>
+          </label>
+          <label>Months of cover target
+            <small>How many months of essentials the fund should hold.</small>
+            <input id="monthsCover" type="number" inputmode="decimal" min="0" step="any" value="35" required>
+          </label>
+          <label>Current emergency fund (USD)
+            <small>What you already hold for emergencies today.</small>
+            <input id="currentFund" type="number" inputmode="decimal" min="0" step="any" value="42000" required>
+          </label>
+          <label>Monthly saving (USD)
+            <small>What you add to the fund every month. Enter 0 to see the gap alone.</small>
+            <input id="monthlySaving" type="number" inputmode="decimal" min="0" step="any" value="1400" required>
+          </label>
+        </div>
+      </form>
+
+      <p class="live-note"><span class="live-dot" aria-hidden="true"></span>Your estimate updates as you type — no button to press.</p>
+      <p id="error" role="alert"></p>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat">
+          <p class="stat-label">Target emergency fund</p>
+          <div class="stat-value" id="outTarget">$182,000</div>
+          <p class="stat-sub" id="outTargetSub">35 months at $5,200 of essentials</p>
+        </div>
+        <div class="stat hero-stat">
+          <p class="stat-label">Months to a full fund</p>
+          <div class="stat-value" id="outMonthsToFull">100.0 months</div>
+          <p class="stat-sub" id="outMonthsToFullSub">Saving $1,400 a month from today</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Gap still to save</p>
+          <div class="stat-value" id="outGap">$140,000</div>
+          <p class="stat-sub" id="outGapSub">$42,000 already saved</p>
+        </div>
+      </div>
+      <div class="detail-row">
+        <span>Cover already saved: <strong id="outCoverSaved">8.1 months</strong></span>
+        <span>Share of target funded: <strong id="outFundedPct">23.1%</strong></span>
+        <span>Current fund: <strong id="outCurrent">$42,000</strong></span>
+      </div>
+
+      <div class="share-row">
+        <p class="share-heading">Found this useful? Share your result</p>
+        <div class="share-btns">
+          <button class="share-btn" id="shareNative" type="button">Share</button>
+          <a class="share-btn" id="shareX" href="https://twitter.com/intent/tweet?text=My%2035-month%20emergency%20fund%20target%3A%20%24182%2C000%20%E2%80%94%20%24140%2C000%20to%20go%2C%20about%20100.0%20months%20at%20%241%2C400%2Fmonth.%20Free%20calculator%3A&amp;url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Femergency-fund-calculator-35-months-cover%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" id="shareWhatsApp" href="https://wa.me/?text=My%2035-month%20emergency%20fund%20target%3A%20%24182%2C000%20%E2%80%94%20%24140%2C000%20to%20go%2C%20about%20100.0%20months%20at%20%241%2C400%2Fmonth.%20Free%20calculator%3A%20https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Femergency-fund-calculator-35-months-cover%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share-btn" id="shareTelegram" href="https://t.me/share/url?url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Femergency-fund-calculator-35-months-cover%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result&amp;text=My%2035-month%20emergency%20fund%20target%3A%20%24182%2C000%20%E2%80%94%20%24140%2C000%20to%20go%2C%20about%20100.0%20months%20at%20%241%2C400%2Fmonth.%20Free%20calculator%3A" target="_blank" rel="noopener">Telegram</a>
+          <a class="share-btn" id="shareFacebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Femergency-fund-calculator-35-months-cover%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-btn" id="shareLinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Femergency-fund-calculator-35-months-cover%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_02_fire_sim%26utm_content%3Dshare_result" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="share-btn" id="shareCopy" type="button">Copy result</button>
+        </div>
+      </div>
+      <div class="embed-row">
+        <p class="share-heading">Run a blog or community? Embed this calculator free</p>
+        <div class="share-btns">
+          <button class="share-btn" id="embedToggle" type="button" aria-expanded="false">Get embed code</button>
+          <button class="share-btn" id="embedCopy" type="button">Copy embed code</button>
+        </div>
+        <div class="embed-panel" id="embedPanel">
+          <textarea id="embedCode" readonly aria-label="Embed code">&lt;iframe src=&quot;https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/emergency-fund-calculator-35-months-cover/?embed=1&quot; width=&quot;100%&quot; height=&quot;720&quot; style=&quot;border:0;max-width:880px&quot; loading=&quot;lazy&quot; title=&quot;Emergency Fund Calculator (35 Months Cover)&quot;&gt;&lt;/iframe&gt;&lt;p&gt;Calculator by &lt;a href=&quot;https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/emergency-fund-calculator-35-months-cover/?utm_source=embed&amp;utm_medium=embed&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=embed_credit&quot;&gt;MasFaz Wealth&lt;/a&gt;&lt;/p&gt;</textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Locked Pro metrics">
+    <p class="kicker">Go deeper</p>
+    <h2>Which Pro metrics help you decide next?</h2>
+    <p class="section-intro">The free calculator gives you the core answer. These Pro planning metrics are computed from your inputs and stay locked here — model these scenarios in the Pro tool to decide what to do next.</p>
+    <div class="pro-grid">
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Your target fund with six more months of cover</h3>
+        <p>Helps you decide whether the deeper buffer is worth the extra years of saving.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Months to a full fund if you save 25% more each month</h3>
+        <p>Helps you decide whether a modest raise in saving brings the finish close enough to matter.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Monthly saving needed to finish within 24 months</h3>
+        <p>Helps you decide what finishing within two years would actually demand from your budget.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Go further with the full toolkit">
+    <p class="kicker">Full toolkit</p>
+    <h2>Go further, at your own pace</h2>
+    <p class="section-intro">Start free, then add the full toolkit when it fits your plan. Each tool is a one-time purchase on Gumroad.</p>
+    <div class="tiers">
+      <article class="tier">
+        <p class="tier-name">Free</p>
+        <h3>5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free</h3>
+        <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_emergency_fund_calculator_35_months_cover&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=top_cta">Get the free kit</a>
+      </article>
+      <article class="tier featured">
+        <p class="tier-name">Pro</p>
+        <h3>FIRE &amp; Debt-Freedom Simulator — $34.99</h3>
+        <a href="https://masfaz.gumroad.com/l/sfadcu?utm_source=gh_emergency_fund_calculator_35_months_cover&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=locked_metric_cta">Model these scenarios in the Pro tool</a>
+      </article>
+      <article class="tier">
+        <p class="tier-name">Master</p>
+        <h3>Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99)</h3>
+        <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_emergency_fund_calculator_35_months_cover&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=bundle_upsell">See the master bundle</a>
+      </article>
+    </div>
+    <p class="cta-note">Built for people who want a repeatable routine for money decisions, not a one-off guess.</p>
+  </section>
+
+  <section aria-label="How the math works">
+    <p class="kicker">The math</p>
+    <h2>How is the emergency fund target calculated?</h2>
+    <p class="section-intro">The worked example on this page: $5,200 of monthly essential expenses times 35 months of cover gives a target fund of $182,000. With $42,000 already saved — about 8.1 months of cover — the gap is $140,000, which $1,400 a month fills in about 100.0 months, ignoring interest.</p>
+    <div class="formula">target fund = monthly essential expenses &times; months of cover target<br>
+gap = target fund &minus; current fund (never below zero)<br>
+months to a full fund = gap &divide; monthly saving<br>
+cover already saved = current fund &divide; monthly essential expenses</div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Target at four cover levels — $5,200 monthly essentials, $42,000 saved, $1,400 saved monthly</caption>
+        <thead>
+          <tr><th scope="col">Months of cover</th><th scope="col">Target fund</th><th scope="col">Gap from current fund</th><th scope="col">Months to full</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>18 months</td><td>$93,600</td><td>$51,600</td><td>36.9 months</td></tr>
+          <tr><td>24 months</td><td>$124,800</td><td>$82,800</td><td>59.1 months</td></tr>
+          <tr class="default-row"><td>35 months<span class="default-tag">DEFAULT</span></td><td>$182,000</td><td>$140,000</td><td>100.0 months</td></tr>
+          <tr><td>42 months</td><td>$218,400</td><td>$176,400</td><td>126.0 months</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Compare shallower cover before committing to 35 months: <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/emergency-fund-calculator-30-months-cover/">the 30-month emergency fund target</a> and <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/emergency-fund-calculator-25-months-cover/">the 25-month emergency fund target</a> price the same essentials at two depths, while <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/credit-card-payoff-calculator-45000-balance/">the payoff plan for a $45,000 card balance</a> shows the debt cost a fund like this keeps you from taking on. Browse every tool in <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/calculators/">the calculator directory</a>.</p>
+  </section>
+
+  <section aria-label="Practical guidance">
+    <p class="kicker">Mentor notes</p>
+    <h2>What should you test first?</h2>
+    <p class="section-intro">A number is only useful once it changes a decision. Test the habit behind it, not just the result.</p>
+    <div class="practice">
+      <article class="practice-card">
+        <h3>Decide what the extra years of cover are for</h3>
+        <p>The honest question at 35 months is not whether more cover feels safer — it does — but what specific risk the third year insures: a slow job search in a specialised field, a health event, or both at once. On the defaults you already hold about 8.1 months of cover, so name the risk, then decide whether finishing this fund beats investing the same $1,400.</p>
+      </article>
+      <article class="practice-card">
+        <h3>One practical test this week</h3>
+        <ul class="checklist">
+          <li>Write down the combined scenario this fund insures: income stopping plus one large unavoidable bill.</li>
+          <li>Check insurance deductibles and out-of-pocket maximums so the essentials figure is not understated.</li>
+          <li>Set a review point — for example at 18 months of cover — to re-decide fund versus investing.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <p class="kicker">Questions</p>
+    <h2>Questions savers ask before trusting this estimate</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How is the 35-month target calculated?</summary>
+        <p>Target fund equals monthly essential expenses multiplied by months of cover: $5,200 times 35 is $182,000. The gap is the target minus your current fund — $140,000 on the defaults — and at $1,400 a month that gap fills in 100.0 months, ignoring any interest earned.</p>
+      </details>
+      <details>
+        <summary>When does 35 months of cover make sense?</summary>
+        <p>When several risks stack: a mortgage, dependents, one main income, and work that could take a year or more to replace. It is insurance against a combined shock, not a savings trophy — if your risks are smaller, a shallower target frees cash for debt payoff or investing sooner.</p>
+      </details>
+      <details>
+        <summary>What is the cost of holding this much cash?</summary>
+        <p>Opportunity cost: $182,000 held for safety will likely grow slower than invested money, and inflation erodes it. That is the premium for never being forced to borrow or sell in a crisis. Stage the build and re-decide at each milestone rather than committing blindly to the full figure.</p>
+      </details>
+      <details>
+        <summary>What are the locked Pro numbers in my result?</summary>
+        <p>They are extra planning numbers computed from your inputs: your target with six more months of cover, the months to a full fund if you save 25% more each month, and the monthly saving needed to finish within 24 months. They stay locked on this free page; model these scenarios in the Pro tool alongside your debts and other savings.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. It assumes essential expenses stay as entered and ignores interest earned, inflation, and taxes. How much cover you need depends on your household, debts, insurance, and job — check those before committing to a deep target.</p>
+  </footer>
+</main>
+<p class="embed-credit">Calculator by <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/emergency-fund-calculator-35-months-cover/?utm_source=embed&amp;utm_medium=embed&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=embed_credit" target="_blank" rel="noopener">MasFaz Wealth</a> — open the full calculator with worked examples and Pro metrics.</p>
+<div class="offer-bar" id="offerBar" role="complementary" aria-label="Free resource">
+  <div class="offer-text">
+    <span class="offer-label">Free resource</span>
+    <span class="offer-title">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit</span>
+  </div>
+  <a class="offer-btn" href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_emergency_fund_calculator_35_months_cover&amp;utm_medium=micro_site&amp;utm_campaign=calc_02_fire_sim&amp;utm_content=sticky_bar">Get the free kit &rarr;</a>
+  <button class="offer-close" id="offerClose" type="button" aria-label="Dismiss">&times;</button>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79cf8e6b26f04eb28a60b1588eaef18a"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var bar = document.getElementById('offerBar');
+  var closeBtn = document.getElementById('offerClose');
+  if (!bar || !closeBtn) return;
+  var dismissed = false;
+  function onScroll() {
+    if (dismissed) return;
+    if (window.scrollY > 600) { bar.classList.add('show'); }
+    else { bar.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  closeBtn.addEventListener('click', function () {
+    dismissed = true;
+    bar.classList.remove('show');
+  });
+  onScroll();
+})();
+</script>
+<script>
+(function () {
+  if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    document.body.classList.add('embed');
+  }
+  var toggle = document.getElementById('embedToggle');
+  var panel = document.getElementById('embedPanel');
+  var code = document.getElementById('embedCode');
+  var copyBtn = document.getElementById('embedCopy');
+  if (!toggle || !panel || !code || !copyBtn) return;
+  toggle.addEventListener('click', function () {
+    var open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { code.focus(); code.select(); }
+  });
+  copyBtn.addEventListener('click', function () {
+    panel.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    code.focus(); code.select();
+    function done() {
+      var old = copyBtn.textContent;
+      copyBtn.textContent = 'Copied \u2713';
+      setTimeout(function () { copyBtn.textContent = old; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.value).then(done, function () {
+        document.execCommand('copy'); done();
+      });
+    } else {
+      document.execCommand('copy'); done();
+    }
+  });
+})();
+</script>
+<script>
+var SHARE_URL = 'https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/emergency-fund-calculator-35-months-cover/?utm_source=visitor_share&utm_medium=share&utm_campaign=calc_02_fire_sim&utm_content=share_result';
+function shareFmtMoney(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function buildShareText(monthlyExpenses, monthsCover, currentFund, monthlySaving) {
+  var generic = 'Free emergency fund calculator for 35 months of cover — target fund, gap and months to a full fund:';
+  var out = calculateEmergencyFund(monthlyExpenses, monthsCover, currentFund, monthlySaving);
+  if (out.error) return { text: generic, url: SHARE_URL, full: generic + ' ' + SHARE_URL };
+  var monthsText = (Math.round(monthsCover * 100) / 100).toString();
+  var text;
+  if (out.gap === 0) {
+    text = 'My ' + monthsText + '-month emergency fund target: ' + shareFmtMoney(out.targetFund)
+      + ' — already fully funded. Free calculator:';
+  } else if (out.monthsToFull === null) {
+    text = 'My ' + monthsText + '-month emergency fund target: ' + shareFmtMoney(out.targetFund)
+      + ' — ' + shareFmtMoney(out.gap) + ' to go. Free calculator:';
+  } else {
+    text = 'My ' + monthsText + '-month emergency fund target: ' + shareFmtMoney(out.targetFund)
+      + ' — ' + shareFmtMoney(out.gap) + ' to go, about ' + out.monthsToFull.toFixed(1)
+      + ' months at ' + shareFmtMoney(monthlySaving) + '/month. Free calculator:';
+  }
+  return { text: text, url: SHARE_URL, full: text + ' ' + SHARE_URL };
+}
+function calculateEmergencyFund(monthlyExpenses, monthsCover, currentFund, monthlySaving) {
+  var inputs = [monthlyExpenses, monthsCover, currentFund, monthlySaving];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (monthlyExpenses <= 0) return { error: 'Monthly essential expenses must be greater than zero.' };
+  if (monthsCover <= 0 || monthsCover > 120) return { error: 'Months of cover target must be between 0 and 120.' };
+  if (currentFund < 0) return { error: 'Current emergency fund cannot be negative.' };
+  if (monthlySaving < 0) return { error: 'Monthly saving cannot be negative. Enter 0 to see the gap alone.' };
+  var targetFund = monthlyExpenses * monthsCover;
+  var gap = Math.max(targetFund - currentFund, 0);
+  var monthsToFull = gap === 0 ? 0 : (monthlySaving > 0 ? gap / monthlySaving : null);
+  var result = {
+    targetFund: targetFund,
+    gap: gap,
+    monthsToFull: monthsToFull,
+    coverSaved: currentFund / monthlyExpenses,
+    fundedPct: currentFund / targetFund * 100,
+    alreadyFunded: gap === 0,
+    proPlus6Target: monthlyExpenses * (monthsCover + 6),
+    proMonths125: gap === 0 ? 0 : (monthlySaving > 0 ? gap / (monthlySaving * 1.25) : null),
+    proSaving24: gap / 24
+  };
+  if (!isFinite(result.targetFund) || !isFinite(result.proPlus6Target)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return result;
+}
+
+function currentShare() {
+  var ids = ['monthlyExpenses', 'monthsCover', 'currentFund', 'monthlySaving'];
+  var v = ids.map(function (id) { return parseFloat(document.getElementById(id).value); });
+  return buildShareText.apply(null, v);
+}
+function refreshShareLinks() {
+  var s = currentShare();
+  var t = encodeURIComponent(s.text);
+  var u = encodeURIComponent(s.url);
+  var full = encodeURIComponent(s.full);
+  document.getElementById('shareX').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  document.getElementById('shareWhatsApp').href = 'https://wa.me/?text=' + full;
+  document.getElementById('shareTelegram').href = 'https://t.me/share/url?url=' + u + '&text=' + t;
+  document.getElementById('shareFacebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  document.getElementById('shareLinkedIn').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+}
+function copyShareText(btn) {
+  var s = currentShare();
+  function done() {
+    var original = btn.textContent;
+    btn.textContent = 'Copied \u2713';
+    setTimeout(function () { btn.textContent = original; }, 2000);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = s.full;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(s.full).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+['monthlyExpenses', 'monthsCover', 'currentFund', 'monthlySaving'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', refreshShareLinks);
+});
+document.getElementById('shareCopy').addEventListener('click', function () { copyShareText(this); });
+document.getElementById('shareNative').addEventListener('click', function () {
+  var s = currentShare();
+  if (navigator.share) {
+    navigator.share({ title: 'Emergency Fund Calculator (35 Months Cover)', text: s.text, url: s.url }).catch(function () { /* visitor cancelled */ });
+  } else {
+    copyShareText(this);
+  }
+});
+refreshShareLinks();
+</script>
+<script>
+function calculateEmergencyFund(monthlyExpenses, monthsCover, currentFund, monthlySaving) {
+  var inputs = [monthlyExpenses, monthsCover, currentFund, monthlySaving];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (monthlyExpenses <= 0) return { error: 'Monthly essential expenses must be greater than zero.' };
+  if (monthsCover <= 0 || monthsCover > 120) return { error: 'Months of cover target must be between 0 and 120.' };
+  if (currentFund < 0) return { error: 'Current emergency fund cannot be negative.' };
+  if (monthlySaving < 0) return { error: 'Monthly saving cannot be negative. Enter 0 to see the gap alone.' };
+  var targetFund = monthlyExpenses * monthsCover;
+  var gap = Math.max(targetFund - currentFund, 0);
+  var monthsToFull = gap === 0 ? 0 : (monthlySaving > 0 ? gap / monthlySaving : null);
+  var result = {
+    targetFund: targetFund,
+    gap: gap,
+    monthsToFull: monthsToFull,
+    coverSaved: currentFund / monthlyExpenses,
+    fundedPct: currentFund / targetFund * 100,
+    alreadyFunded: gap === 0,
+    proPlus6Target: monthlyExpenses * (monthsCover + 6),
+    proMonths125: gap === 0 ? 0 : (monthlySaving > 0 ? gap / (monthlySaving * 1.25) : null),
+    proSaving24: gap / 24
+  };
+  if (!isFinite(result.targetFund) || !isFinite(result.proPlus6Target)) {
+    return { error: 'Those inputs do not give a valid result. Check the numbers and try again.' };
+  }
+  return result;
+}
+function fmtUSD0(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function updateCalculator() {
+  var fields = ['monthlyExpenses', 'monthsCover', 'currentFund', 'monthlySaving'];
+  var v = fields.map(function (id) { return parseFloat(document.getElementById(id).value); });
+  var err = document.getElementById('error');
+  var out = calculateEmergencyFund(v[0], v[1], v[2], v[3]);
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    ['outTarget', 'outMonthsToFull', 'outGap', 'outCoverSaved', 'outFundedPct', 'outCurrent', 'outTargetSub', 'outMonthsToFullSub', 'outGapSub'].forEach(function (id) {
+      document.getElementById(id).textContent = '\u2014';
+    });
+    return;
+  }
+  if (out.alreadyFunded) {
+    err.textContent = 'Your current fund already meets this cover target, so there is no gap to save. The figures below show that case for reference.';
+    err.style.display = 'block';
+  } else if (out.monthsToFull === null) {
+    err.textContent = 'With no monthly saving entered, the gap never fills. Add a monthly saving amount to see how long the target takes.';
+    err.style.display = 'block';
+  } else {
+    err.style.display = 'none';
+  }
+  var monthsText = (Math.round(v[1] * 100) / 100).toString();
+  document.getElementById('outTarget').textContent = fmtUSD0(out.targetFund);
+  document.getElementById('outMonthsToFull').textContent = out.monthsToFull === null ? '\u2014' : fmtNum(out.monthsToFull, 1) + ' months';
+  document.getElementById('outGap').textContent = fmtUSD0(out.gap);
+  document.getElementById('outCoverSaved').textContent = fmtNum(out.coverSaved, 1) + ' months';
+  document.getElementById('outFundedPct').textContent = fmtNum(out.fundedPct, 1) + '%';
+  document.getElementById('outCurrent').textContent = fmtUSD0(v[2]);
+  document.getElementById('outTargetSub').textContent = monthsText + ' months at ' + fmtUSD0(v[0]) + ' of essentials';
+  document.getElementById('outMonthsToFullSub').textContent = out.alreadyFunded ? 'Target already met' : 'Saving ' + fmtUSD0(v[3]) + ' a month from today';
+  document.getElementById('outGapSub').textContent = fmtUSD0(v[2]) + ' already saved';
+}
+['monthlyExpenses', 'monthsCover', 'currentFund', 'monthlySaving'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', updateCalculator);
+});
+document.getElementById('calc').addEventListener('submit', function (e) { e.preventDefault(); updateCalculator(); });
+updateCalculator();
+</script>
+</body>
+</html>

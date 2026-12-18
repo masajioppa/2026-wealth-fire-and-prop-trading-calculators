@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quarterly Tax Set-Aside Calculator — Free Calculator | MasFaz Wealth</title>
+<meta name="description" content="How much should you set aside from every payment? Free calculator with live results, scenario thinking, and a practical checklist for solo professionals.">
+<link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/quarterly-tax-set-aside-calculator/">
+<meta property="og:title" content="Quarterly Tax Set-Aside Calculator"><meta property="og:description" content="How much should you set aside from every payment?">
+<meta property="og:type" content="website"><meta property="og:url" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/quarterly-tax-set-aside-calculator/"><meta property="og:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/salary-comp.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Quarterly Tax Set-Aside Calculator">
+<meta name="twitter:description" content="How much should you set aside from every payment?"><meta name="twitter:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/salary-comp.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quarterly Tax Set-Aside Calculator", "applicationCategory": "FinanceApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this quarterly tax set-aside calculator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs entirely in your browser; nothing you type is sent anywhere."}}, {"@type": "Question", "name": "Are these numbers tax or legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is educational math with your own inputs. Confirm tax and contract terms with a qualified professional."}}, {"@type": "Question", "name": "Why do the locked Pro metrics matter?", "acceptedAnswer": {"@type": "Answer", "text": "They model the decision behind the headline number \u2014 scenarios, sensitivities, and break-evens \u2014 in the full Solo Pro Profit OS toolkit."}}, {"@type": "Question", "name": "What should I test first?", "acceptedAnswer": {"@type": "Answer", "text": "Change one input at a time and watch which assumption moves the result most. That is the lever worth negotiating."}}]}</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;font-size:17px;line-height:1.55;color:#12211a;background:#f7f5ee}
+.hero{background:linear-gradient(135deg,#064e3b,#065f46);color:#fff;padding:44px 20px}.wrap{max-width:860px;margin:auto;padding:0 20px}
+.eyebrow{color:#fbbf24;letter-spacing:.12em;text-transform:uppercase;font-size:13px}h1{font-size:34px;line-height:1.15;margin:10px 0}
+.card{background:#fff;border-radius:16px;padding:22px;margin:20px auto;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;font-size:16px;padding:12px;min-height:44px;border:1px solid #bbb;border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.stat{background:#ecfdf5;border-radius:14px;padding:18px}
+.stat b{font-size:30px;display:block}.gold{background:#fef3c7}.locked{border:2px dashed #d97706;border-radius:14px;padding:16px;margin:12px 0}
+.cta{background:#064e3b;color:#fff}.cta a{color:#fbbf24}.offer-bar{position:fixed;left:0;right:0;bottom:0;background:#fbbf24;color:#064e3b;padding:14px;text-align:center;display:none;z-index:9}
+.offer-bar button{min-height:44px;font-size:16px}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.pill{display:inline-block;border:1px solid #065f46;border-radius:999px;padding:10px 16px;margin:4px;color:#065f46;text-decoration:none;min-height:44px}
+body.embed .hero,body.embed .hide-embed{display:none}.embed-credit{display:none}body.embed .embed-credit{display:block}
+@media(max-width:600px){h1{font-size:27px}}</style></head><body>
+<header class="hero"><div class="wrap"><div class="eyebrow">MasFaz Wealth · Free calculator</div>
+<h1>Quarterly Tax Set-Aside Calculator</h1><p>How much should you set aside from every payment?</p></div></header>
+<main class="wrap">
+<section class="card hide-embed"><h2>Quick Answer</h2><p>Freelancers who move a fixed percentage of every payment into a separate tax account rarely face a quarterly surprise. Estimate your effective rate, apply it to net income, and split the remainder across expected payments. The percentage matters less than doing it automatically every single time money arrives honestly carefully.</p></section>
+<section class="card calc-section"><h2>Free calculator: How much should you set aside from every payment?</h2><label for="income">Quarterly net income ($)</label><input id="income" type="number" value="24000" min="0" step="any">
+<label for="rate">Estimated tax rate (%)</label><input id="rate" type="number" value="28" min="0" step="any">
+<label for="paid">Already set aside ($)</label><input id="paid" type="number" value="3000" min="0" step="any">
+<label for="payments">Payments expected this quarter</label><input id="payments" type="number" value="6" min="0" step="any">
+<p id="err" role="alert"></p><div class="stats"><div class="stat gold"><span>Estimated quarterly tax</span><b id="out-due">—</b></div>
+<div class="stat"><span>Still to set aside</span><b id="out-left">—</b></div>
+<div class="stat"><span>Set aside per payment</span><b id="out-per">—</b></div></div>
+<p><strong>How the math works:</strong> Set-aside = quarterly net income × your estimated rate. Divide what remains by expected payments so each invoice funds its share.</p>
+<p>Related free tools: <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/calculators/">all calculators</a>, <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/pillar-salary-comp/">salary &amp; comp pillar</a>, <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/chiropractic-clinic-client-acquisition-cost-calculator/">client acquisition cost</a>, <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/data-scientist-equity-and-bonus-calculator-san-francisco-ca/">equity and bonus math</a>.</p>
+<div class="share-row"><h3>Share your result</h3>
+<a class="pill" id="share-x" rel="noopener" target="_blank" href="https://twitter.com/intent/tweet">Share on X</a>
+<a class="pill" rel="noopener" target="_blank" href="https://wa.me/?text=https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/quarterly-tax-set-aside-calculator/">WhatsApp</a>
+<button class="pill" id="copy-result" type="button">Copy result</button></div>
+<div class="embed-row"><h3>Run a blog or community? Embed this calculator free</h3>
+<textarea id="embed-code" rows="3" style="width:100%">&lt;iframe src="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/quarterly-tax-set-aside-calculator/?embed=1" width="100%" height="640" loading="lazy"&gt;&lt;/iframe&gt;&lt;p&gt;Calculator by MasFaz Wealth&lt;/p&gt;</textarea>
+<button class="pill" id="copy-embed" type="button">Copy embed code</button></div>
+<p class="embed-credit">Calculator by MasFaz Wealth</p></section>
+<section class="card hide-embed"><h2>What decision does this number unlock?</h2>
+<div class="locked">🔒 ••• Pro — scenario range if your inputs move ±20%</div>
+<div class="locked">🔒 ••• Pro — break-even point and sensitivity ranking</div>
+<p>Model these scenarios in the Pro tool: Solo Pro Profit OS 2027 (Core $39 / Pro $59). <a href="https://masfaz.gumroad.com/l/fmrtol?utm_source=gh_quarterly_tax_set_aside_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_06_solo_pro&amp;utm_content=locked_metric_cta">See Solo Pro Profit OS 2027</a></p></section>
+<section class="card hide-embed"><h2>What should you test first?</h2>
+<ul><li>Re-run with pessimistic inputs — does the decision still hold?</li>
+<li>Write down the one assumption you are least sure about.</li>
+<li>Take one practical test this week and compare against this estimate.</li></ul>
+<table><tr><th>Scenario</th><th>How to read it</th></tr>
+<tr><td>Default inputs</td><td>Your starting point above</td></tr>
+<tr><td>Inputs −20%</td><td>Stress case: protect the downside</td></tr>
+<tr><td>Inputs +20%</td><td>Upside case: price the opportunity</td></tr></table></section>
+<section class="card hide-embed"><h2>Questions solo professionals ask before trusting this estimate</h2><h3>Is this quarterly tax set-aside calculator free?</h3><p>Yes. It runs entirely in your browser; nothing you type is sent anywhere.</p>
+<h3>Are these numbers tax or legal advice?</h3><p>No. This is educational math with your own inputs. Confirm tax and contract terms with a qualified professional.</p>
+<h3>Why do the locked Pro metrics matter?</h3><p>They model the decision behind the headline number — scenarios, sensitivities, and break-evens — in the full Solo Pro Profit OS toolkit.</p>
+<h3>What should I test first?</h3><p>Change one input at a time and watch which assumption moves the result most. That is the lever worth negotiating.</p></section>
+<section class="card cta hide-embed"><h2>Finish the job this page starts</h2>
+<p><strong>Free:</strong> 5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_quarterly_tax_set_aside_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_06_solo_pro&amp;utm_content=top_cta">Get the free kit</a></p>
+<p><strong>Pro:</strong> Solo Pro Profit OS 2027 — Core $39 / Pro $59 <a href="https://masfaz.gumroad.com/l/fmrtol?utm_source=gh_quarterly_tax_set_aside_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_06_solo_pro&amp;utm_content=locked_metric_cta">See Solo Pro Profit OS 2027</a></p>
+<p><strong>Master:</strong> Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_quarterly_tax_set_aside_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_06_solo_pro&amp;utm_content=bundle_upsell">See the master bundle</a></p></section>
+<footer class="wrap hide-embed"><p>Educational math only, not financial, tax, or legal advice. Your inputs never leave your browser.</p></footer>
+</main>
+<div class="offer-bar" id="offer-bar">Solo Pro Profit OS 2027 — Core $39 <a href="https://masfaz.gumroad.com/l/fmrtol?utm_source=gh_quarterly_tax_set_aside_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_06_solo_pro&amp;utm_content=sticky_bar">Get Solo Pro →</a>
+<button type="button" id="offer-close" aria-label="Close">×</button></div>
+<script>
+const fmtMoney=x=>'$'+x.toLocaleString('en-US',{maximumFractionDigits:0});
+const fmtPct=x=>x.toFixed(1)+'%';const fmtN=x=>x.toFixed(1);
+const set=(id,t)=>document.getElementById('out-'+id).textContent=t;
+function calc(){const v={};v.income=parseFloat(document.getElementById('income').value);
+v.rate=parseFloat(document.getElementById('rate').value);
+v.paid=parseFloat(document.getElementById('paid').value);
+v.payments=parseFloat(document.getElementById('payments').value);
+const err=document.getElementById('err');
+if(Object.values(v).some(x=>!isFinite(x)||x<0)){err.textContent='Please enter valid non-negative numbers.';return;}
+err.textContent='';const due=v.income*v.rate/100;const left=Math.max(due-v.paid,0);const per=left/Math.max(v.payments,1);const pct=v.rate;
+if(![due,left,per].every(isFinite)){err.textContent='Check your inputs — a divisor cannot be zero.';return;}
+set('due',fmtMoney(due));
+set('left',fmtMoney(left));
+set('per',fmtMoney(per));
+document.getElementById('share-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent('My result from the Quarterly Tax Set-Aside Calculator: '+document.getElementById('out-due').textContent+' https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/quarterly-tax-set-aside-calculator/?utm_source=visitor_share&utm_medium=share&utm_campaign=calc_06_solo_pro&utm_content=share_result');}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));calc();
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
+addEventListener('scroll',()=>{document.getElementById('offer-bar').style.display=scrollY>600?'block':'none';});
+document.getElementById('offer-close').onclick=()=>document.getElementById('offer-bar').remove();
+document.getElementById('copy-result').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(document.title+' '+location.href);
+document.getElementById('copy-embed').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('embed-code').value);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79cf8e6b26f04eb28a60b1588eaef18a"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

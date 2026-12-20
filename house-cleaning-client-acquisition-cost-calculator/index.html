@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Cleaning Client Acquisition Cost Calculator — $60 CAC</title>
+<meta name="description" content="Forty new clients for $2,400 of spend is $60 to acquire each one in this house cleaning example. Free CAC calculator: enter monthly marketing spend, new clients, lifetime value and lifetime months to judge the cost.">
+<link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/house-cleaning-client-acquisition-cost-calculator/">
+<meta property="og:title" content="House Cleaning Client Acquisition Cost Calculator — $60 CAC">
+<meta property="og:description" content="Forty new clients for $2,400 of spend is $60 to acquire each one in this house cleaning example. Free CAC calculator: enter monthly marketing spend, new clients, lifetime value and lifetime months to judge the cost.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/house-cleaning-client-acquisition-cost-calculator/">
+<meta property="og:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/og-house-cleaning-client-acquisition-cost-calculator.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="House Cleaning Client Acquisition Cost Calculator — $60 CAC">
+<meta name="twitter:description" content="Forty new clients for $2,400 of spend is $60 to acquire each one in this house cleaning example. Free CAC calculator: enter monthly marketing spend, new clients, lifetime value and lifetime months to judge the cost.">
+<meta name="twitter:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/og-house-cleaning-client-acquisition-cost-calculator.png">
+<style>
+  :root{
+    --emerald-950:#04291e; --emerald-900:#06382a; --emerald-700:#0b6e4f; --emerald-600:#0e8560;
+    --emerald-100:#dff2e7; --emerald-50:#eef7f1; --gold:#c9972f; --gold-bright:#e8bd5a; --gold-soft:#fbf3dd;
+    --ink:#14201a; --muted:#5a6b60; --line:#d8e2da; --card:#ffffff; --bg:#edf3ee;
+    --shadow:0 10px 30px rgba(4,41,30,.10); --shadow-sm:0 4px 14px rgba(4,41,30,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--emerald-700)}
+  .hero{background:linear-gradient(135deg,var(--emerald-950) 0%,var(--emerald-900) 55%,var(--emerald-700) 130%);color:#eaf4ee;padding:44px 20px 84px}
+  .hero-inner{max-width:880px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;margin-bottom:34px}
+  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-weight:900}
+  .brand small{display:block;font-weight:600;color:#bcd8c8;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .eyebrow{display:inline-block;color:var(--gold-bright);font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+  .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+  h1{font-size:2.35rem;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em;max-width:680px}
+  .hero p.lede{margin:0;color:#cfe6d8;font-size:1.08rem;max-width:640px}
+  main{max-width:880px;margin:-56px auto 0;padding:0 20px 56px;position:relative}
+  .geo{background:var(--card);border-left:5px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px;margin:0 0 26px;font-size:1.02rem}
+  .geo strong{color:var(--emerald-900)}
+  section{margin-top:38px}
+  .kicker{color:var(--gold);font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+  h2{font-size:1.5rem;line-height:1.25;color:var(--emerald-900);margin:0 0 10px;letter-spacing:-.01em}
+  .section-intro{color:var(--muted);margin:0 0 18px;max-width:700px}
+  .calc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  label{font-weight:700;display:block;font-size:.94rem;color:var(--emerald-900)}
+  label small{font-weight:400;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
+  input{width:100%;padding:12px 14px;font-size:1.05rem;border:1.5px solid #b9c8bd;border-radius:10px;margin-top:7px;background:#fbfdfb;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  input:focus{outline:none;border-color:var(--emerald-600);box-shadow:0 0 0 3px var(--emerald-100)}
+  input[aria-invalid="true"]{border-color:#c0392b;box-shadow:0 0 0 3px #fdecea}
+  .live-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;margin:18px 0 0}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald-600);box-shadow:0 0 0 4px var(--emerald-100);flex:none}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:10px;padding:13px 16px;font-weight:600;margin:18px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .stat{background:linear-gradient(160deg,var(--emerald-50),#fff 70%);border:1px solid var(--line);border-top:4px solid var(--emerald-700);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm)}
+  .stat.hero-stat{border-top-color:var(--gold);background:linear-gradient(160deg,var(--gold-soft),#fff 75%)}
+  .stat .stat-label{color:var(--muted);font-size:.85rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px}
+  .stat .stat-value{font-size:1.85rem;font-weight:850;line-height:1.1;color:var(--emerald-900);letter-spacing:-.02em;word-break:break-word}
+  .stat .stat-sub{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+  .detail-row{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:.94rem;margin-top:16px}
+  .detail-row strong{color:var(--emerald-900)}
+  .share-row{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+  .share-heading{color:var(--muted);font-size:.92rem;font-weight:700;margin:0 0 10px}
+  .share-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:1.5px solid var(--emerald-700);border-radius:999px;background:#fff;color:var(--emerald-900);font-family:inherit;font-weight:700;font-size:.92rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+  .share-btn:hover{border-color:var(--gold);background:var(--gold-soft)}
+  .share-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--emerald-100)}
+  .embed-row{margin-top:16px}
+  .embed-panel{display:none;margin-top:10px}
+  .embed-panel.open{display:block}
+  .embed-panel textarea{width:100%;min-height:76px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--emerald-50);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.5;resize:vertical}
+  .embed-credit{display:none;text-align:center;padding:14px 20px 22px;color:var(--muted);font-size:.92rem}
+  body.embed{background:#fff}
+  body.embed .hero,body.embed .geo,body.embed main>section:not(.calc-section),body.embed footer,body.embed .offer-bar,body.embed .share-row,body.embed .embed-row{display:none}
+  body.embed main{margin-top:0;padding-top:24px}
+  body.embed .embed-credit{display:block}
+  .pro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pro-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .pro-badge{align-self:flex-start;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-size:.85rem;font-weight:900;letter-spacing:.12em;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .pro-card h3{font-size:1.05rem;color:var(--emerald-900);margin:0 0 8px;line-height:1.35}
+  .pro-card p{color:var(--muted);font-size:.93rem;margin:0 0 16px;flex:1}
+  .pro-locked{font-size:1.25rem;font-weight:800;color:var(--emerald-900);background:var(--emerald-50);border:1px dashed #a9c6b4;border-radius:10px;padding:10px 14px;text-align:center}
+  .cta{background:linear-gradient(140deg,var(--emerald-950),var(--emerald-900) 60%,#0a5c42);color:#eaf4ee;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .cta .kicker{color:var(--gold-bright)}
+  .cta h2{color:#fff}
+  .cta .section-intro{color:#cfe6d8}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .tier{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--gold);background:rgba(232,189,90,.10)}
+  .tier .tier-name{font-size:.85rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 8px}
+  .tier h3{font-size:1rem;line-height:1.4;margin:0 0 14px;color:#fff;flex:1}
+  .tier a{display:block;text-align:center;background:var(--emerald-600);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 14px;transition:background .15s}
+  .tier a:hover{background:var(--emerald-700)}
+  .tier.featured a{background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950)}
+  .tier.featured a:hover{filter:brightness(1.06)}
+  .cta-note{color:#bcd8c8;font-size:.88rem;margin:16px 0 0}
+  .formula{background:var(--emerald-950);color:#d9efe2;border-radius:14px;padding:20px 22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.75;overflow-x:auto;box-shadow:var(--shadow-sm)}
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);overflow-x:auto;margin-top:18px}
+  table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:560px}
+  caption{text-align:left;font-weight:700;color:var(--emerald-900);padding:16px 18px 6px}
+  th,td{padding:12px 18px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-top:0;color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+  tbody tr.default-row{background:var(--gold-soft);font-weight:700}
+  .default-tag{display:inline-block;background:var(--gold);color:var(--emerald-950);font-size:.85rem;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .practice{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .practice-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow-sm)}
+  .practice-card h3{color:var(--emerald-900);margin:0 0 10px;font-size:1.08rem}
+  .practice-card p{color:var(--muted);margin:0}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checklist li{position:relative;padding-left:32px;color:var(--ink)}
+  .checklist li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--emerald-100);color:var(--emerald-700);font-size:.85rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .faq-list{display:grid;gap:12px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow-sm)}
+  summary{font-weight:750;color:var(--emerald-900);cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 2px}
+  footer{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;font-size:.87rem;color:var(--muted)}
+  body{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+  .offer-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;width:calc(100% - 24px);max-width:856px;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,var(--gold-bright),var(--gold));color:var(--emerald-950);border-radius:16px;box-shadow:0 16px 40px rgba(4,41,30,.35);padding:12px 14px 12px 18px;transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
+  .offer-bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .offer-text{flex:1;min-width:0}
+  .offer-label{display:block;font-size:.85rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .offer-title{display:block;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .offer-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;background:var(--emerald-950);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 18px;white-space:nowrap;transition:background .15s}
+  .offer-btn:hover{background:var(--emerald-900)}
+  .offer-close{flex:none;width:36px;height:44px;border:0;background:transparent;color:var(--emerald-950);font-size:1.35rem;line-height:1;cursor:pointer;opacity:.65;padding:0}
+  .offer-close:hover{opacity:1}
+  @media (max-width:560px){
+    .offer-bar{gap:10px;padding:10px 8px 10px 14px}
+    .offer-title{font-size:.9rem}
+    .offer-btn{padding:10px 13px;font-size:.92rem}
+    .offer-close{width:30px}
+  }
+  @media (max-width:760px){
+    .hero{padding:34px 18px 76px}
+    h1{font-size:1.8rem}
+    main{padding:0 14px 44px}
+    .calc-card,.cta{padding:20px}
+    .inputs{grid-template-columns:1fr}
+    .stats,.pro-grid,.tiers,.practice{grid-template-columns:1fr}
+    .stat .stat-value{font-size:1.65rem}
+  }
+  html{font-size:17px}
+  body{font-size:1rem;line-height:1.65}
+  h1{font-size:clamp(1.7rem,6vw,2.35rem)}
+  label small,.stat .stat-sub,.share-heading,footer{font-size:.85rem}
+  input,select,button,textarea{font-size:16px;min-height:44px}
+  .share-btn,.offer-btn,.tier a{min-height:44px;font-size:16px}
+  .offer-close{min-width:44px;min-height:44px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "House Cleaning Client Acquisition Cost Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Forty new clients for $2,400 of spend is $60 to acquire each one in this house cleaning example. Free CAC calculator: enter monthly marketing spend, new clients, lifetime value and lifetime months to judge the cost.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Client acquisition cost, lifetime value bought, CAC share of value, locked Pro planning numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the example CAC calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CAC is monthly spend divided by new clients: $2,400 divided by 40 is $60 per client. Those 40 clients carry $36,000 of lifetime value at $900 each, so CAC is 6.7% of lifetime value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should count in house cleaning client lifetime value?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Margin over the whole relationship: recurring cleans, deep-clean add-ons, and traced referrals, minus cleaner pay and supplies. Use your own booking records; a value built on gross invoices alone will flatter every channel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a $60 CAC good or bad for a house cleaning business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This page does not grade it against an industry figure. Judge it against your lifetime value, your margins, and your cleaner capacity \u2014 the same CAC is excellent at $900 of value and poor at $90."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra planning numbers computed from your inputs: maximum affordable CAC at one-third of client value, your LTV:CAC ratio, and the payback period in months. They stay locked on this free page; model these scenarios in the Pro tool alongside your follow-up and review routine."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="brand-mark">M</span><span>MasFaz Wealth<small>Wealth, career &amp; market edge systems</small></span></div>
+    <p class="eyebrow">Local business growth tool</p>
+    <h1>House Cleaning Client Acquisition Cost Calculator</h1>
+    <p class="lede">Forty new homes booked a first clean this month and the schedule looks healthy — then I priced them: $2,400 of spend is $60 to acquire each client, against $900 of lifetime value if they stay eighteen months. Which channels bring recurring cleans, and which bring one-off move-out jobs?</p>
+  </div>
+</header>
+
+<main>
+  <p class="geo"><strong>Quick answer:</strong> A house cleaning business spending $2,400 a month to win 40 new clients pays $60 to acquire each client. At $900 of lifetime value per client, those clients carry $36,000 of value, so acquisition cost is 6.7% of lifetime value. Judge every channel against your own client records.</p>
+
+  <section class="calc-section" aria-label="House cleaning client acquisition cost calculator">
+    <p class="kicker">Free calculator</p>
+    <h2>What does one new house cleaning client cost you to acquire?</h2>
+    <p class="section-intro">Defaults use $2,400 of monthly marketing spend, 40 new clients a month, a $900 average client lifetime value, and an 18-month average client lifetime. Replace them with your own numbers — the answer updates as you type.</p>
+
+    <div class="calc-card">
+      <form id="calc" novalidate>
+        <div class="inputs">
+          <label>Monthly marketing spend (USD)
+            <small>Ads, lead sources, and commissions spent to win new clients each month.</small>
+            <input id="monthlySpend" type="number" inputmode="decimal" min="0" step="any" value="2400" required>
+          </label>
+          <label>New clients per month
+            <small>Clients that spend actually won, not leads or calls.</small>
+            <input id="newClients" type="number" inputmode="decimal" min="0" step="any" value="40" required>
+          </label>
+          <label>Average client lifetime value (USD)
+            <small>Margin per client over the whole relationship, from your own records.</small>
+            <input id="clientLifetimeValue" type="number" inputmode="decimal" min="0" step="any" value="900" required>
+          </label>
+          <label>Average client lifetime (months)
+            <small>How long a typical client relationship lasts, including repeat work.</small>
+            <input id="lifetimeMonths" type="number" inputmode="decimal" min="0" step="any" value="18" required>
+          </label>
+        </div>
+      </form>
+
+      <p class="live-note"><span class="live-dot" aria-hidden="true"></span>Your estimate updates as you type — no button to press.</p>
+      <p id="error" role="alert"></p>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat">
+          <p class="stat-label">Client acquisition cost</p>
+          <div class="stat-value" id="outCac">$60</div>
+          <p class="stat-sub" id="outCacSub">$2,400 spend for 40 new clients</p>
+        </div>
+        <div class="stat hero-stat">
+          <p class="stat-label">Lifetime value bought</p>
+          <div class="stat-value" id="outTotalLtv">$36,000</div>
+          <p class="stat-sub" id="outTotalLtvSub">40 clients at $900 each</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">CAC as a share of value</p>
+          <div class="stat-value" id="outCacPct">6.7%</div>
+          <p class="stat-sub" id="outCacPctSub">Acquisition cost against lifetime value</p>
+        </div>
+      </div>
+      <div class="detail-row">
+        <span>Monthly marketing spend: <strong id="outSpend">$2,400</strong></span>
+        <span>New clients per month: <strong id="outClients">40</strong></span>
+        <span>Client lifetime value: <strong id="outLtv">$900</strong></span>
+      </div>
+
+      <div class="share-row">
+        <p class="share-heading">Found this useful? Share your result</p>
+        <div class="share-btns">
+          <button class="share-btn" id="shareNative" type="button">Share</button>
+          <a class="share-btn" id="shareX" href="https://twitter.com/intent/tweet?text=My%20house%20cleaning%20client%20acquisition%20cost%3A%20%2460%20per%20client%20against%20%24900%20lifetime%20value%20(6.7%25%20of%20value).%20Free%20calculator%3A&amp;url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fhouse-cleaning-client-acquisition-cost-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_05_local_b2b_roi%26utm_content%3Dshare_result" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" id="shareWhatsApp" href="https://wa.me/?text=My%20house%20cleaning%20client%20acquisition%20cost%3A%20%2460%20per%20client%20against%20%24900%20lifetime%20value%20(6.7%25%20of%20value).%20Free%20calculator%3A%20https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fhouse-cleaning-client-acquisition-cost-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_05_local_b2b_roi%26utm_content%3Dshare_result" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share-btn" id="shareTelegram" href="https://t.me/share/url?url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fhouse-cleaning-client-acquisition-cost-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_05_local_b2b_roi%26utm_content%3Dshare_result&amp;text=My%20house%20cleaning%20client%20acquisition%20cost%3A%20%2460%20per%20client%20against%20%24900%20lifetime%20value%20(6.7%25%20of%20value).%20Free%20calculator%3A" target="_blank" rel="noopener">Telegram</a>
+          <a class="share-btn" id="shareFacebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fhouse-cleaning-client-acquisition-cost-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_05_local_b2b_roi%26utm_content%3Dshare_result" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-btn" id="shareLinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fhouse-cleaning-client-acquisition-cost-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_05_local_b2b_roi%26utm_content%3Dshare_result" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="share-btn" id="shareCopy" type="button">Copy result</button>
+        </div>
+      </div>
+      <div class="embed-row">
+        <p class="share-heading">Run a blog or community? Embed this calculator free</p>
+        <div class="share-btns">
+          <button class="share-btn" id="embedToggle" type="button" aria-expanded="false">Get embed code</button>
+          <button class="share-btn" id="embedCopy" type="button">Copy embed code</button>
+        </div>
+        <div class="embed-panel" id="embedPanel">
+          <textarea id="embedCode" readonly aria-label="Embed code">&lt;iframe src=&quot;https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/house-cleaning-client-acquisition-cost-calculator/?embed=1&quot; width=&quot;100%&quot; height=&quot;720&quot; style=&quot;border:0;max-width:880px&quot; loading=&quot;lazy&quot; title=&quot;House Cleaning Client Acquisition Cost Calculator&quot;&gt;&lt;/iframe&gt;&lt;p&gt;Calculator by &lt;a href=&quot;https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/house-cleaning-client-acquisition-cost-calculator/?utm_source=embed&amp;utm_medium=embed&amp;utm_campaign=calc_05_local_b2b_roi&amp;utm_content=embed_credit&quot;&gt;MasFaz Wealth&lt;/a&gt;&lt;/p&gt;</textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Locked Pro metrics">
+    <p class="kicker">Go deeper</p>
+    <h2>Which Pro metrics help you decide next?</h2>
+    <p class="section-intro">The free calculator gives you the core answer. These Pro planning metrics are computed from your inputs and stay locked here — model these scenarios in the Pro tool to decide what to do next.</p>
+    <div class="pro-grid">
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Maximum affordable CAC at one-third of client value</h3>
+        <p>Helps you decide the ceiling to set on bids, lead prices, and commissions.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Your LTV:CAC ratio</h3>
+        <p>Helps you decide whether each new client is bought cheaply or expensively.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Payback period in months</h3>
+        <p>Helps you decide how long cash stays tied up before a client pays for itself.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Go further with the full toolkit">
+    <p class="kicker">Full toolkit</p>
+    <h2>Turn first cleans into recurring clients</h2>
+    <p class="section-intro">Start with the free kit, then add the follow-up and review system when you want lifetime value to do more of the work.</p>
+    <div class="tiers">
+      <article class="tier">
+        <p class="tier-name">Free</p>
+        <h3>5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free</h3>
+        <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_house_cleaning_client_acquisition_cost_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_05_local_b2b_roi&amp;utm_content=top_cta">Grab the free quick-start</a>
+      </article>
+      <article class="tier featured">
+        <p class="tier-name">Pro</p>
+        <h3>Local Business Lead-Gen &amp; Review Automation Pack — $49</h3>
+        <a href="https://masfaz.gumroad.com/l/znnjta?utm_source=gh_house_cleaning_client_acquisition_cost_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_05_local_b2b_roi&amp;utm_content=locked_metric_cta">Model your acquisition ceiling</a>
+      </article>
+      <article class="tier">
+        <p class="tier-name">Master</p>
+        <h3>Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99)</h3>
+        <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_house_cleaning_client_acquisition_cost_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_05_local_b2b_roi&amp;utm_content=bundle_upsell">Compare the full bundle</a>
+      </article>
+    </div>
+    <p class="cta-note">Cleaning businesses grow on rebooks and referrals, not leads alone.</p>
+  </section>
+
+  <section aria-label="How the math works">
+    <p class="kicker">The math</p>
+    <h2>How is house cleaning client acquisition cost calculated?</h2>
+    <p class="section-intro">The worked example on this page: $2,400 of monthly spend winning 40 new clients is a CAC of $60 per client. At $900 of lifetime value each, those clients carry $36,000 of value, so CAC is 6.7% of lifetime value.</p>
+    <div class="formula">CAC = monthly marketing spend &divide; new clients per month<br>
+lifetime value bought = new clients &times; client lifetime value<br>
+CAC share of value = CAC &divide; client lifetime value<br>
+maximum affordable CAC = client lifetime value &times; 0.33 (one-third planning rule)</div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>CAC at four client counts — $2,400 monthly spend, $900 lifetime value per client</caption>
+        <thead>
+          <tr><th scope="col">New clients</th><th scope="col">CAC</th><th scope="col">Lifetime value bought</th><th scope="col">CAC share of value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>20</td><td>$120</td><td>$18,000</td><td>13.3%</td></tr>
+          <tr class="default-row"><td>40<span class="default-tag">DEFAULT</span></td><td>$60</td><td>$36,000</td><td>6.7%</td></tr>
+          <tr><td>44</td><td>$55</td><td>$39,600</td><td>6.1%</td></tr>
+          <tr><td>80</td><td>$30</td><td>$72,000</td><td>3.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Check neighbouring acquisition math: <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/veterinary-clinic-client-acquisition-cost-calculator/">veterinary clinic client acquisition cost</a> and <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/dental-clinic-client-acquisition-cost-calculator/">dental clinic client acquisition cost</a> run the same CAC math for clinics, <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/hair-salon-client-acquisition-cost-calculator/">hair salon client acquisition cost</a> covers a repeat-visit business, and <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/fitness-gym-client-acquisition-cost-calculator/">fitness gym client acquisition cost</a> covers a membership business. Browse every tool in <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/calculators/">the calculator directory</a>.</p>
+  </section>
+
+  <section aria-label="Practical guidance">
+    <p class="kicker">Mentor notes</p>
+    <h2>What should you test first?</h2>
+    <p class="section-intro">A number is only useful once it changes a decision. Test the habit behind it, not just the result.</p>
+    <div class="practice">
+      <article class="practice-card">
+        <h3>Recurring cleans are where CAC pays back</h3>
+        <p>On the defaults, CAC is $60 per client against $900 of lifetime value — 6.7% of value, with $36,000 of lifetime value bought for $2,400 of spend. That math only holds if clients rebook: reminder follow-up, easy rescheduling, and review requests turn a first clean into the eighteen-month relationship the value assumes.</p>
+      </article>
+      <article class="practice-card">
+        <h3>One practical test this week</h3>
+        <ul class="checklist">
+          <li>Split spend by channel so one expensive lead source does not hide in a blend.</li>
+          <li>Build lifetime value from your booking system: clean margin, frequency, add-ons, and traced referrals.</li>
+          <li>Check CAC against cleaner capacity; clients you cannot schedule reliably churn faster than the CAC shows.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <p class="kicker">Questions</p>
+    <h2>Questions house cleaning business owners ask before trusting this estimate</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How is the example CAC calculated?</summary>
+        <p>CAC is monthly spend divided by new clients: $2,400 divided by 40 is $60 per client. Those 40 clients carry $36,000 of lifetime value at $900 each, so CAC is 6.7% of lifetime value.</p>
+      </details>
+      <details>
+        <summary>What should count in house cleaning client lifetime value?</summary>
+        <p>Margin over the whole relationship: recurring cleans, deep-clean add-ons, and traced referrals, minus cleaner pay and supplies. Use your own booking records; a value built on gross invoices alone will flatter every channel.</p>
+      </details>
+      <details>
+        <summary>Is a $60 CAC good or bad for a house cleaning business?</summary>
+        <p>This page does not grade it against an industry figure. Judge it against your lifetime value, your margins, and your cleaner capacity — the same CAC is excellent at $900 of value and poor at $90.</p>
+      </details>
+      <details>
+        <summary>What are the locked Pro numbers in my result?</summary>
+        <p>They are extra planning numbers computed from your inputs: maximum affordable CAC at one-third of client value, your LTV:CAC ratio, and the payback period in months. They stay locked on this free page; model these scenarios in the Pro tool alongside your follow-up and review routine.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Disclaimer:</strong> This calculator is educational math only, not business or financial advice. Client lifetime value and lifetime are estimates from your own records; actual results vary by market, channel, and capacity.</p>
+  </footer>
+</main>
+<p class="embed-credit">Calculator by <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/house-cleaning-client-acquisition-cost-calculator/?utm_source=embed&amp;utm_medium=embed&amp;utm_campaign=calc_05_local_b2b_roi&amp;utm_content=embed_credit" target="_blank" rel="noopener">MasFaz Wealth</a> — open the full calculator with worked examples and Pro metrics.</p>
+<div class="offer-bar" id="offerBar" role="complementary" aria-label="Free resource">
+  <div class="offer-text">
+    <span class="offer-label">Free resource</span>
+    <span class="offer-title">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit</span>
+  </div>
+  <a class="offer-btn" href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_house_cleaning_client_acquisition_cost_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_05_local_b2b_roi&amp;utm_content=sticky_bar">Get the free kit &rarr;</a>
+  <button class="offer-close" id="offerClose" type="button" aria-label="Dismiss">&times;</button>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79cf8e6b26f04eb28a60b1588eaef18a"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var bar = document.getElementById('offerBar');
+  var closeBtn = document.getElementById('offerClose');
+  if (!bar || !closeBtn) return;
+  var dismissed = false;
+  function onScroll() {
+    if (dismissed) return;
+    if (window.scrollY > 600) { bar.classList.add('show'); }
+    else { bar.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  closeBtn.addEventListener('click', function () {
+    dismissed = true;
+    bar.classList.remove('show');
+  });
+  onScroll();
+})();
+</script>
+<script>
+(function () {
+  if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    document.body.classList.add('embed');
+  }
+  var toggle = document.getElementById('embedToggle');
+  var panel = document.getElementById('embedPanel');
+  var code = document.getElementById('embedCode');
+  var copyBtn = document.getElementById('embedCopy');
+  if (!toggle || !panel || !code || !copyBtn) return;
+  toggle.addEventListener('click', function () {
+    var open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { code.focus(); code.select(); }
+  });
+  copyBtn.addEventListener('click', function () {
+    panel.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    code.focus(); code.select();
+    function done() {
+      var old = copyBtn.textContent;
+      copyBtn.textContent = 'Copied \u2713';
+      setTimeout(function () { copyBtn.textContent = old; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.value).then(done, function () {
+        document.execCommand('copy'); done();
+      });
+    } else {
+      document.execCommand('copy'); done();
+    }
+  });
+})();
+</script>
+<script>
+var SHARE_URL = 'https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/house-cleaning-client-acquisition-cost-calculator/?utm_source=visitor_share&utm_medium=share&utm_campaign=calc_05_local_b2b_roi&utm_content=share_result';
+function shareFmtMoney(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function buildShareText(monthlySpend, newClients, clientLifetimeValue, lifetimeMonths) {
+  var generic = 'Free house cleaning client acquisition cost calculator — CAC, total client value and CAC as a share of lifetime value:';
+  var out = calculateClientAcquisitionCost(monthlySpend, newClients, clientLifetimeValue, lifetimeMonths);
+  if (out.error) return { text: generic, url: SHARE_URL, full: generic + ' ' + SHARE_URL };
+  var text = 'My house cleaning client acquisition cost: ' + shareFmtMoney(out.cac) + ' per client against '
+    + shareFmtMoney(clientLifetimeValue) + ' lifetime value (' + out.cacPct.toFixed(1) + '% of value). Free calculator:';
+  return { text: text, url: SHARE_URL, full: text + ' ' + SHARE_URL };
+}
+function calculateClientAcquisitionCost(monthlySpend, newClients, clientLifetimeValue, lifetimeMonths) {
+  var inputs = [monthlySpend, newClients, clientLifetimeValue, lifetimeMonths];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (monthlySpend <= 0) return { error: 'Monthly marketing spend must be greater than zero.' };
+  if (newClients <= 0) return { error: 'New clients per month must be greater than zero.' };
+  if (clientLifetimeValue <= 0) return { error: 'Client lifetime value must be greater than zero.' };
+  if (lifetimeMonths <= 0) return { error: 'Average client lifetime must be greater than zero.' };
+  var cac = monthlySpend / newClients;
+  return {
+    cac: cac,
+    totalLifetimeValue: newClients * clientLifetimeValue,
+    cacPct: cac / clientLifetimeValue * 100,
+    proMaxCac: clientLifetimeValue * 0.33,
+    proLtvCac: clientLifetimeValue / cac,
+    proPaybackMonths: cac / (clientLifetimeValue / lifetimeMonths)
+  };
+}
+
+function currentShare() {
+  var ids = ['monthlySpend', 'newClients', 'clientLifetimeValue', 'lifetimeMonths'];
+  var v = ids.map(function (id) { return parseFloat(document.getElementById(id).value); });
+  return buildShareText.apply(null, v);
+}
+function refreshShareLinks() {
+  var s = currentShare();
+  var t = encodeURIComponent(s.text);
+  var u = encodeURIComponent(s.url);
+  var full = encodeURIComponent(s.full);
+  document.getElementById('shareX').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  document.getElementById('shareWhatsApp').href = 'https://wa.me/?text=' + full;
+  document.getElementById('shareTelegram').href = 'https://t.me/share/url?url=' + u + '&text=' + t;
+  document.getElementById('shareFacebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  document.getElementById('shareLinkedIn').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+}
+function copyShareText(btn) {
+  var s = currentShare();
+  function done() {
+    var original = btn.textContent;
+    btn.textContent = 'Copied \u2713';
+    setTimeout(function () { btn.textContent = original; }, 2000);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = s.full;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(s.full).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+['monthlySpend', 'newClients', 'clientLifetimeValue', 'lifetimeMonths'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', refreshShareLinks);
+});
+document.getElementById('shareCopy').addEventListener('click', function () { copyShareText(this); });
+document.getElementById('shareNative').addEventListener('click', function () {
+  var s = currentShare();
+  if (navigator.share) {
+    navigator.share({ title: 'House Cleaning Client Acquisition Cost Calculator', text: s.text, url: s.url }).catch(function () { /* visitor cancelled */ });
+  } else {
+    copyShareText(this);
+  }
+});
+refreshShareLinks();
+</script>
+<script>
+function calculateClientAcquisitionCost(monthlySpend, newClients, clientLifetimeValue, lifetimeMonths) {
+  var inputs = [monthlySpend, newClients, clientLifetimeValue, lifetimeMonths];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (monthlySpend <= 0) return { error: 'Monthly marketing spend must be greater than zero.' };
+  if (newClients <= 0) return { error: 'New clients per month must be greater than zero.' };
+  if (clientLifetimeValue <= 0) return { error: 'Client lifetime value must be greater than zero.' };
+  if (lifetimeMonths <= 0) return { error: 'Average client lifetime must be greater than zero.' };
+  var cac = monthlySpend / newClients;
+  return {
+    cac: cac,
+    totalLifetimeValue: newClients * clientLifetimeValue,
+    cacPct: cac / clientLifetimeValue * 100,
+    proMaxCac: clientLifetimeValue * 0.33,
+    proLtvCac: clientLifetimeValue / cac,
+    proPaybackMonths: cac / (clientLifetimeValue / lifetimeMonths)
+  };
+}
+function fmtUSD0(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function updateCalculator() {
+  var fields = ['monthlySpend', 'newClients', 'clientLifetimeValue', 'lifetimeMonths'];
+  var v = fields.map(function (id) { return parseFloat(document.getElementById(id).value); });
+  var err = document.getElementById('error');
+  var out = calculateClientAcquisitionCost(v[0], v[1], v[2], v[3]);
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    ['outCac', 'outTotalLtv', 'outCacPct', 'outSpend', 'outClients', 'outLtv', 'outCacSub', 'outTotalLtvSub', 'outCacPctSub'].forEach(function (id) {
+      document.getElementById(id).textContent = '\u2014';
+    });
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outCac').textContent = fmtUSD0(out.cac);
+  document.getElementById('outTotalLtv').textContent = fmtUSD0(out.totalLifetimeValue);
+  document.getElementById('outCacPct').textContent = fmtNum(out.cacPct, 1) + '%';
+  document.getElementById('outSpend').textContent = fmtUSD0(v[0]);
+  document.getElementById('outClients').textContent = v[1];
+  document.getElementById('outLtv').textContent = fmtUSD0(v[2]);
+  document.getElementById('outCacSub').textContent = fmtUSD0(v[0]) + ' spend for ' + v[1] + ' new clients';
+  document.getElementById('outTotalLtvSub').textContent = v[1] + ' clients at ' + fmtUSD0(v[2]) + ' each';
+  document.getElementById('outCacPctSub').textContent = 'Acquisition cost against lifetime value';
+}
+['monthlySpend', 'newClients', 'clientLifetimeValue', 'lifetimeMonths'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', updateCalculator);
+});
+document.getElementById('calc').addEventListener('submit', function (e) { e.preventDefault(); updateCalculator(); });
+updateCalculator();
+</script>
+</body>
+</html>

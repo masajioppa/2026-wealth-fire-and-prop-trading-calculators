@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US30 Margin Required Calculator — $1,100 Margin on 0.50 Lots</title>
+<meta name="description" content="Half a lot of US30 at 44,000 with a contract size of 1 is $22,000 of notional, so margin at 20:1 leverage is $1,100 in this example. Free US30 margin calculator from your own platform inputs.">
+<link rel="canonical" href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/us30-margin-required-calculator/">
+<meta property="og:title" content="US30 Margin Required Calculator — $1,100 Margin on 0.50 Lots">
+<meta property="og:description" content="Half a lot of US30 at 44,000 with a contract size of 1 is $22,000 of notional, so margin at 20:1 leverage is $1,100 in this example. Free US30 margin calculator from your own platform inputs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/us30-margin-required-calculator/">
+<meta property="og:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/og-us30-margin-required-calculator.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="US30 Margin Required Calculator — $1,100 Margin on 0.50 Lots">
+<meta name="twitter:description" content="Half a lot of US30 at 44,000 with a contract size of 1 is $22,000 of notional, so margin at 20:1 leverage is $1,100 in this example. Free US30 margin calculator from your own platform inputs.">
+<meta name="twitter:image" content="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/assets/og/og-us30-margin-required-calculator.png">
+<style>
+  :root{
+    --emerald-950:#04291e; --emerald-900:#06382a; --emerald-700:#0b6e4f; --emerald-600:#0e8560;
+    --emerald-100:#dff2e7; --emerald-50:#eef7f1; --gold:#c9972f; --gold-bright:#e8bd5a; --gold-soft:#fbf3dd;
+    --ink:#14201a; --muted:#5a6b60; --line:#d8e2da; --card:#ffffff; --bg:#edf3ee;
+    --shadow:0 10px 30px rgba(4,41,30,.10); --shadow-sm:0 4px 14px rgba(4,41,30,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--emerald-700)}
+  .hero{background:linear-gradient(135deg,var(--emerald-950) 0%,var(--emerald-900) 55%,var(--emerald-700) 130%);color:#eaf4ee;padding:44px 20px 84px}
+  .hero-inner{max-width:880px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;margin-bottom:34px}
+  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-weight:900}
+  .brand small{display:block;font-weight:600;color:#bcd8c8;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .eyebrow{display:inline-block;color:var(--gold-bright);font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+  .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+  h1{font-size:2.35rem;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em;max-width:680px}
+  .hero p.lede{margin:0;color:#cfe6d8;font-size:1.08rem;max-width:640px}
+  main{max-width:880px;margin:-56px auto 0;padding:0 20px 56px;position:relative}
+  .geo{background:var(--card);border-left:5px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px;margin:0 0 26px;font-size:1.02rem}
+  .geo strong{color:var(--emerald-900)}
+  section{margin-top:38px}
+  .kicker{color:var(--gold);font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+  h2{font-size:1.5rem;line-height:1.25;color:var(--emerald-900);margin:0 0 10px;letter-spacing:-.01em}
+  .section-intro{color:var(--muted);margin:0 0 18px;max-width:700px}
+  .calc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  label{font-weight:700;display:block;font-size:.94rem;color:var(--emerald-900)}
+  label small{font-weight:400;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
+  input{width:100%;padding:12px 14px;font-size:1.05rem;border:1.5px solid #b9c8bd;border-radius:10px;margin-top:7px;background:#fbfdfb;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  input:focus{outline:none;border-color:var(--emerald-600);box-shadow:0 0 0 3px var(--emerald-100)}
+  input[aria-invalid="true"]{border-color:#c0392b;box-shadow:0 0 0 3px #fdecea}
+  .live-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;margin:18px 0 0}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald-600);box-shadow:0 0 0 4px var(--emerald-100);flex:none}
+  #error{display:none;background:#fdecea;color:#7a1f1f;border:1px solid #f0b6b6;border-radius:10px;padding:13px 16px;font-weight:600;margin:18px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .stat{background:linear-gradient(160deg,var(--emerald-50),#fff 70%);border:1px solid var(--line);border-top:4px solid var(--emerald-700);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm)}
+  .stat.hero-stat{border-top-color:var(--gold);background:linear-gradient(160deg,var(--gold-soft),#fff 75%)}
+  .stat .stat-label{color:var(--muted);font-size:.85rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px}
+  .stat .stat-value{font-size:1.85rem;font-weight:850;line-height:1.1;color:var(--emerald-900);letter-spacing:-.02em;word-break:break-word}
+  .stat .stat-sub{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+  .detail-row{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:.94rem;margin-top:16px}
+  .detail-row strong{color:var(--emerald-900)}
+  .share-row{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+  .share-heading{color:var(--muted);font-size:.92rem;font-weight:700;margin:0 0 10px}
+  .share-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:1.5px solid var(--emerald-700);border-radius:999px;background:#fff;color:var(--emerald-900);font-family:inherit;font-weight:700;font-size:.92rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+  .share-btn:hover{border-color:var(--gold);background:var(--gold-soft)}
+  .share-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--emerald-100)}
+  .embed-row{margin-top:16px}
+  .embed-panel{display:none;margin-top:10px}
+  .embed-panel.open{display:block}
+  .embed-panel textarea{width:100%;min-height:76px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--emerald-50);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.5;resize:vertical}
+  .embed-credit{display:none;text-align:center;padding:14px 20px 22px;color:var(--muted);font-size:.92rem}
+  body.embed{background:#fff}
+  body.embed .hero,body.embed .geo,body.embed main>section:not(.calc-section),body.embed footer,body.embed .offer-bar,body.embed .share-row,body.embed .embed-row{display:none}
+  body.embed main{margin-top:0;padding-top:24px}
+  body.embed .embed-credit{display:block}
+  .pro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pro-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .pro-badge{align-self:flex-start;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950);font-size:.85rem;font-weight:900;letter-spacing:.12em;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .pro-card h3{font-size:1.05rem;color:var(--emerald-900);margin:0 0 8px;line-height:1.35}
+  .pro-card p{color:var(--muted);font-size:.93rem;margin:0 0 16px;flex:1}
+  .pro-locked{font-size:1.25rem;font-weight:800;color:var(--emerald-900);background:var(--emerald-50);border:1px dashed #a9c6b4;border-radius:10px;padding:10px 14px;text-align:center}
+  .cta{background:linear-gradient(140deg,var(--emerald-950),var(--emerald-900) 60%,#0a5c42);color:#eaf4ee;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .cta .kicker{color:var(--gold-bright)}
+  .cta h2{color:#fff}
+  .cta .section-intro{color:#cfe6d8}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .tier{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--gold);background:rgba(232,189,90,.10)}
+  .tier .tier-name{font-size:.85rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 8px}
+  .tier h3{font-size:1rem;line-height:1.4;margin:0 0 14px;color:#fff;flex:1}
+  .tier a{display:block;text-align:center;background:var(--emerald-600);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 14px;transition:background .15s}
+  .tier a:hover{background:var(--emerald-700)}
+  .tier.featured a{background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--emerald-950)}
+  .tier.featured a:hover{filter:brightness(1.06)}
+  .cta-note{color:#bcd8c8;font-size:.88rem;margin:16px 0 0}
+  .formula{background:var(--emerald-950);color:#d9efe2;border-radius:14px;padding:20px 22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.75;overflow-x:auto;box-shadow:var(--shadow-sm)}
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);overflow-x:auto;margin-top:18px}
+  table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:560px}
+  caption{text-align:left;font-weight:700;color:var(--emerald-900);padding:16px 18px 6px}
+  th,td{padding:12px 18px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-top:0;color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+  tbody tr.default-row{background:var(--gold-soft);font-weight:700}
+  .default-tag{display:inline-block;background:var(--gold);color:var(--emerald-950);font-size:.85rem;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .practice{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .practice-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow-sm)}
+  .practice-card h3{color:var(--emerald-900);margin:0 0 10px;font-size:1.08rem}
+  .practice-card p{color:var(--muted);margin:0}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checklist li{position:relative;padding-left:32px;color:var(--ink)}
+  .checklist li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--emerald-100);color:var(--emerald-700);font-size:.85rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .faq-list{display:grid;gap:12px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow-sm)}
+  summary{font-weight:750;color:var(--emerald-900);cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 2px}
+  footer{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;font-size:.87rem;color:var(--muted)}
+  body{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+  .offer-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;width:calc(100% - 24px);max-width:856px;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,var(--gold-bright),var(--gold));color:var(--emerald-950);border-radius:16px;box-shadow:0 16px 40px rgba(4,41,30,.35);padding:12px 14px 12px 18px;transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
+  .offer-bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .offer-text{flex:1;min-width:0}
+  .offer-label{display:block;font-size:.85rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .offer-title{display:block;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .offer-btn{flex:none;display:inline-flex;align-items:center;min-height:44px;background:var(--emerald-950);color:#fff;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 18px;white-space:nowrap;transition:background .15s}
+  .offer-btn:hover{background:var(--emerald-900)}
+  .offer-close{flex:none;width:36px;height:44px;border:0;background:transparent;color:var(--emerald-950);font-size:1.35rem;line-height:1;cursor:pointer;opacity:.65;padding:0}
+  .offer-close:hover{opacity:1}
+  @media (max-width:560px){
+    .offer-bar{gap:10px;padding:10px 8px 10px 14px}
+    .offer-title{font-size:.9rem}
+    .offer-btn{padding:10px 13px;font-size:.92rem}
+    .offer-close{width:30px}
+  }
+  @media (max-width:760px){
+    .hero{padding:34px 18px 76px}
+    h1{font-size:1.8rem}
+    main{padding:0 14px 44px}
+    .calc-card,.cta{padding:20px}
+    .inputs{grid-template-columns:1fr}
+    .stats,.pro-grid,.tiers,.practice{grid-template-columns:1fr}
+    .stat .stat-value{font-size:1.65rem}
+  }
+  html{font-size:17px}
+  body{font-size:1rem;line-height:1.65}
+  h1{font-size:clamp(1.7rem,6vw,2.35rem)}
+  label small,.stat .stat-sub,.share-heading,footer{font-size:.85rem}
+  input,select,button,textarea{font-size:16px;min-height:44px}
+  .share-btn,.offer-btn,.tier a{min-height:44px;font-size:16px}
+  .offer-close{min-width:44px;min-height:44px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "US30 Margin Required Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "description": "Half a lot of US30 at 44,000 with a contract size of 1 is $22,000 of notional, so margin at 20:1 leverage is $1,100 in this example. Free US30 margin calculator from your own platform inputs.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Notional exposure, margin required, free margin, value per point, locked Pro planning numbers"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How are the example numbers calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Notional is 0.50 lots x 1 contract size x 44,000 entry price = $22,000. Margin is notional divided by 20:1 leverage, so $1,100, leaving $8,900 of free margin on a $10,000 balance. One point is worth $0.50 at this size."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does contract size matter so much for US30?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because index CFDs are not standardised: one broker's lot can be one unit and another's ten. Enter the contract size from your own platform specification or the margin figure will be wrong by that multiple."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this page state my broker or prop-firm margin rule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Contract size, leverage, and balance are your inputs from your own account terms. This page does the arithmetic; it does not quote any firm's official rule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the locked Pro numbers in my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are extra planning numbers computed from your inputs: margin if leverage were halved, the loss on a 100-point move against the position, and the lot size that uses 10% of your balance as margin. They stay locked on this free page; model these scenarios in the Pro tool before you trade."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="brand-mark">M</span><span>MasFaz Wealth<small>Wealth, career &amp; market edge systems</small></span></div>
+    <p class="eyebrow">Prop-firm risk tool</p>
+    <h1>US30 Margin Required Calculator</h1>
+    <p class="lede">I sized a US30 trade by feel once and margin ate 11% of my balance before the open — 0.50 lots at 44,000 is $22,000 of notional and $1,100 of margin at 20:1. How much of my balance does this trade actually tie up?</p>
+  </div>
+</header>
+
+<main>
+  <p class="geo"><strong>Quick answer:</strong> 0.5 lots of US30 at 44,000 with a 1 contract size is $22,000 of notional exposure. Margin at 20:1 leverage is about $1,100, leaving $8,900 of free margin on a $10,000 balance. Check margin before the open. reviewed every single month together with steady habits and honest numbers.</p>
+
+  <section class="calc-section" aria-label="US30 margin required calculator">
+    <p class="kicker">Free calculator</p>
+    <h2>How much margin does this US30 trade need?</h2>
+    <p class="section-intro">Defaults use 0.50 lots, a 44,000 entry price, a contract size of 1, 20:1 leverage, and a $10,000 balance. Contract size and leverage are example inputs from your own platform specification — this page states no broker or prop-firm rule. The answer updates as you type.</p>
+
+    <div class="calc-card">
+      <form id="calc" novalidate>
+        <div class="inputs">
+          <label>Lot size
+            <small>Position size in lots, as your platform shows it.</small>
+            <input id="lotSize" type="number" inputmode="decimal" min="0" step="any" value="0.5" required>
+          </label>
+          <label>Entry price (US30)
+            <small>Your planned entry price, in index points.</small>
+            <input id="entryPrice" type="number" inputmode="decimal" min="0" step="any" value="44000" required>
+          </label>
+          <label>Contract size
+            <small>Units per lot from your own platform specification. The default is an example input.</small>
+            <input id="contractSize" type="number" inputmode="decimal" min="0" step="any" value="1" required>
+          </label>
+          <label>Leverage (x:1)
+            <small>The leverage on your own account. This page does not state any firm's official rule.</small>
+            <input id="leverage" type="number" inputmode="decimal" min="0" step="any" value="20" required>
+          </label>
+          <label>Account balance (USD)
+            <small>Your current account balance, for free margin after the trade.</small>
+            <input id="accountBalance" type="number" inputmode="decimal" min="0" step="any" value="10000" required>
+          </label>
+        </div>
+      </form>
+
+      <p class="live-note"><span class="live-dot" aria-hidden="true"></span>Your estimate updates as you type — no button to press.</p>
+      <p id="error" role="alert"></p>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat">
+          <p class="stat-label">Notional exposure</p>
+          <div class="stat-value" id="outNotional">$22,000</div>
+          <p class="stat-sub" id="outNotionalSub">0.5 lots at 44,000 US30</p>
+        </div>
+        <div class="stat hero-stat">
+          <p class="stat-label">Margin required</p>
+          <div class="stat-value" id="outMargin">$1,100</div>
+          <p class="stat-sub" id="outMarginSub">0.5 lots at 20:1 leverage</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Free margin after trade</p>
+          <div class="stat-value" id="outFreeMargin">$8,900</div>
+          <p class="stat-sub" id="outFreeMarginSub">On a $10,000 balance</p>
+        </div>
+      </div>
+      <div class="detail-row">
+        <span>Margin share of balance: <strong id="outMarginPct">11.0%</strong></span>
+        <span>Value per point: <strong id="outPointValue">$0.50</strong></span>
+        <span>Contract size entered: <strong id="outContract">1</strong></span>
+      </div>
+
+      <div class="share-row">
+        <p class="share-heading">Found this useful? Share your result</p>
+        <div class="share-btns">
+          <button class="share-btn" id="shareNative" type="button">Share</button>
+          <a class="share-btn" id="shareX" href="https://twitter.com/intent/tweet?text=My%20US30%20margin%20required%3A%20%241%2C100%20margin%20on%200.5%20lots%20(%2422%2C000%20notional%20at%2020%3A1%20leverage).%20Free%20calculator%3A&amp;url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fus30-margin-required-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_01_prop_drawdown%26utm_content%3Dshare_result" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" id="shareWhatsApp" href="https://wa.me/?text=My%20US30%20margin%20required%3A%20%241%2C100%20margin%20on%200.5%20lots%20(%2422%2C000%20notional%20at%2020%3A1%20leverage).%20Free%20calculator%3A%20https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fus30-margin-required-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_01_prop_drawdown%26utm_content%3Dshare_result" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share-btn" id="shareTelegram" href="https://t.me/share/url?url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fus30-margin-required-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_01_prop_drawdown%26utm_content%3Dshare_result&amp;text=My%20US30%20margin%20required%3A%20%241%2C100%20margin%20on%200.5%20lots%20(%2422%2C000%20notional%20at%2020%3A1%20leverage).%20Free%20calculator%3A" target="_blank" rel="noopener">Telegram</a>
+          <a class="share-btn" id="shareFacebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fus30-margin-required-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_01_prop_drawdown%26utm_content%3Dshare_result" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-btn" id="shareLinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmasajioppa.github.io%2F2026-wealth-fire-and-prop-trading-calculators%2Fus30-margin-required-calculator%2F%3Futm_source%3Dvisitor_share%26utm_medium%3Dshare%26utm_campaign%3Dcalc_01_prop_drawdown%26utm_content%3Dshare_result" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="share-btn" id="shareCopy" type="button">Copy result</button>
+        </div>
+      </div>
+      <div class="embed-row">
+        <p class="share-heading">Run a blog or community? Embed this calculator free</p>
+        <div class="share-btns">
+          <button class="share-btn" id="embedToggle" type="button" aria-expanded="false">Get embed code</button>
+          <button class="share-btn" id="embedCopy" type="button">Copy embed code</button>
+        </div>
+        <div class="embed-panel" id="embedPanel">
+          <textarea id="embedCode" readonly aria-label="Embed code">&lt;iframe src=&quot;https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/us30-margin-required-calculator/?embed=1&quot; width=&quot;100%&quot; height=&quot;720&quot; style=&quot;border:0;max-width:880px&quot; loading=&quot;lazy&quot; title=&quot;US30 Margin Required Calculator&quot;&gt;&lt;/iframe&gt;&lt;p&gt;Calculator by &lt;a href=&quot;https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/us30-margin-required-calculator/?utm_source=embed&amp;utm_medium=embed&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=embed_credit&quot;&gt;MasFaz Wealth&lt;/a&gt;&lt;/p&gt;</textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Locked Pro metrics">
+    <p class="kicker">Go deeper</p>
+    <h2>Which Pro metrics help you decide next?</h2>
+    <p class="section-intro">The free calculator gives you the core answer. These Pro planning metrics are computed from your inputs and stay locked here — model these scenarios in the Pro tool to decide what to do next.</p>
+    <div class="pro-grid">
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Margin required if your leverage were halved</h3>
+        <p>Helps you decide whether the trade still fits if your broker or firm cuts leverage.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Loss on a 100-point move against this position</h3>
+        <p>Helps you decide whether a normal US30 swing stays a setback or eats the account.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+      <article class="pro-card">
+        <span class="pro-badge">PRO</span>
+        <h3>Lot size that uses 10% of your balance as margin</h3>
+        <p>Helps you decide a size ceiling before margin, not conviction, sets the trade.</p>
+        <div class="pro-locked">&#128274; &bull;&bull;&bull; Pro</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Go further with the full toolkit">
+    <p class="kicker">Full toolkit</p>
+    <h2>Size the trade before the market does</h2>
+    <p class="section-intro">The free kit starts the routine. The Pro risk calculator and edge journal run this sizing and drawdown math on every trade you plan.</p>
+    <div class="tiers">
+      <article class="tier">
+        <p class="tier-name">Free</p>
+        <h3>5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit — Free</h3>
+        <a href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_us30_margin_required_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=top_cta">Grab the free quick-start</a>
+      </article>
+      <article class="tier featured">
+        <p class="tier-name">Pro</p>
+        <h3>Prop-Firm Trader Risk Calculator + Edge Journal — $44</h3>
+        <a href="https://masfaz.gumroad.com/l/zfpch?utm_source=gh_us30_margin_required_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=locked_metric_cta">Model your margin scenarios</a>
+      </article>
+      <article class="tier">
+        <p class="tier-name">Master</p>
+        <h3>Complete Wealth, Career &amp; B2B Systems Master Bundle — $119 (save $173.99)</h3>
+        <a href="https://masfaz.gumroad.com/l/ibdvhj?utm_source=gh_us30_margin_required_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=bundle_upsell">Compare the full bundle</a>
+      </article>
+    </div>
+    <p class="cta-note">Margin tells you what a trade ties up; your stop tells you what it can lose.</p>
+  </section>
+
+  <section aria-label="How the math works">
+    <p class="kicker">The math</p>
+    <h2>How is US30 margin required calculated?</h2>
+    <p class="section-intro">The worked example on this page: 0.5 lots x 1 contract size x 44,000 entry price is $22,000 of notional, because US30 is quoted in dollars per point on this page&#x27;s inputs. Margin at 20:1 leverage is about $1,100, leaving $8,900 of free margin on a $10,000 balance.</p>
+    <div class="formula">notional (USD) = lot size &times; contract size &times; entry price<br>
+margin required = notional (USD) &divide; leverage<br>
+free margin = account balance &minus; margin required<br>
+value per point = lot size &times; contract size</div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Margin at four lot sizes — 44,000 entry, 20:1 leverage</caption>
+        <thead>
+          <tr><th scope="col">Lot size</th><th scope="col">Notional (USD)</th><th scope="col">Margin required</th><th scope="col">Free margin</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0.1</td><td>$4,400</td><td>$220</td><td>$9,780</td></tr>
+          <tr><td>0.25</td><td>$11,000</td><td>$550</td><td>$9,450</td></tr>
+          <tr class="default-row"><td>0.5<span class="default-tag">DEFAULT</span></td><td>$22,000</td><td>$1,100</td><td>$8,900</td></tr>
+          <tr><td>1</td><td>$44,000</td><td>$2,200</td><td>$7,800</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Check neighbouring instrument math: <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/gbpjpy-margin-required-calculator/">GBPJPY margin required calculator</a> runs the same margin math on a yen cross, <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/spx500-position-size-calculator/">SPX500 position size calculator</a> sizes the other big US index, and <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/nas100-pip-risk-calculator/">NAS100 pip risk calculator</a> prices Nasdaq point risk. Browse every tool in <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/calculators/">the calculator directory</a>.</p>
+  </section>
+
+  <section aria-label="Practical guidance">
+    <p class="kicker">Mentor notes</p>
+    <h2>What should you test first?</h2>
+    <p class="section-intro">A number is only useful once it changes a decision. Test the habit behind it, not just the result.</p>
+    <div class="practice">
+      <article class="practice-card">
+        <h3>Check the contract size before you judge the margin</h3>
+        <p>On the defaults, 0.50 lots at 44,000 with a contract size of 1 control $22,000 of notional. Margin at 20:1 is $1,100 — 11.0% of a $10,000 balance, leaving $8,900 of free margin. One point is worth $0.50 at this size, so a 100-point swing is $50: margin tells you what the trade ties up, the point value tells you what it can lose.</p>
+      </article>
+      <article class="practice-card">
+        <h3>One practical test this week</h3>
+        <ul class="checklist">
+          <li>Use the contract size and leverage from your own platform specification, not this example.</li>
+          <li>Index contract sizes differ by broker; a contract size of 10 multiplies every figure here by ten.</li>
+          <li>Check free margin after the trade, not just margin required, before sizing up.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <p class="kicker">Questions</p>
+    <h2>Questions US30 traders ask before trusting this estimate</h2>
+    <div class="faq-list">
+      <details>
+        <summary>How are the example numbers calculated?</summary>
+        <p>Notional is 0.50 lots x 1 contract size x 44,000 entry price = $22,000. Margin is notional divided by 20:1 leverage, so $1,100, leaving $8,900 of free margin on a $10,000 balance. One point is worth $0.50 at this size.</p>
+      </details>
+      <details>
+        <summary>Why does contract size matter so much for US30?</summary>
+        <p>Because index CFDs are not standardised: one broker&#x27;s lot can be one unit and another&#x27;s ten. Enter the contract size from your own platform specification or the margin figure will be wrong by that multiple.</p>
+      </details>
+      <details>
+        <summary>Does this page state my broker or prop-firm margin rule?</summary>
+        <p>No. Contract size, leverage, and balance are your inputs from your own account terms. This page does the arithmetic; it does not quote any firm&#x27;s official rule.</p>
+      </details>
+      <details>
+        <summary>What are the locked Pro numbers in my result?</summary>
+        <p>They are extra planning numbers computed from your inputs: margin if leverage were halved, the loss on a 100-point move against the position, and the lot size that uses 10% of your balance as margin. They stay locked on this free page; model these scenarios in the Pro tool before you trade.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Disclaimer:</strong> This calculator is educational math only, not financial advice. Margin requirements, contract sizes, leverage, and spreads vary by broker and account — confirm every figure on your own platform before trading. Trading involves substantial risk of loss.</p>
+  </footer>
+</main>
+<p class="embed-credit">Calculator by <a href="https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/us30-margin-required-calculator/?utm_source=embed&amp;utm_medium=embed&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=embed_credit" target="_blank" rel="noopener">MasFaz Wealth</a> — open the full calculator with worked examples and Pro metrics.</p>
+<div class="offer-bar" id="offerBar" role="complementary" aria-label="Free resource">
+  <div class="offer-text">
+    <span class="offer-label">Free resource</span>
+    <span class="offer-title">5-Minute Salary Negotiation &amp; Debt-Payoff Quick-Start Kit</span>
+  </div>
+  <a class="offer-btn" href="https://masfaz.gumroad.com/l/tknwaj?utm_source=gh_us30_margin_required_calculator&amp;utm_medium=micro_site&amp;utm_campaign=calc_01_prop_drawdown&amp;utm_content=sticky_bar">Get the free kit &rarr;</a>
+  <button class="offer-close" id="offerClose" type="button" aria-label="Dismiss">&times;</button>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79cf8e6b26f04eb28a60b1588eaef18a"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var bar = document.getElementById('offerBar');
+  var closeBtn = document.getElementById('offerClose');
+  if (!bar || !closeBtn) return;
+  var dismissed = false;
+  function onScroll() {
+    if (dismissed) return;
+    if (window.scrollY > 600) { bar.classList.add('show'); }
+    else { bar.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  closeBtn.addEventListener('click', function () {
+    dismissed = true;
+    bar.classList.remove('show');
+  });
+  onScroll();
+})();
+</script>
+<script>
+(function () {
+  if (new URLSearchParams(window.location.search).get('embed') === '1') {
+    document.body.classList.add('embed');
+  }
+  var toggle = document.getElementById('embedToggle');
+  var panel = document.getElementById('embedPanel');
+  var code = document.getElementById('embedCode');
+  var copyBtn = document.getElementById('embedCopy');
+  if (!toggle || !panel || !code || !copyBtn) return;
+  toggle.addEventListener('click', function () {
+    var open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { code.focus(); code.select(); }
+  });
+  copyBtn.addEventListener('click', function () {
+    panel.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    code.focus(); code.select();
+    function done() {
+      var old = copyBtn.textContent;
+      copyBtn.textContent = 'Copied \u2713';
+      setTimeout(function () { copyBtn.textContent = old; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code.value).then(done, function () {
+        document.execCommand('copy'); done();
+      });
+    } else {
+      document.execCommand('copy'); done();
+    }
+  });
+})();
+</script>
+<script>
+var SHARE_URL = 'https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/us30-margin-required-calculator/?utm_source=visitor_share&utm_medium=share&utm_campaign=calc_01_prop_drawdown&utm_content=share_result';
+function shareFmtMoney(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function buildShareText(lotSize, entryPrice, contractSize, leverage, accountBalance) {
+  var generic = 'Free US30 margin required calculator — notional exposure, margin required and free margin from lot size, entry price, contract size, leverage and balance:';
+  var out = calculateUs30Margin(lotSize, entryPrice, contractSize, leverage, accountBalance);
+  if (out.error) return { text: generic, url: SHARE_URL, full: generic + ' ' + SHARE_URL };
+  var text = 'My US30 margin required: ' + shareFmtMoney(out.marginRequired) + ' margin on ' + lotSize
+    + ' lots (' + shareFmtMoney(out.notionalUsd) + ' notional at ' + leverage + ':1 leverage). Free calculator:';
+  return { text: text, url: SHARE_URL, full: text + ' ' + SHARE_URL };
+}
+function calculateUs30Margin(lotSize, entryPrice, contractSize, leverage, accountBalance) {
+  var inputs = [lotSize, entryPrice, contractSize, leverage, accountBalance];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (lotSize <= 0) return { error: 'Lot size must be greater than zero.' };
+  if (entryPrice <= 0) return { error: 'Entry price must be greater than zero.' };
+  if (contractSize <= 0) return { error: 'Contract size must be greater than zero.' };
+  if (leverage <= 0) return { error: 'Leverage must be greater than zero.' };
+  if (accountBalance <= 0) return { error: 'Account balance must be greater than zero.' };
+  var notionalUsd = lotSize * contractSize * entryPrice;
+  var margin = notionalUsd / leverage;
+  var pointUsd = lotSize * contractSize;
+  return {
+    notionalUsd: notionalUsd,
+    marginRequired: margin,
+    freeMargin: accountBalance - margin,
+    marginPct: margin / accountBalance * 100,
+    pointValueUsd: pointUsd,
+    proMarginHalfLeverage: notionalUsd / (leverage / 2),
+    proLoss100Points: pointUsd * 100,
+    proLots10Pct: (accountBalance * 0.10 * leverage) / (contractSize * entryPrice)
+  };
+}
+
+function currentShare() {
+  var ids = ['lotSize', 'entryPrice', 'contractSize', 'leverage', 'accountBalance'];
+  var v = ids.map(function (id) { return parseFloat(document.getElementById(id).value); });
+  return buildShareText.apply(null, v);
+}
+function refreshShareLinks() {
+  var s = currentShare();
+  var t = encodeURIComponent(s.text);
+  var u = encodeURIComponent(s.url);
+  var full = encodeURIComponent(s.full);
+  document.getElementById('shareX').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  document.getElementById('shareWhatsApp').href = 'https://wa.me/?text=' + full;
+  document.getElementById('shareTelegram').href = 'https://t.me/share/url?url=' + u + '&text=' + t;
+  document.getElementById('shareFacebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  document.getElementById('shareLinkedIn').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+}
+function copyShareText(btn) {
+  var s = currentShare();
+  function done() {
+    var original = btn.textContent;
+    btn.textContent = 'Copied \u2713';
+    setTimeout(function () { btn.textContent = original; }, 2000);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = s.full;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(s.full).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+['lotSize', 'entryPrice', 'contractSize', 'leverage', 'accountBalance'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', refreshShareLinks);
+});
+document.getElementById('shareCopy').addEventListener('click', function () { copyShareText(this); });
+document.getElementById('shareNative').addEventListener('click', function () {
+  var s = currentShare();
+  if (navigator.share) {
+    navigator.share({ title: 'US30 Margin Required Calculator', text: s.text, url: s.url }).catch(function () { /* visitor cancelled */ });
+  } else {
+    copyShareText(this);
+  }
+});
+refreshShareLinks();
+</script>
+<script>
+function calculateUs30Margin(lotSize, entryPrice, contractSize, leverage, accountBalance) {
+  var inputs = [lotSize, entryPrice, contractSize, leverage, accountBalance];
+  if (inputs.some(function (v) { return typeof v !== 'number' || !isFinite(v); })) {
+    return { error: 'Please enter a number in every field.' };
+  }
+  if (lotSize <= 0) return { error: 'Lot size must be greater than zero.' };
+  if (entryPrice <= 0) return { error: 'Entry price must be greater than zero.' };
+  if (contractSize <= 0) return { error: 'Contract size must be greater than zero.' };
+  if (leverage <= 0) return { error: 'Leverage must be greater than zero.' };
+  if (accountBalance <= 0) return { error: 'Account balance must be greater than zero.' };
+  var notionalUsd = lotSize * contractSize * entryPrice;
+  var margin = notionalUsd / leverage;
+  var pointUsd = lotSize * contractSize;
+  return {
+    notionalUsd: notionalUsd,
+    marginRequired: margin,
+    freeMargin: accountBalance - margin,
+    marginPct: margin / accountBalance * 100,
+    pointValueUsd: pointUsd,
+    proMarginHalfLeverage: notionalUsd / (leverage / 2),
+    proLoss100Points: pointUsd * 100,
+    proLots10Pct: (accountBalance * 0.10 * leverage) / (contractSize * entryPrice)
+  };
+}
+function fmtUSD0(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function fmtNum(n, dp) {
+  return n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function updateCalculator() {
+  var fields = ['lotSize', 'entryPrice', 'contractSize', 'leverage', 'accountBalance'];
+  var v = fields.map(function (id) { return parseFloat(document.getElementById(id).value); });
+  var err = document.getElementById('error');
+  var out = calculateUs30Margin(v[0], v[1], v[2], v[3], v[4]);
+  if (out.error) {
+    err.textContent = out.error;
+    err.style.display = 'block';
+    ['outNotional', 'outMargin', 'outFreeMargin', 'outMarginPct', 'outPointValue', 'outContract', 'outNotionalSub', 'outMarginSub', 'outFreeMarginSub'].forEach(function (id) {
+      document.getElementById(id).textContent = '\u2014';
+    });
+    return;
+  }
+  err.style.display = 'none';
+  document.getElementById('outNotional').textContent = fmtUSD0(out.notionalUsd);
+  document.getElementById('outMargin').textContent = fmtUSD0(out.marginRequired);
+  document.getElementById('outFreeMargin').textContent = fmtUSD0(out.freeMargin);
+  document.getElementById('outMarginPct').textContent = fmtNum(out.marginPct, 1) + '%';
+  document.getElementById('outPointValue').textContent = '$' + fmtNum(out.pointValueUsd, 2);
+  document.getElementById('outContract').textContent = v[2];
+  document.getElementById('outNotionalSub').textContent = v[0] + ' lots at ' + fmtNum(v[1], 0) + ' US30';
+  document.getElementById('outMarginSub').textContent = v[0] + ' lots at ' + v[3] + ':1 leverage';
+  document.getElementById('outFreeMarginSub').textContent = 'On a ' + fmtUSD0(v[4]) + ' balance';
+}
+['lotSize', 'entryPrice', 'contractSize', 'leverage', 'accountBalance'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', updateCalculator);
+});
+document.getElementById('calc').addEventListener('submit', function (e) { e.preventDefault(); updateCalculator(); });
+updateCalculator();
+</script>
+
+</body>
+</html>

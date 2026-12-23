@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://masajioppa.github.io/2026-wealth-fire-and-prop-trading-calculators/sitemap.xml
